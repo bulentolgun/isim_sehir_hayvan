@@ -238,11 +238,13 @@ class _KelimeAviBoardWidgetState extends State<KelimeAviBoardWidget> {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final side = constraints.biggest.shortestSide.clamp(220.0, 420.0);
+        final double maxSide = constraints.biggest.shortestSide;
+        final double side = maxSide > 420.0 ? 420.0 : maxSide;
         final inner = side - _gridPadding * 2;
-        final tileSide =
-            (inner - _tileGap * (KelimeAviBoard.gridSize - 1)) /
-                KelimeAviBoard.gridSize;
+        final tileSide = inner > 0
+            ? (inner - _tileGap * (KelimeAviBoard.gridSize - 1)) /
+                KelimeAviBoard.gridSize
+            : 0.0;
 
         final linePoints = [
           for (final idx in _path) _centerOfBase(idx, side),
@@ -267,6 +269,8 @@ class _KelimeAviBoardWidgetState extends State<KelimeAviBoardWidget> {
                   Padding(
                     padding: const EdgeInsets.all(_gridPadding),
                     child: GridView.builder(
+                      primary: false,
+                      padding: EdgeInsets.zero,
                       physics: const NeverScrollableScrollPhysics(),
                       itemCount: KelimeAviBoard.tileCount,
                       gridDelegate:

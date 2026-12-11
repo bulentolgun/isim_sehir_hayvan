@@ -415,66 +415,91 @@ class _HarfAlSoloPageState extends State<HarfAlSoloPage> {
                           ),
                           const SizedBox(height: 20),
 
-                          // Harf Kutuları
-                          Wrap(
-                            alignment: WrapAlignment.center,
-                            spacing: 6,
-                            runSpacing: 8,
-                            children: List.generate(_aktifSoru.harfSayisi, (i) {
-                              final bool ipucuAcik =
-                              _acilanIndeksler.contains(i);
-                              final int bosSira = boslar.indexOf(i);
-                              String gosterilen = '';
+                          // Harf Kutuları (her zaman tek sırada sığar)
+                          LayoutBuilder(
+                            builder: (context, constraints) {
+                              final count = _aktifSoru.harfSayisi > 0
+                                  ? _aktifSoru.harfSayisi
+                                  : 1;
+                              final double gap =
+                                  count >= 10 ? 3.5 : (count >= 8 ? 4.5 : 6.0);
+                              final double available =
+                                  constraints.maxWidth - gap * (count - 1);
+                              final double boxW =
+                                  (available / count).clamp(20.0, 44.0);
+                              final double boxH =
+                                  (boxW * 1.18).clamp(32.0, 48.0);
+                              final double fontSize =
+                                  (boxW * 0.56).clamp(13.0, 21.0);
+                              final double radius =
+                                  (boxW * 0.25).clamp(6.0, 11.0);
 
-                              if (_soruBitti || ipucuAcik) {
-                                gosterilen = _aktifSoru.kelime[i];
-                              } else if (_cevapModunda &&
-                                  bosSira != -1 &&
-                                  bosSira < _girilenHarfler.length) {
-                                gosterilen = _girilenHarfler[bosSira];
-                              }
+                              return FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: List.generate(count, (i) {
+                                    final bool ipucuAcik =
+                                        _acilanIndeksler.contains(i);
+                                    final int bosSira = boslar.indexOf(i);
+                                    String gosterilen = '';
 
-                              Color kutuRenk = zeminMavi;
-                              Color kenarRenk = kenarMavi;
-                              Color yaziRenk = koyuMavi;
+                                    if (_soruBitti || ipucuAcik) {
+                                      gosterilen = _aktifSoru.kelime[i];
+                                    } else if (_cevapModunda &&
+                                        bosSira != -1 &&
+                                        bosSira < _girilenHarfler.length) {
+                                      gosterilen = _girilenHarfler[bosSira];
+                                    }
 
-                              if (_soruBitti) {
-                                kutuRenk = _dogruBildi
-                                    ? const Color(0xFFDCFCE7)
-                                    : const Color(0xFFFEE2E2);
-                                kenarRenk = _dogruBildi
-                                    ? const Color(0xFF22C55E)
-                                    : Colors.redAccent;
-                              } else if (ipucuAcik) {
-                                kutuRenk = acikMavi;
-                                kenarRenk = anaMavi;
-                              } else if (_cevapModunda &&
-                                  gosterilen.isNotEmpty) {
-                                kutuRenk = const Color(0xFFFEF3C7);
-                                kenarRenk = const Color(0xFFF59E0B);
-                              }
+                                    Color kutuRenk = zeminMavi;
+                                    Color kenarRenk = kenarMavi;
+                                    Color yaziRenk = koyuMavi;
 
-                              return Container(
-                                width: _aktifSoru.harfSayisi >= 9 ? 34 : 42,
-                                height: 48,
-                                alignment: Alignment.center,
-                                decoration: BoxDecoration(
-                                  color: kutuRenk,
-                                  borderRadius: BorderRadius.circular(11),
-                                  border:
-                                  Border.all(color: kenarRenk, width: 1.8),
-                                ),
-                                child: Text(
-                                  gosterilen,
-                                  style: TextStyle(
-                                    fontSize:
-                                    _aktifSoru.harfSayisi >= 9 ? 17 : 21,
-                                    fontWeight: FontWeight.w900,
-                                    color: yaziRenk,
-                                  ),
+                                    if (_soruBitti) {
+                                      kutuRenk = _dogruBildi
+                                          ? const Color(0xFFDCFCE7)
+                                          : const Color(0xFFFEE2E2);
+                                      kenarRenk = _dogruBildi
+                                          ? const Color(0xFF22C55E)
+                                          : Colors.redAccent;
+                                    } else if (ipucuAcik) {
+                                      kutuRenk = acikMavi;
+                                      kenarRenk = anaMavi;
+                                    } else if (_cevapModunda &&
+                                        gosterilen.isNotEmpty) {
+                                      kutuRenk = const Color(0xFFFEF3C7);
+                                      kenarRenk = const Color(0xFFF59E0B);
+                                    }
+
+                                    return Padding(
+                                      padding: EdgeInsets.only(
+                                          right: i == count - 1 ? 0 : gap),
+                                      child: Container(
+                                        width: boxW,
+                                        height: boxH,
+                                        alignment: Alignment.center,
+                                        decoration: BoxDecoration(
+                                          color: kutuRenk,
+                                          borderRadius:
+                                              BorderRadius.circular(radius),
+                                          border: Border.all(
+                                              color: kenarRenk, width: 1.8),
+                                        ),
+                                        child: Text(
+                                          gosterilen,
+                                          style: TextStyle(
+                                            fontSize: fontSize,
+                                            fontWeight: FontWeight.w900,
+                                            color: yaziRenk,
+                                          ),
+                                        ),
+                                      ),
+                                    );
+                                  }),
                                 ),
                               );
-                            }),
+                            },
                           ),
 
                           if (_durumMesaji.isNotEmpty) ...[

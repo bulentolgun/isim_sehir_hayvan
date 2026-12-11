@@ -769,7 +769,16 @@ class _KelimeAviArenaPageState extends State<KelimeAviArenaPage> {
                         padding: const EdgeInsets.symmetric(horizontal: 10),
                         alignment: Alignment.centerLeft,
                         child: _foundWords.isEmpty
-                            ? _buildLiveStatusStrip()
+                            ? Text(
+                                _s.noWordsFoundYet,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: Colors.black38,
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              )
                             : ListView.separated(
                                 scrollDirection: Axis.horizontal,
                                 itemCount: _foundWords.length,

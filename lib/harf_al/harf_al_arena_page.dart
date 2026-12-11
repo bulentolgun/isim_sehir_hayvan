@@ -702,42 +702,75 @@ class _HarfAlArenaPageState extends State<HarfAlArenaPage> {
                                 color: koyuMavi),
                           ),
                           const SizedBox(height: 18),
-                          Wrap(
-                            alignment: WrapAlignment.center,
-                            spacing: 6,
-                            runSpacing: 8,
-                            children: List.generate(dogruKelime.length, (i) {
-                              final ipucu = _acilanIndeksler.contains(i);
-                              final bosIdx = bosIndeksler.indexOf(i);
-                              String ch = '';
-                              if (phase == 'round_end' ||
-                                  _benCevapladim ||
-                                  ipucu) {
-                                ch = dogruKelime[i];
-                              } else if (bosIdx != -1 &&
-                                  bosIdx < _girilenHarfler.length) {
-                                ch = _girilenHarfler[bosIdx];
-                              }
-                              return Container(
-                                width: dogruKelime.length >= 9 ? 33 : 40,
-                                height: 46,
-                                alignment: Alignment.center,
-                                decoration: BoxDecoration(
-                                  color: ipucu ? acikMavi : zeminMavi,
-                                  borderRadius: BorderRadius.circular(10),
-                                  border: Border.all(
-                                      color: ipucu ? anaMavi : kenarMavi,
-                                      width: 1.8),
-                                ),
-                                child: Text(
-                                  ch,
-                                  style: const TextStyle(
-                                      fontSize: 19,
-                                      fontWeight: FontWeight.w900,
-                                      color: koyuMavi),
+                          LayoutBuilder(
+                            builder: (context, constraints) {
+                              final count = dogruKelime.isNotEmpty
+                                  ? dogruKelime.length
+                                  : 1;
+                              final double gap =
+                                  count >= 10 ? 3.5 : (count >= 8 ? 4.5 : 6.0);
+                              final double available =
+                                  constraints.maxWidth - gap * (count - 1);
+                              final double boxW =
+                                  (available / count).clamp(20.0, 42.0);
+                              final double boxH =
+                                  (boxW * 1.18).clamp(32.0, 46.0);
+                              final double fontSize =
+                                  (boxW * 0.54).clamp(13.0, 19.0);
+                              final double radius =
+                                  (boxW * 0.24).clamp(6.0, 10.0);
+
+                              return FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: List.generate(dogruKelime.length,
+                                      (i) {
+                                    final ipucu =
+                                        _acilanIndeksler.contains(i);
+                                    final bosIdx = bosIndeksler.indexOf(i);
+                                    String ch = '';
+                                    if (phase == 'round_end' ||
+                                        _benCevapladim ||
+                                        ipucu) {
+                                      ch = dogruKelime[i];
+                                    } else if (bosIdx != -1 &&
+                                        bosIdx < _girilenHarfler.length) {
+                                      ch = _girilenHarfler[bosIdx];
+                                    }
+                                    return Padding(
+                                      padding: EdgeInsets.only(
+                                          right: i == dogruKelime.length - 1
+                                              ? 0
+                                              : gap),
+                                      child: Container(
+                                        width: boxW,
+                                        height: boxH,
+                                        alignment: Alignment.center,
+                                        decoration: BoxDecoration(
+                                          color:
+                                              ipucu ? acikMavi : zeminMavi,
+                                          borderRadius:
+                                              BorderRadius.circular(radius),
+                                          border: Border.all(
+                                              color: ipucu
+                                                  ? anaMavi
+                                                  : kenarMavi,
+                                              width: 1.8),
+                                        ),
+                                        child: Text(
+                                          ch,
+                                          style: TextStyle(
+                                              fontSize: fontSize,
+                                              fontWeight: FontWeight.w900,
+                                              color: koyuMavi),
+                                        ),
+                                      ),
+                                    );
+                                  }),
                                 ),
                               );
-                            }),
+                            },
                           ),
                           if (_hataMesaji.isNotEmpty) ...[
                             const SizedBox(height: 10),

@@ -186,4 +186,56 @@ void main() {
     // Dispose page so periodic countdown timer cancels cleanly.
     await tester.pumpWidget(const SizedBox.shrink());
   });
+
+  testWidgets('KelimeAviBoardWidget does not clip 4th row under Android status bar padding',
+      (tester) async {
+    final dictionary = (await tester.runAsync(
+      () => KelimeAviDictionary.open(
+        manager,
+        const KelimeAviOptions(
+          language: DatabaseLanguage.tr,
+          durationSeconds: 60,
+        ),
+      ),
+    ))!;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('tr'),
+        home: MediaQuery(
+          data: const MediaQueryData(
+            size: Size(360, 780),
+            padding: EdgeInsets.only(top: 48, bottom: 24),
+          ),
+          child: KelimeAviSoloPage(
+            oyuncuAdi: 'Test',
+            dictionary: dictionary,
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    final grid = tester.widget<GridView>(find.byType(GridView));
+    expect(grid.padding, EdgeInsets.zero);
+
+    final boardRect = tester.getRect(find.byType(KelimeAviBoardWidget));
+    final gridRect = tester.getRect(find.byType(GridView));
+    expect(gridRect.top, greaterThanOrEqualTo(boardRect.top));
+    expect(gridRect.bottom, lessThanOrEqualTo(boardRect.bottom));
+
+    // Verify all 16 tile cards fit completely inside the GridView bounds.
+    final tiles = find.descendant(
+      of: find.byType(GridView),
+      matching: find.byType(AnimatedScale),
+    );
+    expect(tiles, findsNWidgets(16));
+    for (var i = 0; i < 16; i++) {
+      final tileRect = tester.getRect(tiles.at(i));
+      expect(tileRect.bottom, lessThanOrEqualTo(gridRect.bottom + 0.5),
+          reason: 'Tile $i must not be clipped at the bottom');
+    }
+
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
 }
