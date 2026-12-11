@@ -1115,6 +1115,1242 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'🔗 Hemen Katıl:'**
   String get inviteLink;
+
+  /// No description provided for @friendsButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaşlar'**
+  String get friendsButton;
+
+  /// No description provided for @tabMyList.
+  ///
+  /// In tr, this message translates to:
+  /// **'Listem'**
+  String get tabMyList;
+
+  /// No description provided for @tabRequests.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstekler'**
+  String get tabRequests;
+
+  /// No description provided for @tabSearch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ara'**
+  String get tabSearch;
+
+  /// No description provided for @emptyFriendList.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz hiç arkadaşın yok.\n\'Ara\' sekmesinden ekleyebilirsin!'**
+  String get emptyFriendList;
+
+  /// No description provided for @emptyRequests.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bekleyen arkadaşlık isteğin yok.'**
+  String get emptyRequests;
+
+  /// No description provided for @searchFriendHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaşının adını tam olarak yaz...'**
+  String get searchFriendHint;
+
+  /// No description provided for @searchUserButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'KULLANICI ARA'**
+  String get searchUserButton;
+
+  /// No description provided for @cannotAddSelf.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendinize arkadaşlık isteği gönderemezsiniz!'**
+  String get cannotAddSelf;
+
+  /// No description provided for @newOpponent.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni Rakip'**
+  String get newOpponent;
+
+  /// No description provided for @addButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekle'**
+  String get addButton;
+
+  /// No description provided for @wantsToBeFriend.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaş olmak istiyor'**
+  String get wantsToBeFriend;
+
+  /// No description provided for @onlineStatus.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çevrimiçi'**
+  String get onlineStatus;
+
+  /// No description provided for @offlineStatus.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çevrimdışı'**
+  String get offlineStatus;
+
+  /// No description provided for @inviteButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Davet Et'**
+  String get inviteButton;
+
+  /// No description provided for @inviteSentText.
+  ///
+  /// In tr, this message translates to:
+  /// **'adlı oyuncuya davet gönderildi!'**
+  String get inviteSentText;
+
+  /// No description provided for @gameInviteTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'OYUN DAVETİ!'**
+  String get gameInviteTitle;
+
+  /// No description provided for @gameInviteBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'seni bir maça davet ediyor!\nKatılmak ister misin?'**
+  String get gameInviteBody;
+
+  /// No description provided for @rejectButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reddet'**
+  String get rejectButton;
+
+  /// No description provided for @acceptButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kabul Et'**
+  String get acceptButton;
+
+  /// No description provided for @roomExpired.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oda artık mevcut değil veya oyun başladı!'**
+  String get roomExpired;
+
+  /// No description provided for @inviteDownloadAppStore.
+  ///
+  /// In tr, this message translates to:
+  /// **'App Store\'dan indir'**
+  String get inviteDownloadAppStore;
+
+  /// No description provided for @inviteDownloadGooglePlay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Google Play\'den indir'**
+  String get inviteDownloadGooglePlay;
+
+  /// No description provided for @inviteContinueOnWeb.
+  ///
+  /// In tr, this message translates to:
+  /// **'Web’den devam et'**
+  String get inviteContinueOnWeb;
+
+  /// No description provided for @kelimeIslemPoints.
+  ///
+  /// In tr, this message translates to:
+  /// **'{points} Puan'**
+  String kelimeIslemPoints(int points);
+
+  /// No description provided for @kelimeIslemGainedPoints.
+  ///
+  /// In tr, this message translates to:
+  /// **'+{points} Puan'**
+  String kelimeIslemGainedPoints(int points);
+
+  /// No description provided for @kelimeIslemNumberGoal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hedef Sayıya Ulaş'**
+  String get kelimeIslemNumberGoal;
+
+  /// No description provided for @kelimeIslemExampleWord.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örnek kelime: {word}'**
+  String kelimeIslemExampleWord(String word);
+
+  /// No description provided for @kelimeIslemGuest.
+  ///
+  /// In tr, this message translates to:
+  /// **'Misafir'**
+  String get kelimeIslemGuest;
+
+  /// No description provided for @kelimeIslemInviteTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'🎮 {game} Daveti'**
+  String kelimeIslemInviteTitle(String game);
+
+  /// No description provided for @kelimeIslemInviteBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'{player} seni {game} oyununa davet ediyor.'**
+  String kelimeIslemInviteBody(String player, String game);
+
+  /// No description provided for @kelimeIslemInviteFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Davet açılamadı.'**
+  String get kelimeIslemInviteFailed;
+
+  /// No description provided for @kelimeIslemShareFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Davet paylaşılamadı. Oda kodunu kopyalayabilirsin.'**
+  String get kelimeIslemShareFailed;
+
+  /// No description provided for @kelimeIslemCardSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kelime ve matematik yarışması'**
+  String get kelimeIslemCardSubtitle;
+
+  /// No description provided for @kelimeIslemOpenPackError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kelime paketi açılamadı.'**
+  String get kelimeIslemOpenPackError;
+
+  /// No description provided for @kelimeIslemChooseJokerLetter.
+  ///
+  /// In tr, this message translates to:
+  /// **'★ Joker Yerine Geçsin İstediğin Harfi Seç'**
+  String get kelimeIslemChooseJokerLetter;
+
+  /// No description provided for @kelimeIslemNoValidWord.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçerli bir kelime kurulmadı ({points} Puan). Örnek kelime: {sampleWord}'**
+  String kelimeIslemNoValidWord(int points, String sampleWord);
+
+  /// No description provided for @kelimeIslemValidWord.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harika! \"{word}\" geçerli (+{points} Puan) 🎉'**
+  String kelimeIslemValidWord(String word, int points);
+
+  /// No description provided for @kelimeIslemInvalidWord.
+  ///
+  /// In tr, this message translates to:
+  /// **'\"{word}\" sözlükte bulunamadı ({points} Puan). Örnek kelime: {sampleWord}'**
+  String kelimeIslemInvalidWord(int points, String word, String sampleWord);
+
+  /// No description provided for @kelimeIslemInvalidOperation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu iki sayı ile geçerli tam sonuç çıkmıyor!'**
+  String get kelimeIslemInvalidOperation;
+
+  /// No description provided for @kelimeIslemExactResult.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tam İsabet! {target} sayısına ulaştın (+{points} Puan) 🎯'**
+  String kelimeIslemExactResult(int target, int points);
+
+  /// No description provided for @kelimeIslemClosestResult.
+  ///
+  /// In tr, this message translates to:
+  /// **'En yakın sonuç: {result} (Fark: {difference} → +{points} Puan)'**
+  String kelimeIslemClosestResult(int result, int difference, int points);
+
+  /// No description provided for @kelimeIslemHeader.
+  ///
+  /// In tr, this message translates to:
+  /// **'BİR KELİME BİR İŞLEM'**
+  String get kelimeIslemHeader;
+
+  /// No description provided for @kelimeIslemLongestWords.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oluşturulabilecek En Uzun Kelimeler'**
+  String get kelimeIslemLongestWords;
+
+  /// No description provided for @kelimeIslemShowResults.
+  ///
+  /// In tr, this message translates to:
+  /// **'SONUÇLARI GÖR'**
+  String get kelimeIslemShowResults;
+
+  /// No description provided for @kelimeIslemNextRoundHeader.
+  ///
+  /// In tr, this message translates to:
+  /// **'SONRAKİ TUR'**
+  String get kelimeIslemNextRoundHeader;
+
+  /// No description provided for @kelimeIslemWordRound.
+  ///
+  /// In tr, this message translates to:
+  /// **'BİR KELİME TURU'**
+  String get kelimeIslemWordRound;
+
+  /// No description provided for @kelimeIslemWordHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harflere dokunarak kelime oluştur...'**
+  String get kelimeIslemWordHint;
+
+  /// No description provided for @kelimeIslemUndo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri Al'**
+  String get kelimeIslemUndo;
+
+  /// No description provided for @kelimeIslemConfirmWord.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kelimeyi Onayla'**
+  String get kelimeIslemConfirmWord;
+
+  /// No description provided for @kelimeIslemNumberRound.
+  ///
+  /// In tr, this message translates to:
+  /// **'BİR İŞLEM TURU'**
+  String get kelimeIslemNumberRound;
+
+  /// No description provided for @kelimeIslemTarget.
+  ///
+  /// In tr, this message translates to:
+  /// **'HEDEF SAYI'**
+  String get kelimeIslemTarget;
+
+  /// No description provided for @kelimeIslemConfirmResult.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonucu Onayla'**
+  String get kelimeIslemConfirmResult;
+
+  /// No description provided for @kelimeIslemRoundsComplete.
+  ///
+  /// In tr, this message translates to:
+  /// **'{rounds} TUR TAMAMLANDI!'**
+  String kelimeIslemRoundsComplete(int rounds);
+
+  /// No description provided for @kelimeIslemGuestScoreNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Misafir puanları çevrimiçi kaydedilmez.'**
+  String get kelimeIslemGuestScoreNote;
+
+  /// No description provided for @kelimeIslemScoreSaveFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Puan kaydedilemedi. Tekrar dene.'**
+  String get kelimeIslemScoreSaveFailed;
+
+  /// No description provided for @kelimeIslemRetrySave.
+  ///
+  /// In tr, this message translates to:
+  /// **'PUANI TEKRAR KAYDET'**
+  String get kelimeIslemRetrySave;
+
+  /// No description provided for @kelimeIslemSoloScoreSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tek Kişilik ve Toplam puana kaydedildi ✓'**
+  String get kelimeIslemSoloScoreSaved;
+
+  /// No description provided for @kelimeIslemPlayAgain.
+  ///
+  /// In tr, this message translates to:
+  /// **'YENİDEN OYNA'**
+  String get kelimeIslemPlayAgain;
+
+  /// No description provided for @kelimeIslemBackToMenu.
+  ///
+  /// In tr, this message translates to:
+  /// **'Menüye Dön'**
+  String get kelimeIslemBackToMenu;
+
+  /// No description provided for @kelimeIslemWordTooShort.
+  ///
+  /// In tr, this message translates to:
+  /// **'En az 3 harfli geçerli bir kelime kur (Joker seçtiysen harf yaz).'**
+  String get kelimeIslemWordTooShort;
+
+  /// No description provided for @kelimeIslemCheckingPack.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kelime paketi kontrol ediliyor...'**
+  String get kelimeIslemCheckingPack;
+
+  /// No description provided for @kelimeIslemUnknownWord.
+  ///
+  /// In tr, this message translates to:
+  /// **'❌ \"{word}\" sözlükte bulunamadı. Tekrar deneyebilirsin!'**
+  String kelimeIslemUnknownWord(String word);
+
+  /// No description provided for @kelimeIslemSubmissionFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevap gönderilemedi. Tekrar dene.'**
+  String get kelimeIslemSubmissionFailed;
+
+  /// No description provided for @kelimeIslemInvalidSubtraction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çıkarma sonucu pozitif bir tam sayı olmalıdır.'**
+  String get kelimeIslemInvalidSubtraction;
+
+  /// No description provided for @kelimeIslemInvalidDivision.
+  ///
+  /// In tr, this message translates to:
+  /// **'{dividend} sayısı {divisor} sayısına tam bölünmüyor.'**
+  String kelimeIslemInvalidDivision(int dividend, int divisor);
+
+  /// No description provided for @kelimeIslemBoardReset.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahta sıfırlandı. Kenardaki {result} sonucu güvende! 📌'**
+  String kelimeIslemBoardReset(int result);
+
+  /// No description provided for @kelimeIslemMatchResults.
+  ///
+  /// In tr, this message translates to:
+  /// **'🏆 MAÇ SONU PUAN TABLOSU'**
+  String get kelimeIslemMatchResults;
+
+  /// No description provided for @kelimeIslemRoomPackError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Odanın kelime paketi doğrulanamadı.'**
+  String get kelimeIslemRoomPackError;
+
+  /// No description provided for @kelimeIslemSubmittedCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gönderen: {submitted}/{total}'**
+  String kelimeIslemSubmittedCount(int submitted, int total);
+
+  /// No description provided for @kelimeIslemYourScore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Puanın: {points}'**
+  String kelimeIslemYourScore(int points);
+
+  /// No description provided for @kelimeIslemWordGoal.
+  ///
+  /// In tr, this message translates to:
+  /// **'En Uzun Kelimeyi Kur'**
+  String get kelimeIslemWordGoal;
+
+  /// No description provided for @kelimeIslemJoker.
+  ///
+  /// In tr, this message translates to:
+  /// **'Joker'**
+  String get kelimeIslemJoker;
+
+  /// No description provided for @kelimeIslemClear.
+  ///
+  /// In tr, this message translates to:
+  /// **'Temizle'**
+  String get kelimeIslemClear;
+
+  /// No description provided for @kelimeIslemCheckingAnswer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kontrol Ediliyor...'**
+  String get kelimeIslemCheckingAnswer;
+
+  /// No description provided for @kelimeIslemBoardResult.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahta: {result} (Fark: {difference})'**
+  String kelimeIslemBoardResult(int result, int difference);
+
+  /// No description provided for @kelimeIslemSavedResult.
+  ///
+  /// In tr, this message translates to:
+  /// **'📌 Kenarda: {result} (Fark: {difference})'**
+  String kelimeIslemSavedResult(int result, int difference);
+
+  /// No description provided for @kelimeIslemConfirmBestResult.
+  ///
+  /// In tr, this message translates to:
+  /// **'En İyi Sonucu Onayla ({result})'**
+  String kelimeIslemConfirmBestResult(int result);
+
+  /// No description provided for @kelimeIslemSaveAndReset.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kenara Koy & Sıfırla'**
+  String get kelimeIslemSaveAndReset;
+
+  /// No description provided for @kelimeIslemAnswerSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevabın Kaydedildi! +{points} Puan 🎉'**
+  String kelimeIslemAnswerSaved(int points);
+
+  /// No description provided for @kelimeIslemWaitingForPlayers.
+  ///
+  /// In tr, this message translates to:
+  /// **'Diğer yarışmacılar bekleniyor ({submitted}/{total})...'**
+  String kelimeIslemWaitingForPlayers(int submitted, int total);
+
+  /// No description provided for @kelimeIslemExactWinner.
+  ///
+  /// In tr, this message translates to:
+  /// **'🎯 {player} Tam İsabet Yaptı!'**
+  String kelimeIslemExactWinner(String player);
+
+  /// No description provided for @kelimeIslemRoundResultsNumbered.
+  ///
+  /// In tr, this message translates to:
+  /// **'⏱ {round}. Tur Sonuçları'**
+  String kelimeIslemRoundResultsNumbered(int round);
+
+  /// No description provided for @kelimeIslemExampleSolution.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örnek Çözüm: {solution}'**
+  String kelimeIslemExampleSolution(String solution);
+
+  /// No description provided for @kelimeIslemNoAnswer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Cevap gönderilmedi'**
+  String get kelimeIslemNoAnswer;
+
+  /// No description provided for @kelimeIslemTotalScore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam: {points}'**
+  String kelimeIslemTotalScore(int points);
+
+  /// No description provided for @kelimeIslemNextRound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki Tur'**
+  String get kelimeIslemNextRound;
+
+  /// No description provided for @kelimeIslemWaitingForNextRound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oda kurucusunun sonraki turu başlatması bekleniyor...'**
+  String get kelimeIslemWaitingForNextRound;
+
+  /// No description provided for @kelimeIslemTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir Kelime Bir İşlem'**
+  String get kelimeIslemTitle;
+
+  /// No description provided for @kelimeIslemInviteOnWhatsApp.
+  ///
+  /// In tr, this message translates to:
+  /// **'WhatsApp ile Davet Gönder'**
+  String get kelimeIslemInviteOnWhatsApp;
+
+  /// No description provided for @kelimeIslemWaitingForHost.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kurucunun oyunu başlatması bekleniyor...'**
+  String get kelimeIslemWaitingForHost;
+
+  /// No description provided for @kelimeIslemLeaveRoom.
+  ///
+  /// In tr, this message translates to:
+  /// **'Odadan Ayrıl'**
+  String get kelimeIslemLeaveRoom;
+
+  /// No description provided for @kelimeIslemArenaSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'ZEKA & MATEMATİK ARENASI'**
+  String get kelimeIslemArenaSubtitle;
+
+  /// No description provided for @kelimeIslemWelcome.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hoş geldin, {player}!'**
+  String kelimeIslemWelcome(String player);
+
+  /// No description provided for @kelimeIslemInstructions.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sekiz harf ve bir jokerle en uzun kelimeyi kur. Ardından altı sayıyla hedef sayıya ulaş.'**
+  String get kelimeIslemInstructions;
+
+  /// No description provided for @kelimeIslemMultiplayer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çoklu'**
+  String get kelimeIslemMultiplayer;
+
+  /// No description provided for @kelimeIslemDifficulty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kelime zorluğu'**
+  String get kelimeIslemDifficulty;
+
+  /// No description provided for @kelimeIslemPlaySolo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tek Başına Oyna'**
+  String get kelimeIslemPlaySolo;
+
+  /// No description provided for @kelimeIslemPlayWithFriends.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaşınla Oyna (2–10 Kişi)'**
+  String get kelimeIslemPlayWithFriends;
+
+  /// No description provided for @kelimeIslemRoomPackChanged.
+  ///
+  /// In tr, this message translates to:
+  /// **'Odanın kelime paketi değişti.'**
+  String get kelimeIslemRoomPackChanged;
+
+  /// No description provided for @kelimeIslemInvalidIntegerOperation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçersiz tam sayı işlemi!'**
+  String get kelimeIslemInvalidIntegerOperation;
+
+  /// No description provided for @kelimeIslemPvpInvalidWord.
+  ///
+  /// In tr, this message translates to:
+  /// **'{word} (geçersiz, {points} Puan)'**
+  String kelimeIslemPvpInvalidWord(int points, String word);
+
+  /// No description provided for @kelimeIslemPvpNoWord.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçerli bir kelime kurulmadı ({points} Puan)'**
+  String kelimeIslemPvpNoWord(int points);
+
+  /// No description provided for @kelimeIslemPvpWin.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tebrikler, Kazandın! 🏆\n+{points} Puan'**
+  String kelimeIslemPvpWin(int points);
+
+  /// No description provided for @kelimeIslemPvpLoss.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rakibin Kazandı! 😢\nPuanın: {points}'**
+  String kelimeIslemPvpLoss(int points);
+
+  /// No description provided for @kelimeIslemPvpTie.
+  ///
+  /// In tr, this message translates to:
+  /// **'Berabere! 🤝\nPuan: {points}'**
+  String kelimeIslemPvpTie(int points);
+
+  /// No description provided for @kelimeIslemMatchOver.
+  ///
+  /// In tr, this message translates to:
+  /// **'MAÇ BİTTİ!'**
+  String get kelimeIslemMatchOver;
+
+  /// No description provided for @kelimeIslemBackToLobby.
+  ///
+  /// In tr, this message translates to:
+  /// **'Lobiye Dön'**
+  String get kelimeIslemBackToLobby;
+
+  /// No description provided for @kelimeIslemWaitingForPlayer.
+  ///
+  /// In tr, this message translates to:
+  /// **'{player} bekleniyor...'**
+  String kelimeIslemWaitingForPlayer(String player);
+
+  /// No description provided for @kelimeIslemRoundResults.
+  ///
+  /// In tr, this message translates to:
+  /// **'TUR SONUÇLARI'**
+  String get kelimeIslemRoundResults;
+
+  /// No description provided for @kelimeIslemFinishMatch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Maçı Bitir'**
+  String get kelimeIslemFinishMatch;
+
+  /// No description provided for @kelimeIslemLeaderboardTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'LİDERLİK TABLOSU'**
+  String get kelimeIslemLeaderboardTitle;
+
+  /// No description provided for @kelimeIslemOverall.
+  ///
+  /// In tr, this message translates to:
+  /// **'Genel Toplam'**
+  String get kelimeIslemOverall;
+
+  /// No description provided for @kelimeIslemPvp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rakipli (PvP)'**
+  String get kelimeIslemPvp;
+
+  /// No description provided for @kelimeIslemLeaderboardError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Skorlar yüklenirken hata oluştu.'**
+  String get kelimeIslemLeaderboardError;
+
+  /// No description provided for @kelimeIslemEmptyLeaderboard.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz kayıtlı skor yok.\nİlk oyunu oynayıp zirveye yerleş!'**
+  String get kelimeIslemEmptyLeaderboard;
+
+  /// No description provided for @kelimeIslemSoloShort.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tek'**
+  String get kelimeIslemSoloShort;
+
+  /// No description provided for @appLanguageTooltip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulama dili'**
+  String get appLanguageTooltip;
+
+  /// No description provided for @guestPlayer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Misafir'**
+  String get guestPlayer;
+
+  /// No description provided for @welcomeNamedPlayer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hoş geldin, {player}!'**
+  String welcomeNamedPlayer(String player);
+
+  /// No description provided for @readyNamedPlayer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazır mısın, {player}?'**
+  String readyNamedPlayer(String player);
+
+  /// No description provided for @roomInviteSignIn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oda daveti alındı (kod: {code}). Katılmak için giriş yap.'**
+  String roomInviteSignIn(String code);
+
+  /// No description provided for @roomInviteDetected.
+  ///
+  /// In tr, this message translates to:
+  /// **'Davet algılandı! Odaya yönlendiriliyorsunuz...'**
+  String get roomInviteDetected;
+
+  /// No description provided for @roomInviteFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Davet açılamadı.'**
+  String get roomInviteFailed;
+
+  /// No description provided for @roomInviteShareFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Davet paylaşılamadı. Oda kodunu kopyalayabilirsin.'**
+  String get roomInviteShareFailed;
+
+  /// No description provided for @namedGameInviteTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'🎮 {game} Daveti'**
+  String namedGameInviteTitle(String game);
+
+  /// No description provided for @namedGameInviteBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'{player} seni {game} oyununa davet ediyor.'**
+  String namedGameInviteBody(String player, String game);
+
+  /// No description provided for @profileNicknamePrompt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlamak için bir takma ad girin'**
+  String get profileNicknamePrompt;
+
+  /// No description provided for @nicknameLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takma Adınız'**
+  String get nicknameLabel;
+
+  /// No description provided for @continueButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam Et'**
+  String get continueButton;
+
+  /// No description provided for @nicknameTaken.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu takma ad zaten alınmış! Farklı bir isim deneyiniz.'**
+  String get nicknameTaken;
+
+  /// No description provided for @nicknameDialogTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yarışmacı Adın Ne Olsun?'**
+  String get nicknameDialogTitle;
+
+  /// No description provided for @nicknameExample.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örn: Oyuncu123'**
+  String get nicknameExample;
+
+  /// No description provided for @nicknameRequired.
+  ///
+  /// In tr, this message translates to:
+  /// **'Lütfen bir isim girin'**
+  String get nicknameRequired;
+
+  /// No description provided for @nicknameMinLength.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takma ad en az {count} karakter olmalı.'**
+  String nicknameMinLength(int count);
+
+  /// No description provided for @beginButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'BAŞLA'**
+  String get beginButton;
+
+  /// No description provided for @tournamentFinished.
+  ///
+  /// In tr, this message translates to:
+  /// **'🏆 TURNUVA BİTTİ 🏆'**
+  String get tournamentFinished;
+
+  /// No description provided for @tournamentChampions.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşte Şampiyonlar!'**
+  String get tournamentChampions;
+
+  /// No description provided for @scoreWithPoints.
+  ///
+  /// In tr, this message translates to:
+  /// **'{points} Puan'**
+  String scoreWithPoints(int points);
+
+  /// No description provided for @commonSelfInvite.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendine arkadaşlık isteği gönderemezsin.'**
+  String get commonSelfInvite;
+
+  /// No description provided for @commonInviteFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstek gönderilemedi. Tekrar dene.'**
+  String get commonInviteFailed;
+
+  /// No description provided for @commonActionFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşlem başarısız. Tekrar dene.'**
+  String get commonActionFailed;
+
+  /// No description provided for @commonPlayWithFriends.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaşlarınla Yarış (2–10 Kişi)'**
+  String get commonPlayWithFriends;
+
+  /// No description provided for @commonCreateRoom.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oda Kur'**
+  String get commonCreateRoom;
+
+  /// No description provided for @commonJoinByCode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kodla Katıl'**
+  String get commonJoinByCode;
+
+  /// No description provided for @commonFriendName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaşının kullanıcı adı…'**
+  String get commonFriendName;
+
+  /// No description provided for @commonSendRequest.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstek Gönder'**
+  String get commonSendRequest;
+
+  /// No description provided for @commonSentFriendRequest.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaşlık isteği gönderdi'**
+  String get commonSentFriendRequest;
+
+  /// No description provided for @commonInviteFriends.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaşların (Oda Kur ve Davet Et)'**
+  String get commonInviteFriends;
+
+  /// No description provided for @commonCreateRoomFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oda kurulamadı. Tekrar dene.'**
+  String get commonCreateRoomFailed;
+
+  /// No description provided for @commonJoinRoom.
+  ///
+  /// In tr, this message translates to:
+  /// **'Odaya Katıl'**
+  String get commonJoinRoom;
+
+  /// No description provided for @commonConnectionFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantı kurulamadı. Tekrar dene.'**
+  String get commonConnectionFailed;
+
+  /// No description provided for @commonShareCodeInstructions.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arkadaşların aşağıdaki kodu kullanarak odaya katılabilir.'**
+  String get commonShareCodeInstructions;
+
+  /// No description provided for @commonInviteWhatsApp.
+  ///
+  /// In tr, this message translates to:
+  /// **'WhatsApp ile Davet Gönder'**
+  String get commonInviteWhatsApp;
+
+  /// No description provided for @commonSendInviteCode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kodu Davet Olarak Gönder'**
+  String get commonSendInviteCode;
+
+  /// No description provided for @commonStartFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyun başlatılamadı. Tekrar dene.'**
+  String get commonStartFailed;
+
+  /// No description provided for @commonWaitingForPlayers.
+  ///
+  /// In tr, this message translates to:
+  /// **'En az 2 kişi bekleniyor…'**
+  String get commonWaitingForPlayers;
+
+  /// No description provided for @commonWaitingForHost.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kurucunun oyunu başlatması bekleniyor…'**
+  String get commonWaitingForHost;
+
+  /// No description provided for @commonLeaveFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Odadan ayrılamadın. Tekrar dene.'**
+  String get commonLeaveFailed;
+
+  /// No description provided for @commonLeaveRoom.
+  ///
+  /// In tr, this message translates to:
+  /// **'Odadan Ayrıl'**
+  String get commonLeaveRoom;
+
+  /// No description provided for @commonClose.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapat'**
+  String get commonClose;
+
+  /// No description provided for @commonLeaderboard.
+  ///
+  /// In tr, this message translates to:
+  /// **'Liderlik Tablosu'**
+  String get commonLeaderboard;
+
+  /// No description provided for @commonLeaderboardFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıralama yüklenemedi.'**
+  String get commonLeaderboardFailed;
+
+  /// No description provided for @commonNoScores.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz kayıtlı puan yok.'**
+  String get commonNoScores;
+
+  /// No description provided for @commonTotal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam'**
+  String get commonTotal;
+
+  /// No description provided for @commonSolo.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tek Kişilik'**
+  String get commonSolo;
+
+  /// No description provided for @commonMultiplayer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çoklu (Arena)'**
+  String get commonMultiplayer;
+
+  /// No description provided for @commonRetry.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekrar Dene'**
+  String get commonRetry;
+
+  /// No description provided for @commonSubmit.
+  ///
+  /// In tr, this message translates to:
+  /// **'GÖNDER'**
+  String get commonSubmit;
+
+  /// No description provided for @commonDelete.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sil'**
+  String get commonDelete;
+
+  /// No description provided for @commonRoundOver.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tur Bitti'**
+  String get commonRoundOver;
+
+  /// No description provided for @commonFinalResults.
+  ///
+  /// In tr, this message translates to:
+  /// **'Final Sonuçlarını Göster'**
+  String get commonFinalResults;
+
+  /// No description provided for @commonNextRoundFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonraki tur başlatılamadı. Tekrar dene.'**
+  String get commonNextRoundFailed;
+
+  /// No description provided for @commonConnectionTimedOut.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantı zaman aşımı nedeniyle odadan ayrıldın.'**
+  String get commonConnectionTimedOut;
+
+  /// No description provided for @commonScoreSaveFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Liderlik puanı kaydedilemedi.'**
+  String get commonScoreSaveFailed;
+
+  /// No description provided for @commonReadPackFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kelime paketi okunamadı. Tekrar dene.'**
+  String get commonReadPackFailed;
+
+  /// No description provided for @commonAlreadyFriend.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} zaten arkadaş listende!'**
+  String commonAlreadyFriend(String name);
+
+  /// No description provided for @commonPendingRequest.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} için zaten bekleyen bir isteğin var.'**
+  String commonPendingRequest(String name);
+
+  /// No description provided for @commonRequestSent.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} kişisine arkadaşlık isteği gönderildi!'**
+  String commonRequestSent(String name);
+
+  /// No description provided for @commonFriendAdded.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} artık arkadaş listende!'**
+  String commonFriendAdded(String name);
+
+  /// No description provided for @commonIncomingRequests.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gelen Arkadaşlık İstekleri ({count})'**
+  String commonIncomingRequests(int count);
+
+  /// No description provided for @commonStartGame.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyunu Başlat ({count} Kişi)'**
+  String commonStartGame(int count);
+
+  /// No description provided for @commonRoomTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyun Odası ({count}/10)'**
+  String commonRoomTitle(int count);
+
+  /// No description provided for @commonInvitation.
+  ///
+  /// In tr, this message translates to:
+  /// **'{game} oyunuma katıl! Oda kodu: {code}'**
+  String commonInvitation(String game, String code);
+
+  /// No description provided for @gameSelectionTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyun Seçimi'**
+  String get gameSelectionTitle;
+
+  /// No description provided for @gameSelectionPrompt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hangi oyunu oynamak istersin?'**
+  String get gameSelectionPrompt;
+
+  /// No description provided for @categoriesCardDescription.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kelime ve kategori oyunu'**
+  String get categoriesCardDescription;
+
+  /// No description provided for @playGameButton.
+  ///
+  /// In tr, this message translates to:
+  /// **'OYNA'**
+  String get playGameButton;
+
+  /// No description provided for @hangmanTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adam Asmaca'**
+  String get hangmanTitle;
+
+  /// No description provided for @hangmanCardDescription.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kelimeleri tahmin et'**
+  String get hangmanCardDescription;
+
+  /// No description provided for @wordleTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kelime Bul (Wordle)'**
+  String get wordleTitle;
+
+  /// No description provided for @wordleCardDescription.
+  ///
+  /// In tr, this message translates to:
+  /// **'5 harfli gizli kelimeyi 6 hakta bul'**
+  String get wordleCardDescription;
+
+  /// No description provided for @harfAlTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harf Al'**
+  String get harfAlTitle;
+
+  /// No description provided for @harfAlCardDescription.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harf alarak kelimeleri hızlıca bil'**
+  String get harfAlCardDescription;
+
+  /// No description provided for @sonHarfTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son Harf Zinciri'**
+  String get sonHarfTitle;
+
+  /// No description provided for @sonHarfCardDescription.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son harften kelime türet, bombayı pasla'**
+  String get sonHarfCardDescription;
+
+  /// No description provided for @tabooTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tabu'**
+  String get tabooTitle;
+
+  /// No description provided for @tabooCardDescription.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yasaklı kelimeleri kullanmadan anlat'**
+  String get tabooCardDescription;
+
+  /// No description provided for @userAgreementText.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanıcı Sözleşmesini okudum. Uygulama içinde uygunsuz, küfürlü veya rahatsız edici içeriklere kesinlikle tolerans gösterilmeyeceğini kabul ediyorum.'**
+  String get userAgreementText;
+
+  /// No description provided for @userAgreementRequired.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oyuna girmek için Kullanıcı Sözleşmesini kabul etmelisiniz.'**
+  String get userAgreementRequired;
+
+  /// No description provided for @reportPlayerTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şikayet Et / Engelle'**
+  String get reportPlayerTitle;
+
+  /// No description provided for @reportPlayerDescription.
+  ///
+  /// In tr, this message translates to:
+  /// **'\'{player}\' adlı kullanıcıyı uygunsuz içerik nedeniyle şikayet etmek ve engellemek istiyor musunuz?\n\nBu şikayet 24 saat içinde incelenecek ve kullanıcı ekranınızdan gizlenecektir.'**
+  String reportPlayerDescription(String player);
+
+  /// No description provided for @reportPlayerBlock.
+  ///
+  /// In tr, this message translates to:
+  /// **'Engelle'**
+  String get reportPlayerBlock;
+
+  /// No description provided for @reportPlayerSuccess.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanıcı engellendi. Artık görünmeyecek.'**
+  String get reportPlayerSuccess;
+
+  /// No description provided for @reportPlayerTooltip.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şikayet Et ve Engelle'**
+  String get reportPlayerTooltip;
+
+  /// No description provided for @hangmanDefinitionHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'İpucu: {clue}'**
+  String hangmanDefinitionHint(String clue);
 }
 
 class _AppLocalizationsDelegate

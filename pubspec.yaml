@@ -2,8 +2,7 @@ name: isim_sehir_hayvan
 description: "İsim Şehir Hayvan Oyunu - Çok Oyunculu Kelime Oyunu"
 publish_to: 'none'
 
-version: 1.0.2+24
-
+version: 1.1.0+27
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
@@ -11,12 +10,11 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_localizations:    # 🚀 YENİ EKLENEN (flutter ile aynı hizada olmalı)
+  flutter_localizations:
     sdk: flutter
-  intl: any                 # 🚀 YENİ EKLENEN (flutter ile aynı hizada olmalı)
+  intl: any
 
-
-  device_info_plus: ^10.1.2 # Veya güncel sürümü
+  device_info_plus: ^10.1.2
   # Google AdMob Reklam Paketi
   google_mobile_ads: ^9.0.0
 
@@ -24,35 +22,37 @@ dependencies:
   firebase_core: ^3.4.0
   firebase_auth: ^5.1.1
   cloud_firestore: ^5.0.0
-  google_generative_ai: ^0.4.7
 
   # Yerel Veritabanı ve Önbellek
   sqflite: ^2.4.3
   path: ^1.9.1
+  crypto: ^3.0.7
   shared_preferences: ^2.5.5
 
   # Ağ / Senkronizasyon
   http: ^1.6.0
+  web: ^1.1.1
 
   # Paylaşım ve Derin Link (Deep Link) Paketleri
   share_plus: ^12.0.2
   app_links: ^7.2.1
 
-  # UI İkon Paketleri (İsteğe bağlı, Material Icon'lar için varsayılan)
+  # UI İkon Paketleri
   cupertino_icons: ^1.0.8
-  url_launcher: ^6.3.2
+  audioplayers: ^6.8.1
+  url_launcher: ^6.3.3
   change_app_package_name: ^1.5.0
   firebase_crashlytics: ^4.3.10
   flutter_dotenv: ^6.0.1
   app_tracking_transparency: ^2.0.7
   firebase_database: ^11.3.10
   sqflite_common_ffi_web: ^1.1.2
-  firebase_vertexai: ^1.8.3
   cloud_functions: ^5.6.2
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  sqflite_common_ffi: ^2.4.2+1
   flutter_lints: ^4.0.0
   flutter_native_splash: ^2.4.8
   flutter_launcher_icons: ^0.14.4
@@ -63,11 +63,108 @@ flutter:
 
   # 🎯 Veritabanı ve Medya Dosyaları Tanımı
   assets:
+    - assets/turkce_sozluk.db
+    - assets/turkce_sozluk.sql
     - assets/game_data.sql
-    - assets/logo.png
+    - database_release/v8.8.0/manifest.json
+    - database_release/v8.8.0/tr/isim_sehir.db.gz
+    - database_release/v8.8.0/tr/wordle.db.gz
+    - database_release/v8.8.0/tr/puzzle.db.gz
+    - database_release/v8.8.0/tr/kelime_zinciri.db.gz
+    - database_release/v8.8.0/tr/bir_kelime_bir_islem.db.gz
+    - database_release/v8.8.0/en/isim_sehir.db.gz
+    - database_release/v8.8.0/en/wordle.db.gz
+    - database_release/v8.8.0/en/puzzle.db.gz
+    - database_release/v8.8.0/en/kelime_zinciri.db.gz
+    - database_release/v8.8.0/en/bir_kelime_bir_islem.db.gz
+    - database_release/v8.8.0/de/isim_sehir.db.gz
+    - database_release/v8.8.0/de/wordle.db.gz
+    - database_release/v8.8.0/de/puzzle.db.gz
+    - database_release/v8.8.0/de/kelime_zinciri.db.gz
+    - database_release/v8.8.0/de/bir_kelime_bir_islem.db.gz
+    - database_release/v8.8.0/es/isim_sehir.db.gz
+    - database_release/v8.8.0/es/wordle.db.gz
+    - database_release/v8.8.0/es/puzzle.db.gz
+    - database_release/v8.8.0/es/kelime_zinciri.db.gz
+    - database_release/v8.8.0/es/bir_kelime_bir_islem.db.gz
+    - assets/data/isim_sehir_bot_words.txt
+    - assets/harf_al_sozluk.json
+    - assets/data/tabu_kartlari_genisletilmis.json
+    - assets/data/tabu_kartlari_diller.json
+    - assets/audio/crystal_flow_loop.wav
+    - assets/logo.webp
+    - assets/arkaplan.webp
 
+    # --- DİLLERE GÖRE ANA LOGOLAR ---
+    - assets/ana_logo_tr.webp
+    - assets/ana_logo_en.webp
+    - assets/ana_logo_de.webp
+    - assets/ana_logo_es.webp
 
-# DİKKAT: Bu kısım içeride değil, tamamen en sola yaslı olmalı!
+    # --- OYUN MODU BAŞLIKLARI ---
+    - assets/baslik_mod_tr.webp
+    - assets/baslik_mod_en.webp
+    - assets/baslik_mod_de.webp
+    - assets/baslik_mod_es.webp
+
+    # --- OYUN MODU BUTONLARI ---
+    - assets/btn_arkadas_tr.webp
+    - assets/btn_arkadas_en.webp
+    - assets/btn_arkadas_de.webp
+    - assets/btn_arkadas_es.webp
+    - assets/btn_rakip_tr.webp
+    - assets/btn_rakip_en.webp
+    - assets/btn_rakip_de.webp
+    - assets/btn_rakip_es.webp
+    - assets/btn_geri_tr.webp
+    - assets/btn_geri_en.webp
+    - assets/btn_geri_de.webp
+    - assets/btn_geri_es.webp
+
+    # --- TURNUVA SEÇİM EKRANI ---
+    - assets/baslik_turnuva_tr.webp
+    - assets/baslik_turnuva_en.webp
+    - assets/baslik_turnuva_de.webp
+    - assets/baslik_turnuva_es.webp
+    - assets/btn_1tur_tr.webp
+    - assets/btn_1tur_en.webp
+    - assets/btn_1tur_de.webp
+    - assets/btn_1tur_es.webp
+    - assets/btn_3tur_tr.webp
+    - assets/btn_3tur_en.webp
+    - assets/btn_3tur_de.webp
+    - assets/btn_3tur_es.webp
+    - assets/btn_5tur_tr.webp
+    - assets/btn_5tur_en.webp
+    - assets/btn_5tur_de.webp
+    - assets/btn_5tur_es.webp
+
+    # --- ARKADAŞ ODASI BAŞLIKLARI ---
+    - assets/baslik_arkadas_tr.webp
+    - assets/baslik_arkadas_en.webp
+    - assets/baslik_arkadas_de.webp
+    - assets/baslik_arkadas_es.webp
+
+    # --- ODA OLUŞTUR BUTONLARI ---
+    - assets/btn_oda_olustur_tr.webp
+    - assets/btn_oda_olustur_en.webp
+    - assets/btn_oda_olustur_de.webp
+    - assets/btn_oda_olustur_es.webp
+
+    # --- KOD İLE KATIL BUTONLARI ---
+    - assets/btn_kod_katil_tr.webp
+    - assets/btn_kod_katil_en.webp
+    - assets/btn_kod_katil_de.webp
+    - assets/btn_kod_katil_es.webp
+    - assets/bos_ust_pano.webp
+    - assets/sonuc_kazandin.webp
+    - assets/sonuc_kaybettin.webp
+    - assets/sonuc_berabere.webp
+    - assets/logo_game_zone.webp
+    - assets/logo_isim_sehir.webp
+    - assets/logo_adam_asmaca.webp
+    - assets/logo_kelime_islem.webp
+
 flutter_native_splash:
   color: "#ffffff"
   image: assets/logo.png

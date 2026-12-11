@@ -1,13 +1,16 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- 🚀 İNTERNET İZNİ 🚀 -->
-    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- SECTION 1: PERMISSIONS -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application
         android:label="İsim Şehir"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
 
+        <!-- SECTION 2: MAIN ACTIVITY -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -21,46 +24,66 @@
             <meta-data
                 android:name="io.flutter.embedding.android.NormalTheme"
                 android:resource="@style/NormalTheme" />
+            <meta-data android:name="flutter_deeplinking_enabled" android:value="false" />
 
-            <!-- 1. NORMAL UYGULAMA BAŞLATICI -->
+            <!-- SUBSECTION 2.1: APP LAUNCHER -->
             <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-                <category android:name="android.intent.category.LAUNCHER"/>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- 2. 🚀 BİRLEŞTİRİLMİŞ DEEP LINK ANTENİ (İsim Şehir Odaya Katılma) 🚀 -->
+            <!-- Room invitations -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <!-- Hem ana sayfayı hem de /join uzantılı odaya katılma linklerini tek antende dinliyoruz -->
-                <data android:scheme="https" android:host="isim-sehir-multiplayer.web.app" />
-                <data android:scheme="https" android:host="isim-sehir-multiplayer.web.app" android:pathPrefix="/join" />
+                <data
+                    android:scheme="https"
+                    android:host="www.isimsehiroyunu.com"
+                    android:path="/join" />
             </intent-filter>
+
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="isimsehiroyunu.com" />
+                <data
+                    android:scheme="https"
+                    android:host="isim-sehir-multiplayer.web.app"
+                    android:path="/join" />
             </intent-filter>
 
         </activity>
 
+        <!-- SECTION 3: FLUTTER AND ADMOB -->
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
 
-        <!-- Google AdMob Kimligi -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-1815802672526148~8400284059"/>
+            android:value="ca-app-pub-1815802672526148~8400284059" />
 
     </application>
 
+    <!-- SECTION 4: QUERIES FOR URL_LAUNCHER (WHATSAPP, WEB, MAIL) -->
     <queries>
         <intent>
-            <action android:name="android.intent.action.PROCESS_TEXT"/>
-            <data android:mimeType="text/plain"/>
+            <action android:name="android.intent.action.PROCESS_TEXT" />
+            <data android:mimeType="text/plain" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="whatsapp" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="mailto" />
         </intent>
     </queries>
+
 </manifest>

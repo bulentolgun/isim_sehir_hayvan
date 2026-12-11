@@ -9414,7 +9414,7 @@ INSERT INTO words (category_id, first_letter, word_value) VALUES (1, 'p', 'polat
 INSERT INTO words (category_id, first_letter, word_value) VALUES (1, 'p', 'polat');
 INSERT INTO words (category_id, first_letter, word_value) VALUES (1, 'p', 'pori');
 INSERT INTO words (category_id, first_letter, word_value) VALUES (1, 'p', 'poyraz');
-INSERT INTO words (category_id, first_letter, word_value) VALUES (1, 'p', 'prenses')
+INSERT INTO words (category_id, first_letter, word_value) VALUES (1, 'p', 'prenses');
 INSERT INTO words (category_id, first_letter, word_value) VALUES (1, 'p', 'pullu');
 INSERT INTO words (category_id, first_letter, word_value) VALUES (1, 'p', 'punar');
 INSERT INTO words (category_id, first_letter, word_value) VALUES (1, 'p', 'purçek');
@@ -14272,6 +14272,21 @@ INSERT INTO words (category_id, first_letter, word_value, lang) VALUES
 -- Y, Z HARFLERİ
 (1, 'y', 'Yolanda', 'es'), (2, 'y', 'Yokohama', 'es'), (3, 'y', 'Yegua', 'es'), (4, 'y', 'Yuca', 'es'), (5, 'y', 'Yate', 'es'), (6, 'y', 'Yemen', 'es'),
 (1, 'z', 'Zoe', 'es'), (2, 'z', 'Zaragoza', 'es'), (3, 'z', 'Zorro', 'es'), (4, 'z', 'Zanahoria', 'es'), (5, 'z', 'Zapato', 'es'), (6, 'z', 'Zambia', 'es');
+
+INSERT INTO words (category_id, first_letter, word_value, lang) VALUES
+(1, 'f', 'fatma gül', 'tr'),
+(1, 'f', 'fatma nur', 'tr'),
+(3, 'a', 'ak balina', 'tr'),
+(3, 'a', 'ağaç yılanı', 'tr'),
+(3, 'd', 'deniz anası', 'tr'),
+(3, 'd', 'deniz atı', 'tr'),
+(4, 'c', 'cennet hurması', 'tr'),
+(4, 'd', 'deve tabanı', 'tr'),
+(4, 'e', 'ejderha meyvesi', 'tr'),
+(4, 'e', 'ekmek ağacı meyvesi', 'tr'),
+(4, 'k', 'kasım patı', 'tr'),
+(4, 'o', 'orman gülü', 'tr'),
+(4, 't', 'taze fasulye', 'tr');
 
 
 

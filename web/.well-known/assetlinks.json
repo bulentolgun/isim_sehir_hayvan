@@ -1,0 +1,17 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.tamam.isim_sehir_hayvan",
+      "sha256_cert_fingerprints": [
+        "37:DA:7A:41:E5:56:DB:21:4F:C0:3C:AA:F6:A1:52:BB:59:A8:3C:13:43:B2:E5:42:47:DC:00:5D:32:5B:04:6A",
+        "F6:52:2A:DB:AF:79:F9:71:7B:8C:10:7B:B3:C4:41:04:F7:B6:64:F1:C9:45:FC:7E:10:B9:04:98:7D:CC:EC:26",
+        "3F:A9:48:9D:FE:0A:8A:26:77:E7:13:61:E0:FB:0F:6D:56:B5:E6:67:AA:CE:53:68:49:3C:B7:68:0E:F0:EA:E8",
+        "F6:10:90:B9:40:B5:B5:D0:1D:0E:41:6E:06:57:65:6D:68:C0:12:B8:6D:C9:C4:B8:50:0D:FF:F3:19:B4:38:38"
+      ]
+    }
+  }
+]

@@ -78,7 +78,7 @@ class DefaultFirebaseOptions {
     appId: '1:617858400184:android:9e75b5cc98c3fb7acd594d',
     messagingSenderId: '617858400184',
     projectId: 'isim-sehir-multiplayer',
-    databaseURL: 'https://isim-sehir-multiplayer-default-rtdb.firebaseio.com',
+    databaseURL: 'https://isim-sehir-multiplayer-default-rtdb.europe-west1.firebasedatabase.app',
     storageBucket: 'isim-sehir-multiplayer.firebasestorage.app',
   );
   // ----------------------------------------

@@ -123,10 +123,14 @@ class GeminiService {
       }
     } on TimeoutException catch (_) {
       print("⏳ Sunucu API Yanıt Vermedi (Zaman Aşımı)");
-      for (var item in geminiyeSorulacaklar) sonuclar[item["anahtar"]] = false;
+      for (var item in geminiyeSorulacaklar) {
+        sonuclar[item["anahtar"]] = false;
+      }
     } catch (e) {
       print("🚨 Sunucu API Genel Hatası: $e");
-      for (var item in geminiyeSorulacaklar) sonuclar[item["anahtar"]] = false;
+      for (var item in geminiyeSorulacaklar) {
+        sonuclar[item["anahtar"]] = false;
+      }
     }
 
     return sonuclar;
@@ -240,19 +244,18 @@ RESPONDE ESTRICTAMENTE en formato JSON con valores booleanos (true/false) así:
 ''';
     } else {
       return '''
-Sen geleneksel "İsim Şehir Hayvan" oyunu için bir hakemsin.
+Sen geleneksel "İsim Şehir Hayvan" oyunu için bir hakemsin. 
 Aşağıdaki JSON formatında verilen kelimeleri incele:
 {
 $jsonSoru
 }
 Kurallar:
-1. Her kelimenin Türkçe'de kendi kategorisine ait GERÇEK, BİYOLOJİK veya FİZİKSEL olarak geçerli bir genel tür/isim olup olmadığını kontrol et.
-2. Argo, mecaz, deyim veya mitolojik canlıları KESİNLİKLE REDDET (false).
-3. Hayvanlara takılan özel isimleri (örn: çomar, karabaş) KESİNLİKLE REDDET (false).
-4. Eşya kategorisinde marka isimlerini değil, nesnenin genel adını kabul et.
+1. Kelime, Türkiye'de İsim-Şehir oyununda genel kabul gören, bilinen bir kelime mi? (Örn: Hayvan kategorisinde 'Kuş', 'Balık', 'Koç', 'İstavrit' gibi genel veya spesifik türler KABUL EDİLMELİDİR).
+2. SADECE şunları REDDET (false): Uydurma kelimeler, anlamsız harf yığınları (örn: asdf), küfürler ve evcil hayvanlara takılan özel isimler (örn: Karabaş, Minnoş).
+3. Bir kelimenin birden fazla anlamı varsa (örn: 'Koç' hem hayvan hem marka ise) ve hayvan kategorisinde soruluyorsa, hayvan anlamını baz alarak KABUL ET (true).
 
 SADECE VE SADECE JSON formatında cevap ver:
-{ "1": true, "3": false }
+{ "1_kelime": true, "3_kelime": false }
 ''';
     }
   }

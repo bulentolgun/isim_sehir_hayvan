@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+    <key>FlutterDeepLinkingEnabled</key>
+    <false/>
     <key>GADApplicationIdentifier</key>
 	<string>ca-app-pub-1815802672526148~7932461292</string>
     <key>CADisableMinimumFrameDurationOnPhone</key>
@@ -70,8 +72,6 @@
     </array>
     <key>UIStatusBarHidden</key>
     <false/>
-    <key>GADApplicationIdentifier</key>
-    <string>ca-app-pub-3940256099942544~1458002511</string>
 
     <!-- EKLENEN KISIM 1: Apple Takip İzni (ATT) -->
     <key>NSUserTrackingUsageDescription</key>

@@ -61,8 +61,8 @@ android {
             // ==========================================
             // 🟢 4. KOD SIKIŞTIRMA VE GÜVENLİK (Google Play Optimizasyonu)
             // ==========================================
-            isMinifyEnabled = true
-            isShrinkResources = true
+            isMinifyEnabled = false
+            isShrinkResources = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }

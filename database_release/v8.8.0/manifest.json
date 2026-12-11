@@ -1,0 +1,463 @@
+{
+  "version": "8.8.0",
+  "schema_version": "8.7.5",
+  "status": "development_candidate",
+  "created_at": "2026-12-06T02:03:17.134683+00:00",
+  "base_url": "https://isimsehiroyunu.com/game_data/v8.8.0",
+  "download_format": "gzip",
+  "database_format": "sqlite",
+  "download_policy": "on_demand",
+  "supported_languages": [
+    "tr",
+    "en",
+    "de",
+    "es"
+  ],
+  "game_package_mapping": {
+    "isim_sehir": "isim_sehir",
+    "wordle": "wordle",
+    "adam_asmaca": "puzzle",
+    "harf_ac": "puzzle",
+    "kelime_zinciri": "kelime_zinciri",
+    "bir_kelime_bir_islem": "bir_kelime_bir_islem"
+  },
+  "languages": {
+    "tr": {
+      "name": "turkish",
+      "packages": [
+        "tr_isim_sehir",
+        "tr_wordle",
+        "tr_puzzle",
+        "tr_kelime_zinciri",
+        "tr_bir_kelime_bir_islem"
+      ],
+      "download_bytes": 3793313,
+      "storage_bytes": 10358784
+    },
+    "en": {
+      "name": "english",
+      "packages": [
+        "en_isim_sehir",
+        "en_wordle",
+        "en_puzzle",
+        "en_kelime_zinciri",
+        "en_bir_kelime_bir_islem"
+      ],
+      "download_bytes": 16254291,
+      "storage_bytes": 49291264
+    },
+    "de": {
+      "name": "german",
+      "packages": [
+        "de_isim_sehir",
+        "de_wordle",
+        "de_puzzle",
+        "de_kelime_zinciri",
+        "de_bir_kelime_bir_islem"
+      ],
+      "download_bytes": 5835125,
+      "storage_bytes": 15650816
+    },
+    "es": {
+      "name": "spanish",
+      "packages": [
+        "es_isim_sehir",
+        "es_wordle",
+        "es_puzzle",
+        "es_kelime_zinciri",
+        "es_bir_kelime_bir_islem"
+      ],
+      "download_bytes": 4976312,
+      "storage_bytes": 13750272
+    }
+  },
+  "packages": {
+    "tr_isim_sehir": {
+      "id": "tr_isim_sehir",
+      "language": "tr",
+      "game": "isim_sehir",
+      "version": "8.8.0",
+      "schema_version": "8.7.5",
+      "file": "tr/isim_sehir.db.gz",
+      "url": "https://isimsehiroyunu.com/game_data/v8.8.0/tr/isim_sehir.db.gz",
+      "compression": "gzip",
+      "download_bytes": 497405,
+      "storage_bytes": 2052096,
+      "download_sha256": "c14a1d1ad64da5ff109570ee67bbb8690a9ff025da1558838b5c6e9631d4af8c",
+      "database_sha256": "51d3de1d1e95cc44142b9147bbfe53a137e339bedb586654a2f623787ebc6c08",
+      "records": {
+        "player_answers": 15385,
+        "bot_answers": 3276
+      },
+      "integrity": "ok"
+    },
+    "tr_wordle": {
+      "id": "tr_wordle",
+      "language": "tr",
+      "game": "wordle",
+      "version": "8.8.0",
+      "schema_version": "8.7.5",
+      "file": "tr/wordle.db.gz",
+      "url": "https://isimsehiroyunu.com/game_data/v8.8.0/tr/wordle.db.gz",
+      "compression": "gzip",
+      "download_bytes": 184234,
+      "storage_bytes": 471040,
+      "download_sha256": "8fbb4d86adc40a78a132ec048ae47f7965d2c10fdb407562ccc0a0f36079cc72",
+      "database_sha256": "2379a7d56846ac64143e9bbb4bfdd08bcca542f61916a0ce39ee1a9586edaf8d",
+      "records": {
+        "words": 21776,
+        "questions": 6722
+      },
+      "integrity": "ok"
+    },
+    "tr_puzzle": {
+      "id": "tr_puzzle",
+      "language": "tr",
+      "game": "puzzle",
+      "version": "8.8.0",
+      "schema_version": "8.7.5",
+      "file": "tr/puzzle.db.gz",
+      "url": "https://isimsehiroyunu.com/game_data/v8.8.0/tr/puzzle.db.gz",
+      "compression": "gzip",
+      "download_bytes": 1445584,
+      "storage_bytes": 3534848,
+      "download_sha256": "0447a914ec9e3613c0506dc1fa7bb9d1f18e73cd1d17bbbd225e03167208eb1d",
+      "database_sha256": "0d35f704c6835f52fd4bacc749645ac7a9b75549dd19d9f01294f21dee85e24b",
+      "records": {
+        "words": 51169,
+        "questions": 11231,
+        "definitions": 24976
+      },
+      "integrity": "ok"
+    },
+    "tr_kelime_zinciri": {
+      "id": "tr_kelime_zinciri",
+      "language": "tr",
+      "game": "kelime_zinciri",
+      "version": "8.8.0",
+      "schema_version": "8.7.5",
+      "file": "tr/kelime_zinciri.db.gz",
+      "url": "https://isimsehiroyunu.com/game_data/v8.8.0/tr/kelime_zinciri.db.gz",
+      "compression": "gzip",
+      "download_bytes": 595017,
+      "storage_bytes": 1605632,
+      "download_sha256": "f9da7aa395a7c9c4eaa5cd1c52e231e5433f2cbba41b8391db2b210e0b719564",
+      "database_sha256": "03de91850a9401577654b491064308c90597daf53d5f88e62fea66a0d240b287",
+      "records": {
+        "words": 54190,
+        "questions": 11928
+      },
+      "integrity": "ok"
+    },
+    "tr_bir_kelime_bir_islem": {
+      "id": "tr_bir_kelime_bir_islem",
+      "language": "tr",
+      "game": "bir_kelime_bir_islem",
+      "version": "8.8.0",
+      "schema_version": "8.7.5",
+      "file": "tr/bir_kelime_bir_islem.db.gz",
+      "url": "https://isimsehiroyunu.com/game_data/v8.8.0/tr/bir_kelime_bir_islem.db.gz",
+      "compression": "gzip",
+      "download_bytes": 1071073,
+      "storage_bytes": 2695168,
+      "download_sha256": "dca3cd8465562b70a6d4e4fceb29b32448268b983c2dd1d691a9bd575606488f",
+      "database_sha256": "11a4564d84edc2996b1e8f120792108ed5d5112939022c07c7cf65f2e168e6e5",
+      "records": {
+        "words": 40700,
+        "questions": 10982
+      },
+      "integrity": "ok"
+    },
+    "en_isim_sehir": {
+      "id": "en_isim_sehir",
+      "language": "en",
+      "game": "isim_sehir",
+      "version": "8.8.0",
+      "schema_version": "8.7.5",
+      "file": "en/isim_sehir.db.gz",
+      "url": "https://isimsehiroyunu.com/game_data/v8.8.0/en/isim_sehir.db.gz",
+      "compression": "gzip",
+      "download_bytes": 2942293,
+      "storage_bytes": 12107776,
+      "download_sha256": "c912f5c02ff3808a54e6869b188f54eed459d3e1a05558b702f6bcdce3d85d86",
+      "database_sha256": "eb78366ab20408203fa803d70eadae02c0e650140333b4874672357a4cb6fe44",
+      "records": {
+        "player_answers": 124833,
+        "bot_answers": 5247
+      },
+      "integrity": "ok"
+    },
+    "en_wordle": {
+      "id": "en_wordle",
+      "language": "en",
+      "game": "wordle",
+      "version": "8.8.0",
+      "schema_version": "8.7.5",
+      "file": "en/wordle.db.gz",
+      "url": "https://isimsehiroyunu.com/game_data/v8.8.0/en/wordle.db.gz",
+      "compression": "gzip",
+      "download_bytes": 415304,
+      "storage_bytes": 1163264,
+      "download_sha256": "3a2554182596489d7e964273de93abeae45419b60e0be542b4555b9a4f55911f",
+      "database_sha256": "b600d4e410c5dcc6d5552016b1a80d6795f62cae931ce800601c1ead5f6c5631",
+      "records": {
+        "words": 66311,
+        "questions": 7355
+      },
+      "integrity": "ok"
+    },
+    "en_puzzle": {
+      "id": "en_puzzle",
+      "language": "en",
+      "game": "puzzle",
+      "version": "8.8.0",
+      "schema_version": "8.7.5",
+      "file": "en/puzzle.db.gz",
+      "url": "https://isimsehiroyunu.com/game_data/v8.8.0/en/puzzle.db.gz",
+      "compression": "gzip",
+      "download_bytes": 5873379,
+      "storage_bytes": 15605760,
+      "download_sha256": "26f356d8dcca25270bb2407b7c1a609dbbc195d01696321a9e86046633be271b",
+      "database_sha256": "97d1dc0d666eb360157dffb4a060792a20b94fed08c1e77ef934b915e7d31ba0",
+      "records": {
+        "words": 315434,
+        "questions": 16287,
+        "definitions": 82259
+      },
+      "integrity": "ok"
+    },
+    "en_kelime_zinciri": {
+      "id": "en_kelime_zinciri",
+      "language": "en",
+      "game": "kelime_zinciri",
+      "version": "8.8.0",
+      "schema_version": "8.7.5",
+      "file": "en/kelime_zinciri.db.gz",
+      "url": "https://isimsehiroyunu.com/game_data/v8.8.0/en/kelime_zinciri.db.gz",
+      "compression": "gzip",
+      "download_bytes": 3194892,
+      "storage_bytes": 9568256,
+      "download_sha256": "fccd38bd8c1bc00f656bd76c93308afdd690ab3c9f8cfa59ccf1dc1624dbc245",
+      "database_sha256": "a2adfdfd45f312159fbdf09a6a5d5dbdf6b4c2dbcf5d517522c054e99e918b5a",
+      "records": {
+        "words": 388950,
+        "questions": 17490
+      },
+      "integrity": "ok"
+    },
+    "en_bir_kelime_bir_islem": {
+      "id": "en_bir_kelime_bir_islem",
+      "language": "en",
+      "game": "bir_kelime_bir_islem",
+      "version": "8.8.0",
+      "schema_version": "8.7.5",
+      "file": "en/bir_kelime_bir_islem.db.gz",
+      "url": "https://isimsehiroyunu.com/game_data/v8.8.0/en/bir_kelime_bir_islem.db.gz",
+      "compression": "gzip",
+      "download_bytes": 3828423,
+      "storage_bytes": 10846208,
+      "download_sha256": "6db23a328a74915a49075f47549bea710e96019134c1d52fd4b67634c31f3aab",
+      "database_sha256": "3dfb4950b13f72e62e1708eb1d58ce33a8ccc1b80eb0f950fe8486e10a64af61",
+      "records": {
+        "words": 174104,
+        "questions": 14290
+      },
+      "integrity": "ok"
+    },
+    "de_isim_sehir": {
+      "id": "de_isim_sehir",
+      "language": "de",
+      "game": "isim_sehir",
+      "version": "8.8.0",
+      "schema_version": "8.7.5",
+      "file": "de/isim_sehir.db.gz",
+      "url": "https://isimsehiroyunu.com/game_data/v8.8.0/de/isim_sehir.db.gz",
+      "compression": "gzip",
+      "download_bytes": 692006,
+      "storage_bytes": 2576384,
+      "download_sha256": "9f0844debc2543914a064b0d710d7f90e775b22bc42c7c32db0e9362fa19285b",
+      "database_sha256": "8dac92e8b06fced078553907a8a1e3bfc020b76fdff185017e4795a1eda49456",
+      "records": {
+        "player_answers": 18724,
+        "bot_answers": 5178
+      },
+      "integrity": "ok"
+    },
+    "de_wordle": {
+      "id": "de_wordle",
+      "language": "de",
+      "game": "wordle",
+      "version": "8.8.0",
+      "schema_version": "8.7.5",
+      "file": "de/wordle.db.gz",
+      "url": "https://isimsehiroyunu.com/game_data/v8.8.0/de/wordle.db.gz",
+      "compression": "gzip",
+      "download_bytes": 144581,
+      "storage_bytes": 380928,
+      "download_sha256": "3be294234bd13afe1cfa3b4a6ed1b497992324207b4e8f9102bee8d7f85866fd",
+      "database_sha256": "696990155a9914c297cd60c1b8b398329b9dc86a403bb72730ff180b184b18bf",
+      "records": {
+        "words": 17388,
+        "questions": 5588
+      },
+      "integrity": "ok"
+    },
+    "de_puzzle": {
+      "id": "de_puzzle",
+      "language": "de",
+      "game": "puzzle",
+      "version": "8.8.0",
+      "schema_version": "8.7.5",
+      "file": "de/puzzle.db.gz",
+      "url": "https://isimsehiroyunu.com/game_data/v8.8.0/de/puzzle.db.gz",
+      "compression": "gzip",
+      "download_bytes": 2441858,
+      "storage_bytes": 6017024,
+      "download_sha256": "252fa533785b9da5852fb01d6f5b065cdb558d3469fcf4c2f54cdb376b0de2a4",
+      "database_sha256": "6d7d2145659fbf68369e7bbc7a3744aa6d6f2ab0ff18091b2d78774b088fd731",
+      "records": {
+        "words": 94390,
+        "questions": 15278,
+        "definitions": 35472
+      },
+      "integrity": "ok"
+    },
+    "de_kelime_zinciri": {
+      "id": "de_kelime_zinciri",
+      "language": "de",
+      "game": "kelime_zinciri",
+      "version": "8.8.0",
+      "schema_version": "8.7.5",
+      "file": "de/kelime_zinciri.db.gz",
+      "url": "https://isimsehiroyunu.com/game_data/v8.8.0/de/kelime_zinciri.db.gz",
+      "compression": "gzip",
+      "download_bytes": 1321550,
+      "storage_bytes": 3600384,
+      "download_sha256": "850bc23534ed2fa7fea3751ed721ca6ed5ea8c3e52a61b0e261ae2f227881004",
+      "database_sha256": "75a08fadc73f5a4d3c7e9c800ef9468faa79f1e575a8ce9d6f212321911e3003",
+      "records": {
+        "words": 125327,
+        "questions": 17030
+      },
+      "integrity": "ok"
+    },
+    "de_bir_kelime_bir_islem": {
+      "id": "de_bir_kelime_bir_islem",
+      "language": "de",
+      "game": "bir_kelime_bir_islem",
+      "version": "8.8.0",
+      "schema_version": "8.7.5",
+      "file": "de/bir_kelime_bir_islem.db.gz",
+      "url": "https://isimsehiroyunu.com/game_data/v8.8.0/de/bir_kelime_bir_islem.db.gz",
+      "compression": "gzip",
+      "download_bytes": 1235130,
+      "storage_bytes": 3076096,
+      "download_sha256": "d4d783bffee3fa840b73f74515e706ee0f6bd53251a5b5b2ad32e094e78e74b2",
+      "database_sha256": "d638cd31832d6cb3afd8c0f9783f1fa1e40a3674f0004d4be75e5c9e671608cb",
+      "records": {
+        "words": 46479,
+        "questions": 11359
+      },
+      "integrity": "ok"
+    },
+    "es_isim_sehir": {
+      "id": "es_isim_sehir",
+      "language": "es",
+      "game": "isim_sehir",
+      "version": "8.8.0",
+      "schema_version": "8.7.5",
+      "file": "es/isim_sehir.db.gz",
+      "url": "https://isimsehiroyunu.com/game_data/v8.8.0/es/isim_sehir.db.gz",
+      "compression": "gzip",
+      "download_bytes": 729529,
+      "storage_bytes": 2801664,
+      "download_sha256": "7ce8eaf052c246d04952027c7ce36b255ad468787a8116d8b78b617cbbca4175",
+      "database_sha256": "feb650bd5df0ba9210dd47f816ed871a74fd6a5c2e9237b4ea0b78a8f9512172",
+      "records": {
+        "player_answers": 20501,
+        "bot_answers": 5237
+      },
+      "integrity": "ok"
+    },
+    "es_wordle": {
+      "id": "es_wordle",
+      "language": "es",
+      "game": "wordle",
+      "version": "8.8.0",
+      "schema_version": "8.7.5",
+      "file": "es/wordle.db.gz",
+      "url": "https://isimsehiroyunu.com/game_data/v8.8.0/es/wordle.db.gz",
+      "compression": "gzip",
+      "download_bytes": 154850,
+      "storage_bytes": 409600,
+      "download_sha256": "f2690bc4ea0989c8669481dcdf2c0f7214e80889e81b73373437af259ba6000c",
+      "database_sha256": "747b8d6d8f05bdb4c73e5f43314cec76033aef362156b7aaa7b213db8e17b4c4",
+      "records": {
+        "words": 20090,
+        "questions": 4926
+      },
+      "integrity": "ok"
+    },
+    "es_puzzle": {
+      "id": "es_puzzle",
+      "language": "es",
+      "game": "puzzle",
+      "version": "8.8.0",
+      "schema_version": "8.7.5",
+      "file": "es/puzzle.db.gz",
+      "url": "https://isimsehiroyunu.com/game_data/v8.8.0/es/puzzle.db.gz",
+      "compression": "gzip",
+      "download_bytes": 2316544,
+      "storage_bytes": 5902336,
+      "download_sha256": "f916a11ea194c69a76d1b8a373f8f80d78f7c23b5a79ff512117d50e8f47e5a2",
+      "database_sha256": "c5269afe636f6b911a791c261d61d69e137cc764eafc3bb57431fe8b2f2b8329",
+      "records": {
+        "words": 60425,
+        "questions": 11292,
+        "definitions": 37767
+      },
+      "integrity": "ok"
+    },
+    "es_kelime_zinciri": {
+      "id": "es_kelime_zinciri",
+      "language": "es",
+      "game": "kelime_zinciri",
+      "version": "8.8.0",
+      "schema_version": "8.7.5",
+      "file": "es/kelime_zinciri.db.gz",
+      "url": "https://isimsehiroyunu.com/game_data/v8.8.0/es/kelime_zinciri.db.gz",
+      "compression": "gzip",
+      "download_bytes": 685475,
+      "storage_bytes": 1900544,
+      "download_sha256": "5fbdfdeb5efc1797a1c8d1d0e81c798896c41b258fefdab1c723e3ac897f4cec",
+      "database_sha256": "6e65865f894a5be82e4182118b3ffb0eceff0dad4cd870e6d9a5306f280b9358",
+      "records": {
+        "words": 65990,
+        "questions": 12119
+      },
+      "integrity": "ok"
+    },
+    "es_bir_kelime_bir_islem": {
+      "id": "es_bir_kelime_bir_islem",
+      "language": "es",
+      "game": "bir_kelime_bir_islem",
+      "version": "8.8.0",
+      "schema_version": "8.7.5",
+      "file": "es/bir_kelime_bir_islem.db.gz",
+      "url": "https://isimsehiroyunu.com/game_data/v8.8.0/es/bir_kelime_bir_islem.db.gz",
+      "compression": "gzip",
+      "download_bytes": 1089914,
+      "storage_bytes": 2736128,
+      "download_sha256": "e85bbc5819c990d8b919b37b294865bba6f56975269e718b6c956b6e2b771b16",
+      "database_sha256": "17589584a6867b04ee9374a67561b759b556cb23136b7a3725c69b7383420e11",
+      "records": {
+        "words": 42382,
+        "questions": 9254
+      },
+      "integrity": "ok"
+    }
+  },
+  "total_packages": 20,
+  "total_download_bytes": 30859041,
+  "total_storage_bytes": 89051136
+}

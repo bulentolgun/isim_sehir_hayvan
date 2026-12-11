@@ -225,5 +225,580 @@
                 "inviteTitle": "İsim Şehir Hayvan oynamaya davet edildin! 🎮",
                   "inviteBody": "Sen de gel, yarışalım!",
                   "inviteRoomCode": "📌 Oda Kodun:",
-                  "inviteLink": "🔗 Hemen Katıl:"
+                  "inviteLink": "🔗 Hemen Katıl:",
+                  "friendsButton": "Arkadaşlar",
+                  "tabMyList": "Listem",
+                  "tabRequests": "İstekler",
+                  "tabSearch": "Ara",
+                  "emptyFriendList": "Henüz hiç arkadaşın yok.\n'Ara' sekmesinden ekleyebilirsin!",
+                  "emptyRequests": "Bekleyen arkadaşlık isteğin yok.",
+                  "searchFriendHint": "Arkadaşının adını tam olarak yaz...",
+                  "searchUserButton": "KULLANICI ARA",
+                  "cannotAddSelf": "Kendinize arkadaşlık isteği gönderemezsiniz!",
+                  "newOpponent": "Yeni Rakip",
+                  "addButton": "Ekle",
+                  "wantsToBeFriend": "Arkadaş olmak istiyor",
+                  "onlineStatus": "Çevrimiçi",
+                  "offlineStatus": "Çevrimdışı",
+                  "inviteButton": "Davet Et",
+                  "inviteSentText": "adlı oyuncuya davet gönderildi!",
+                  "gameInviteTitle": "OYUN DAVETİ!",
+                  "gameInviteBody": "seni bir maça davet ediyor!\nKatılmak ister misin?",
+                  "rejectButton": "Reddet",
+                  "acceptButton": "Kabul Et",
+                  "roomExpired": "Oda artık mevcut değil veya oyun başladı!",
+                  "inviteDownloadAppStore": "App Store'dan indir",
+                  "inviteDownloadGooglePlay": "Google Play'den indir",
+                  "inviteContinueOnWeb": "Web’den devam et",
+  "kelimeIslemPoints": "{points} Puan",
+  "@kelimeIslemPoints": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "kelimeIslemGainedPoints": "+{points} Puan",
+  "@kelimeIslemGainedPoints": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "kelimeIslemNumberGoal": "Hedef Sayıya Ulaş",
+  "kelimeIslemExampleWord": "Örnek kelime: {word}",
+  "@kelimeIslemExampleWord": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "kelimeIslemGuest": "Misafir",
+  "kelimeIslemInviteTitle": "🎮 {game} Daveti",
+  "@kelimeIslemInviteTitle": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "kelimeIslemInviteBody": "{player} seni {game} oyununa davet ediyor.",
+  "@kelimeIslemInviteBody": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      },
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "kelimeIslemInviteFailed": "Davet açılamadı.",
+  "kelimeIslemShareFailed": "Davet paylaşılamadı. Oda kodunu kopyalayabilirsin.",
+  "kelimeIslemCardSubtitle": "Kelime ve matematik yarışması",
+  "kelimeIslemOpenPackError": "Kelime paketi açılamadı.",
+  "kelimeIslemChooseJokerLetter": "★ Joker Yerine Geçsin İstediğin Harfi Seç",
+  "kelimeIslemNoValidWord": "Geçerli bir kelime kurulmadı ({points} Puan). Örnek kelime: {sampleWord}",
+  "@kelimeIslemNoValidWord": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "sampleWord": {
+        "type": "String"
+      }
+    }
+  },
+  "kelimeIslemValidWord": "Harika! \"{word}\" geçerli (+{points} Puan) 🎉",
+  "@kelimeIslemValidWord": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      },
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "kelimeIslemInvalidWord": "\"{word}\" sözlükte bulunamadı ({points} Puan). Örnek kelime: {sampleWord}",
+  "@kelimeIslemInvalidWord": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "word": {
+        "type": "String"
+      },
+      "sampleWord": {
+        "type": "String"
+      }
+    }
+  },
+  "kelimeIslemInvalidOperation": "Bu iki sayı ile geçerli tam sonuç çıkmıyor!",
+  "kelimeIslemExactResult": "Tam İsabet! {target} sayısına ulaştın (+{points} Puan) 🎯",
+  "@kelimeIslemExactResult": {
+    "placeholders": {
+      "target": {
+        "type": "int"
+      },
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "kelimeIslemClosestResult": "En yakın sonuç: {result} (Fark: {difference} → +{points} Puan)",
+  "@kelimeIslemClosestResult": {
+    "placeholders": {
+      "result": {
+        "type": "int"
+      },
+      "difference": {
+        "type": "int"
+      },
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "kelimeIslemHeader": "BİR KELİME BİR İŞLEM",
+  "kelimeIslemLongestWords": "Oluşturulabilecek En Uzun Kelimeler",
+  "kelimeIslemShowResults": "SONUÇLARI GÖR",
+  "kelimeIslemNextRoundHeader": "SONRAKİ TUR",
+  "kelimeIslemWordRound": "BİR KELİME TURU",
+  "kelimeIslemWordHint": "Harflere dokunarak kelime oluştur...",
+  "kelimeIslemUndo": "Geri Al",
+  "kelimeIslemConfirmWord": "Kelimeyi Onayla",
+  "kelimeIslemNumberRound": "BİR İŞLEM TURU",
+  "kelimeIslemTarget": "HEDEF SAYI",
+  "kelimeIslemConfirmResult": "Sonucu Onayla",
+  "kelimeIslemRoundsComplete": "{rounds} TUR TAMAMLANDI!",
+  "@kelimeIslemRoundsComplete": {
+    "placeholders": {
+      "rounds": {
+        "type": "int"
+      }
+    }
+  },
+  "kelimeIslemGuestScoreNote": "Misafir puanları çevrimiçi kaydedilmez.",
+  "kelimeIslemScoreSaveFailed": "Puan kaydedilemedi. Tekrar dene.",
+  "kelimeIslemRetrySave": "PUANI TEKRAR KAYDET",
+  "kelimeIslemSoloScoreSaved": "Tek Kişilik ve Toplam puana kaydedildi ✓",
+  "kelimeIslemPlayAgain": "YENİDEN OYNA",
+  "kelimeIslemBackToMenu": "Menüye Dön",
+  "kelimeIslemWordTooShort": "En az 3 harfli geçerli bir kelime kur (Joker seçtiysen harf yaz).",
+  "kelimeIslemCheckingPack": "Kelime paketi kontrol ediliyor...",
+  "kelimeIslemUnknownWord": "❌ \"{word}\" sözlükte bulunamadı. Tekrar deneyebilirsin!",
+  "@kelimeIslemUnknownWord": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "kelimeIslemSubmissionFailed": "Cevap gönderilemedi. Tekrar dene.",
+  "kelimeIslemInvalidSubtraction": "Çıkarma sonucu pozitif bir tam sayı olmalıdır.",
+  "kelimeIslemInvalidDivision": "{dividend} sayısı {divisor} sayısına tam bölünmüyor.",
+  "@kelimeIslemInvalidDivision": {
+    "placeholders": {
+      "dividend": {
+        "type": "int"
+      },
+      "divisor": {
+        "type": "int"
+      }
+    }
+  },
+  "kelimeIslemBoardReset": "Tahta sıfırlandı. Kenardaki {result} sonucu güvende! 📌",
+  "@kelimeIslemBoardReset": {
+    "placeholders": {
+      "result": {
+        "type": "int"
+      }
+    }
+  },
+  "kelimeIslemMatchResults": "🏆 MAÇ SONU PUAN TABLOSU",
+  "kelimeIslemRoomPackError": "Odanın kelime paketi doğrulanamadı.",
+  "kelimeIslemSubmittedCount": "Gönderen: {submitted}/{total}",
+  "@kelimeIslemSubmittedCount": {
+    "placeholders": {
+      "submitted": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "kelimeIslemYourScore": "Puanın: {points}",
+  "@kelimeIslemYourScore": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "kelimeIslemWordGoal": "En Uzun Kelimeyi Kur",
+  "kelimeIslemJoker": "Joker",
+  "kelimeIslemClear": "Temizle",
+  "kelimeIslemCheckingAnswer": "Kontrol Ediliyor...",
+  "kelimeIslemBoardResult": "Tahta: {result} (Fark: {difference})",
+  "@kelimeIslemBoardResult": {
+    "placeholders": {
+      "result": {
+        "type": "int"
+      },
+      "difference": {
+        "type": "int"
+      }
+    }
+  },
+  "kelimeIslemSavedResult": "📌 Kenarda: {result} (Fark: {difference})",
+  "@kelimeIslemSavedResult": {
+    "placeholders": {
+      "result": {
+        "type": "int"
+      },
+      "difference": {
+        "type": "int"
+      }
+    }
+  },
+  "kelimeIslemConfirmBestResult": "En İyi Sonucu Onayla ({result})",
+  "@kelimeIslemConfirmBestResult": {
+    "placeholders": {
+      "result": {
+        "type": "int"
+      }
+    }
+  },
+  "kelimeIslemSaveAndReset": "Kenara Koy & Sıfırla",
+  "kelimeIslemAnswerSaved": "Cevabın Kaydedildi! +{points} Puan 🎉",
+  "@kelimeIslemAnswerSaved": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "kelimeIslemWaitingForPlayers": "Diğer yarışmacılar bekleniyor ({submitted}/{total})...",
+  "@kelimeIslemWaitingForPlayers": {
+    "placeholders": {
+      "submitted": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "kelimeIslemExactWinner": "🎯 {player} Tam İsabet Yaptı!",
+  "@kelimeIslemExactWinner": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "kelimeIslemRoundResultsNumbered": "⏱ {round}. Tur Sonuçları",
+  "@kelimeIslemRoundResultsNumbered": {
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "kelimeIslemExampleSolution": "Örnek Çözüm: {solution}",
+  "@kelimeIslemExampleSolution": {
+    "placeholders": {
+      "solution": {
+        "type": "String"
+      }
+    }
+  },
+  "kelimeIslemNoAnswer": "Cevap gönderilmedi",
+  "kelimeIslemTotalScore": "Toplam: {points}",
+  "@kelimeIslemTotalScore": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "kelimeIslemNextRound": "Sonraki Tur",
+  "kelimeIslemWaitingForNextRound": "Oda kurucusunun sonraki turu başlatması bekleniyor...",
+  "kelimeIslemTitle": "Bir Kelime Bir İşlem",
+  "kelimeIslemInviteOnWhatsApp": "WhatsApp ile Davet Gönder",
+  "kelimeIslemWaitingForHost": "Kurucunun oyunu başlatması bekleniyor...",
+  "kelimeIslemLeaveRoom": "Odadan Ayrıl",
+  "kelimeIslemArenaSubtitle": "ZEKA & MATEMATİK ARENASI",
+  "kelimeIslemWelcome": "Hoş geldin, {player}!",
+  "@kelimeIslemWelcome": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "kelimeIslemInstructions": "Sekiz harf ve bir jokerle en uzun kelimeyi kur. Ardından altı sayıyla hedef sayıya ulaş.",
+  "kelimeIslemMultiplayer": "Çoklu",
+  "kelimeIslemDifficulty": "Kelime zorluğu",
+  "kelimeIslemPlaySolo": "Tek Başına Oyna",
+  "kelimeIslemPlayWithFriends": "Arkadaşınla Oyna (2–10 Kişi)",
+  "kelimeIslemRoomPackChanged": "Odanın kelime paketi değişti.",
+  "kelimeIslemInvalidIntegerOperation": "Geçersiz tam sayı işlemi!",
+  "kelimeIslemPvpInvalidWord": "{word} (geçersiz, {points} Puan)",
+  "@kelimeIslemPvpInvalidWord": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "kelimeIslemPvpNoWord": "Geçerli bir kelime kurulmadı ({points} Puan)",
+  "@kelimeIslemPvpNoWord": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "kelimeIslemPvpWin": "Tebrikler, Kazandın! 🏆\n+{points} Puan",
+  "@kelimeIslemPvpWin": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "kelimeIslemPvpLoss": "Rakibin Kazandı! 😢\nPuanın: {points}",
+  "@kelimeIslemPvpLoss": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "kelimeIslemPvpTie": "Berabere! 🤝\nPuan: {points}",
+  "@kelimeIslemPvpTie": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "kelimeIslemMatchOver": "MAÇ BİTTİ!",
+  "kelimeIslemBackToLobby": "Lobiye Dön",
+  "kelimeIslemWaitingForPlayer": "{player} bekleniyor...",
+  "@kelimeIslemWaitingForPlayer": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "kelimeIslemRoundResults": "TUR SONUÇLARI",
+  "kelimeIslemFinishMatch": "Maçı Bitir",
+  "kelimeIslemLeaderboardTitle": "LİDERLİK TABLOSU",
+  "kelimeIslemOverall": "Genel Toplam",
+  "kelimeIslemPvp": "Rakipli (PvP)",
+  "kelimeIslemLeaderboardError": "Skorlar yüklenirken hata oluştu.",
+  "kelimeIslemEmptyLeaderboard": "Henüz kayıtlı skor yok.\nİlk oyunu oynayıp zirveye yerleş!",
+  "kelimeIslemSoloShort": "Tek",
+  "appLanguageTooltip": "Uygulama dili",
+  "guestPlayer": "Misafir",
+  "welcomeNamedPlayer": "Hoş geldin, {player}!",
+  "@welcomeNamedPlayer": {"placeholders":{"player":{"type":"String"}}},
+  "readyNamedPlayer": "Hazır mısın, {player}?",
+  "@readyNamedPlayer": {"placeholders":{"player":{"type":"String"}}},
+  "roomInviteSignIn": "Oda daveti alındı (kod: {code}). Katılmak için giriş yap.",
+  "@roomInviteSignIn": {"placeholders":{"code":{"type":"String"}}},
+  "roomInviteDetected": "Davet algılandı! Odaya yönlendiriliyorsunuz...",
+  "roomInviteFailed": "Davet açılamadı.",
+  "roomInviteShareFailed": "Davet paylaşılamadı. Oda kodunu kopyalayabilirsin.",
+  "namedGameInviteTitle": "🎮 {game} Daveti",
+  "@namedGameInviteTitle": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "namedGameInviteBody": "{player} seni {game} oyununa davet ediyor.",
+  "@namedGameInviteBody": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      },
+      "game": {
+        "type": "String"
+      }
+    }
+  },
+  "profileNicknamePrompt": "Başlamak için bir takma ad girin",
+  "nicknameLabel": "Takma Adınız",
+  "continueButton": "Devam Et",
+  "nicknameTaken": "Bu takma ad zaten alınmış! Farklı bir isim deneyiniz.",
+  "nicknameDialogTitle": "Yarışmacı Adın Ne Olsun?",
+  "nicknameExample": "Örn: Oyuncu123",
+  "nicknameRequired": "Lütfen bir isim girin",
+  "nicknameMinLength": "Takma ad en az {count} karakter olmalı.",
+  "@nicknameMinLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "beginButton": "BAŞLA",
+  "tournamentFinished": "🏆 TURNUVA BİTTİ 🏆",
+  "tournamentChampions": "İşte Şampiyonlar!",
+  "scoreWithPoints": "{points} Puan",
+  "@scoreWithPoints": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "commonSelfInvite": "Kendine arkadaşlık isteği gönderemezsin.",
+  "commonInviteFailed": "İstek gönderilemedi. Tekrar dene.",
+  "commonActionFailed": "İşlem başarısız. Tekrar dene.",
+  "commonPlayWithFriends": "Arkadaşlarınla Yarış (2–10 Kişi)",
+  "commonCreateRoom": "Oda Kur",
+  "commonJoinByCode": "Kodla Katıl",
+  "commonFriendName": "Arkadaşının kullanıcı adı…",
+  "commonSendRequest": "İstek Gönder",
+  "commonSentFriendRequest": "Arkadaşlık isteği gönderdi",
+  "commonInviteFriends": "Arkadaşların (Oda Kur ve Davet Et)",
+  "commonCreateRoomFailed": "Oda kurulamadı. Tekrar dene.",
+  "commonJoinRoom": "Odaya Katıl",
+  "commonConnectionFailed": "Bağlantı kurulamadı. Tekrar dene.",
+  "commonShareCodeInstructions": "Arkadaşların aşağıdaki kodu kullanarak odaya katılabilir.",
+  "commonInviteWhatsApp": "WhatsApp ile Davet Gönder",
+  "commonSendInviteCode": "Kodu Davet Olarak Gönder",
+  "commonStartFailed": "Oyun başlatılamadı. Tekrar dene.",
+  "commonWaitingForPlayers": "En az 2 kişi bekleniyor…",
+  "commonWaitingForHost": "Kurucunun oyunu başlatması bekleniyor…",
+  "commonLeaveFailed": "Odadan ayrılamadın. Tekrar dene.",
+  "commonLeaveRoom": "Odadan Ayrıl",
+  "commonClose": "Kapat",
+  "commonLeaderboard": "Liderlik Tablosu",
+  "commonLeaderboardFailed": "Sıralama yüklenemedi.",
+  "commonNoScores": "Henüz kayıtlı puan yok.",
+  "commonTotal": "Toplam",
+  "commonSolo": "Tek Kişilik",
+  "commonMultiplayer": "Çoklu (Arena)",
+  "commonRetry": "Tekrar Dene",
+  "commonSubmit": "GÖNDER",
+  "commonDelete": "Sil",
+  "commonRoundOver": "Tur Bitti",
+  "commonFinalResults": "Final Sonuçlarını Göster",
+  "commonNextRoundFailed": "Sonraki tur başlatılamadı. Tekrar dene.",
+  "commonConnectionTimedOut": "Bağlantı zaman aşımı nedeniyle odadan ayrıldın.",
+  "commonScoreSaveFailed": "Liderlik puanı kaydedilemedi.",
+  "commonReadPackFailed": "Kelime paketi okunamadı. Tekrar dene.",
+  "commonAlreadyFriend": "{name} zaten arkadaş listende!",
+  "@commonAlreadyFriend": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "commonPendingRequest": "{name} için zaten bekleyen bir isteğin var.",
+  "@commonPendingRequest": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "commonRequestSent": "{name} kişisine arkadaşlık isteği gönderildi!",
+  "@commonRequestSent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "commonFriendAdded": "{name} artık arkadaş listende!",
+  "@commonFriendAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "commonIncomingRequests": "Gelen Arkadaşlık İstekleri ({count})",
+  "@commonIncomingRequests": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonStartGame": "Oyunu Başlat ({count} Kişi)",
+  "@commonStartGame": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonRoomTitle": "Oyun Odası ({count}/10)",
+  "@commonRoomTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonInvitation": "{game} oyunuma katıl! Oda kodu: {code}",
+  "@commonInvitation": {
+    "placeholders": {
+      "game": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "gameSelectionTitle": "Oyun Seçimi",
+  "gameSelectionPrompt": "Hangi oyunu oynamak istersin?",
+  "categoriesCardDescription": "Kelime ve kategori oyunu",
+  "playGameButton": "OYNA",
+  "hangmanTitle": "Adam Asmaca",
+  "hangmanCardDescription": "Kelimeleri tahmin et",
+  "wordleTitle": "Kelime Bul (Wordle)",
+  "wordleCardDescription": "5 harfli gizli kelimeyi 6 hakta bul",
+  "harfAlTitle": "Harf Al",
+  "harfAlCardDescription": "Harf alarak kelimeleri hızlıca bil",
+  "sonHarfTitle": "Son Harf Zinciri",
+  "sonHarfCardDescription": "Son harften kelime türet, bombayı pasla",
+  "tabooTitle": "Tabu",
+  "tabooCardDescription": "Yasaklı kelimeleri kullanmadan anlat",
+  "userAgreementText": "Kullanıcı Sözleşmesini okudum. Uygulama içinde uygunsuz, küfürlü veya rahatsız edici içeriklere kesinlikle tolerans gösterilmeyeceğini kabul ediyorum.",
+  "userAgreementRequired": "Oyuna girmek için Kullanıcı Sözleşmesini kabul etmelisiniz.",
+  "reportPlayerTitle": "Şikayet Et / Engelle",
+  "reportPlayerDescription": "'{player}' adlı kullanıcıyı uygunsuz içerik nedeniyle şikayet etmek ve engellemek istiyor musunuz?\n\nBu şikayet 24 saat içinde incelenecek ve kullanıcı ekranınızdan gizlenecektir.",
+  "@reportPlayerDescription": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "reportPlayerBlock": "Engelle",
+  "reportPlayerSuccess": "Kullanıcı engellendi. Artık görünmeyecek.",
+  "reportPlayerTooltip": "Şikayet Et ve Engelle",
+  "hangmanDefinitionHint": "İpucu: {clue}",
+  "@hangmanDefinitionHint": {
+    "placeholders": { "clue": { "type": "String" } }
+  }
 }

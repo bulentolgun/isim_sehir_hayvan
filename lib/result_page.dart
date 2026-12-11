@@ -6,6 +6,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'l10n/app_localizations.dart';
 import 'ad_service.dart';
+import 'services/play_time_ad_gate.dart';
 
 class ResultPage extends StatefulWidget {
   final String oyuncuAdi;
@@ -30,18 +31,16 @@ class ResultPage extends StatefulWidget {
 }
 
 class _ResultPageState extends State<ResultPage> {
-  // --- Alt Başlık: Değişkenler ---
-  // Cihazda engellenen oyuncuların tutulacağı liste
+  // --- 1.1. Alt Başlık: Değişkenler ---
   List<String> _engellenenKullanicilar = [];
 
-  // --- Alt Başlık: Başlangıç (Init) Ayarları ---
+  // --- 1.2. Alt Başlık: Başlangıç (Init) Ayarları ---
   @override
   void initState() {
     super.initState();
     _engellenenleriYukle();
   }
 
-  // Cihaz hafızasından engellenenleri çekiyoruz
   Future<void> _engellenenleriYukle() async {
     final prefs = await SharedPreferences.getInstance();
     setState(() {
@@ -52,84 +51,43 @@ class _ResultPageState extends State<ResultPage> {
 
 
 // ============================================================================
-// BÖLÜM 2: ÇOKLU DİL SÖZLÜĞÜ VE APPLE ŞİKAYET/ENGELLEME SİSTEMİ
+// BÖLÜM 2: ŞİKAYET VE ENGELLEME
 // ============================================================================
-  // --- Alt Başlık: Apple Kuralı İçin Çoklu Dil Sözlüğü ---
-  final Map<String, Map<String, String>> _raporCeviri = {
-    'tr': {
-      'title': 'Şikayet Et / Engelle',
-      'desc1': "'",
-      'desc2': "' adlı kullanıcıyı uygunsuz içerik nedeniyle şikayet etmek ve engellemek istiyor musunuz?\n\nBu şikayet 24 saat içinde incelenecek ve kullanıcı ekranınızdan gizlenecektir.",
-      'cancel': 'İptal',
-      'block': 'Engelle',
-      'success': 'Kullanıcı engellendi. Artık görünmeyecek.',
-      'tooltip': 'Şikayet Et ve Engelle'
-    },
-    'en': {
-      'title': 'Report / Block',
-      'desc1': "Do you want to report and block the user '",
-      'desc2': "' for inappropriate content?\n\nThis will be reviewed within 24 hours, and the user will be instantly hidden.",
-      'cancel': 'Cancel',
-      'block': 'Block',
-      'success': 'User blocked. They will no longer appear.',
-      'tooltip': 'Report and Block'
-    },
-    'de': {
-      'title': 'Melden / Blockieren',
-      'desc1': "Möchten Sie den Benutzer '",
-      'desc2': "' wegen unangemessener Inhalte melden und blockieren?\n\nDies wird innerhalb von 24 Stunden überprüft und der Benutzer wird ausgeblendet.",
-      'cancel': 'Abbrechen',
-      'block': 'Blockieren',
-      'success': 'Benutzer blockiert. Er wird nicht mehr angezeigt.',
-      'tooltip': 'Melden und Blockieren'
-    },
-    'es': {
-      'title': 'Reportar / Bloquear',
-      'desc1': "¿Deseas reportar y bloquear al usuario '",
-      'desc2': "' por contenido inapropiado?\n\nEsto será revisado en 24 horas y el usuario se ocultará al instante.",
-      'cancel': 'Cancelar',
-      'block': 'Bloquear',
-      'success': 'Usuario bloqueado. Ya no aparecerá.',
-      'tooltip': 'Reportar y Bloquear'
-    }
-  };
 
-  // --- Alt Başlık: Gerçek Şikayet ve Engelleme (Dialog) Fonksiyonu ---
+
   void _sikayetEtDialogGoster(BuildContext context, String sikayetEdilenKullanici) {
-    String dil = Localizations.localeOf(context).languageCode;
-    var t = _raporCeviri[dil] ?? _raporCeviri['en']!;
 
     showDialog(
       context: context,
       builder: (dialogContext) {
+        final l10n = AppLocalizations.of(dialogContext)!;
         return AlertDialog(
+          backgroundColor: Colors.white, // 🚀 AÇIK TEMA UYUMU
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           title: Row(
             children: [
-              const Icon(Icons.report_problem, color: Colors.red),
+              const Icon(Icons.report_problem, color: Colors.redAccent),
               const SizedBox(width: 10),
-              Text(t['title']!, style: const TextStyle(color: Colors.red, fontSize: 18)),
+              Flexible(child: Text(l10n.reportPlayerTitle, style: const TextStyle(color: Colors.redAccent, fontSize: 18, fontWeight: FontWeight.bold))),
             ],
           ),
-          content: Text("${t['desc1']!}$sikayetEdilenKullanici${t['desc2']!}", style: const TextStyle(fontSize: 14)),
+          content: Text(l10n.reportPlayerDescription(sikayetEdilenKullanici), style: const TextStyle(fontSize: 14, color: Colors.black87)),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(dialogContext),
-              child: Text(t['cancel']!, style: const TextStyle(color: Colors.grey)),
+              child: Text(l10n.cancelButton, style: const TextStyle(color: Colors.grey)),
             ),
             ElevatedButton(
-              style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
+              style: ElevatedButton.styleFrom(backgroundColor: Colors.redAccent),
               onPressed: () async {
-                Navigator.pop(dialogContext); // Pencereyi kapat
+                Navigator.pop(dialogContext);
 
-                // 1. ADIM: KULLANICIYI LOKAL OLARAK ENGELLE VE EKRANDAN GİZLE
                 final prefs = await SharedPreferences.getInstance();
                 _engellenenKullanicilar.add(sikayetEdilenKullanici);
                 await prefs.setStringList('engellenen_kisiler', _engellenenKullanicilar);
 
-                setState(() {}); // Ekranı yenile, o kullanıcı anında yok olsun!
+                setState(() {});
 
-                // 2. ADIM: Firestore'a şikayet kaydını düş
                 try {
                   await FirebaseFirestore.instance.collection('sikayetler').add({
                     'sikayetEden': widget.oyuncuAdi,
@@ -142,8 +100,8 @@ class _ResultPageState extends State<ResultPage> {
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text(t['success']!),
-                        backgroundColor: Colors.green,
+                        content: Text(l10n.reportPlayerSuccess),
+                        backgroundColor: Colors.green.shade700,
                         duration: const Duration(seconds: 4),
                       ),
                     );
@@ -152,7 +110,7 @@ class _ResultPageState extends State<ResultPage> {
                   debugPrint("Şikayet kaydedilemedi: $e");
                 }
               },
-              child: Text(t['block']!, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+              child: Text(l10n.reportPlayerBlock, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
             ),
           ],
         );
@@ -168,96 +126,89 @@ class _ResultPageState extends State<ResultPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final sWidth = MediaQuery.of(context).size.width;
 
-    // --- Alt Başlık: Dil Algılayıcı (Tooltip İçin) ---
-    String dil = Localizations.localeOf(context).languageCode;
-    var t = _raporCeviri[dil] ?? _raporCeviri['en']!;
 
-    // --- Alt Başlık: Puan Hesaplamaları ve Liderlik Filtresi ---
-    // Engellenen kullanıcıları Liderlik tablosundan süzüp atıyoruz
     List<MapEntry<String, int>> siraliSkorlar = widget.tumMacSkorlari.entries
         .where((entry) => !_engellenenKullanicilar.contains(entry.key))
         .toList();
 
     siraliSkorlar.sort((a, b) => b.value.compareTo(a.value));
 
-    // Sıralamadaki yerimizi ve en yüksek skoru buluyoruz
-    int benimSiram = siraliSkorlar.indexWhere((element) => element.key == widget.oyuncuAdi) + 1;
     int enYuksekSkor = siraliSkorlar.isNotEmpty ? siraliSkorlar.first.value : 0;
-
-    // Kazanma durumu kontrolleri
     bool kazandi = (widget.tumMacSkorlari[widget.oyuncuAdi] == enYuksekSkor && enYuksekSkor > 0);
     bool berabere = kazandi && siraliSkorlar.where((e) => e.value == enYuksekSkor).length > 1;
     int siralamaFarki = widget.eskiSiralama - widget.yeniSiralama;
-// ---------------- BÖLÜM 3 SONU ----------------
-
 
 // ============================================================================
-// BÖLÜM 4: KULLANICI ARAYÜZÜ (UI) - DURUM İKONU VE BAŞLIK
+// BÖLÜM 4: MODERN AÇIK TEMA (LAVANTA) UI TASARIMI
 // ============================================================================
     return Scaffold(
-      backgroundColor: Colors.white,
+      extendBodyBehindAppBar: true,
+      backgroundColor: const Color(0xFFFAF9FF), // 🚀 AÇIK LAVANTA ZEMİN EKLENDİ
+
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 30.0),
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 15.0),
           child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              const SizedBox(height: 10),
 
-              // --- Alt Başlık: Kupa veya Üzgün Yüz İkonu ---
-              Icon(
-                kazandi && !berabere
-                    ? Icons.emoji_events
-                    : (berabere
-                    ? Icons.handshake
-                    : Icons.sentiment_dissatisfied),
-                size: 90,
-                color: kazandi && !berabere
-                    ? Colors.amber.shade700
-                    : (berabere ? Colors.orange : Colors.red),
+              // --- 4.1. Alt Başlık: Dinamik 3D Sonuç İkonu ve Başlığı ---
+              Column(
+                children: [
+                  const SizedBox(height: 10),
+
+                  // 🚀 YENİ: ÖZEL TASARIM SONUÇ GRAFİKLERİNİZ
+                  Image.asset(
+                    kazandi && !berabere
+                        ? 'assets/sonuc_kazandin.webp'
+                        : (berabere ? 'assets/sonuc_berabere.webp' : 'assets/sonuc_kaybettin.webp'),
+                    height: 130, // 🚀 Grafiklerinizin ekrandaki büyüklüğünü bu rakamı değiştirerek ayarlayabilirsiniz
+                    fit: BoxFit.contain,
+                  ),
+
+                  const SizedBox(height: 15),
+                  Text(
+                    kazandi && !berabere ? l10n.matchWinnerTitle : (berabere ? l10n.matchTieTitle : l10n.matchLoserTitle),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 1.5,
+                      color: kazandi && !berabere ? Colors.amber.shade700 : (berabere ? Colors.orange.shade700 : Colors.redAccent),
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                ],
               ),
-              const SizedBox(height: 15),
-
-              // --- Alt Başlık: Kazandın / Kaybettin Metni ---
-              Text(
-                kazandi && !berabere
-                    ? l10n.matchWinnerTitle
-                    : (berabere ? l10n.matchTieTitle : l10n.matchLoserTitle),
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                  color: kazandi && !berabere
-                      ? Colors.green.shade700
-                      : (berabere
-                      ? Colors.orange.shade800
-                      : Colors.red.shade700),
-                ),
-              ),
-              const SizedBox(height: 25),
-// ---------------- BÖLÜM 4 SONU ----------------
-
-
-// ============================================================================
-// BÖLÜM 5: DİNAMİK LİDERLİK TABLOSU KARTI (OYUNCU LİSTESİ)
+// BÖLÜM 5: SIRALAMA PANELİ (3D Gradient Kartlar)
 // ============================================================================
               Container(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: Colors.purple.shade50,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: Colors.purple.shade100, width: 1.5),
+                  color: Colors.white, // 🚀 PANEL RENGİ BEYAZ
+                  borderRadius: BorderRadius.circular(24),
+                  boxShadow: [
+                    BoxShadow(color: Colors.purple.withOpacity(0.08), blurRadius: 15, offset: const Offset(0, 5)),
+                  ],
+                  border: Border.all(color: Colors.purple.shade100, width: 2),
                 ),
                 child: Column(
                   children: [
-                    Text(l10n.matchRankingTitle,
+                    Text(
+                        l10n.matchRankingTitle,
                         style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: Colors.purple,
-                            fontSize: 13,
-                            letterSpacing: 1.2)),
+                          fontWeight: FontWeight.w900,
+                          color: Color(0xFF310062), // 🚀 KOYU MOR
+                          fontSize: 18,
+                          letterSpacing: 1.5,
+                        )
+                    ),
                     const SizedBox(height: 15),
 
-                    // --- Alt Başlık: Oyuncuları Sırayla Çizdirme Döngüsü ---
+                    // --- 5.1. Alt Başlık: Oyuncuları Çizdirme ---
                     ...siraliSkorlar.asMap().entries.map((entry) {
                       int index = entry.key;
                       String isim = entry.value.key;
@@ -265,74 +216,77 @@ class _ResultPageState extends State<ResultPage> {
                       bool benMiyim = isim == widget.oyuncuAdi;
 
                       return Container(
-                        margin: const EdgeInsets.only(bottom: 8),
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                        margin: const EdgeInsets.only(bottom: 12),
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
                         decoration: BoxDecoration(
-                          color: benMiyim ? Colors.purple.shade100 : Colors.white,
-                          borderRadius: BorderRadius.circular(12),
+                          gradient: benMiyim ? const LinearGradient(colors: [Color(0xFF9C27B0), Color(0xFFE040FB)]) : null,
+                          color: benMiyim ? null : Colors.white,
+                          borderRadius: BorderRadius.circular(20),
                           border: Border.all(
-                              color: benMiyim
-                                  ? Colors.purple.shade300
-                                  : Colors.grey.shade200),
+                              color: benMiyim ? Colors.transparent : Colors.purple.shade100,
+                              width: benMiyim ? 0 : 1.5),
+                          boxShadow: benMiyim
+                              ? [BoxShadow(color: Colors.purple.withOpacity(0.4), blurRadius: 8, offset: const Offset(0, 4))]
+                              : [BoxShadow(color: Colors.purple.shade50, blurRadius: 4, offset: const Offset(0, 2))],
                         ),
                         child: Row(
                           children: [
-                            // 1. Sıra Numarası ve Madalya Rengi
                             Container(
-                              width: 28,
-                              height: 28,
+                              width: 34,
+                              height: 34,
                               decoration: BoxDecoration(
                                 color: index == 0
                                     ? Colors.amber
                                     : (index == 1
                                     ? Colors.grey.shade400
                                     : (index == 2
-                                    ? Colors.brown.shade300
-                                    : Colors.grey.shade200)),
+                                    ? Colors.orange.shade300
+                                    : Colors.grey.shade300)),
                                 shape: BoxShape.circle,
+                                border: Border.all(color: Colors.white, width: 2),
+                                boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 4)],
                               ),
                               alignment: Alignment.center,
                               child: Text(
                                 "${index + 1}",
-                                style: TextStyle(
-                                    color: index < 3 ? Colors.white : Colors.black54,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 14),
+                                style: const TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w900,
+                                    fontSize: 16),
                               ),
                             ),
                             const SizedBox(width: 12),
-
-                            // 2. Oyuncu Adı
                             Expanded(
+                              flex: 2,
                               child: Text(
                                 benMiyim ? "$isim ${l10n.youLabel}" : isim,
                                 style: TextStyle(
-                                  fontWeight: benMiyim ? FontWeight.w900 : FontWeight.bold,
-                                  color: benMiyim ? Colors.purple.shade900 : Colors.black87,
-                                  fontSize: 15,
+                                  fontWeight: FontWeight.w900,
+                                  color: benMiyim ? Colors.white : Colors.black87, // 🚀 İSİMLER DURUMA GÖRE
+                                  fontSize: 16,
                                 ),
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
-
-                            // 3. ŞİKAYET ET BUTONU (Sadece Rakiplerde Çıkar)
                             if (!benMiyim)
                               IconButton(
                                 icon: const Icon(Icons.report_problem_rounded, color: Colors.redAccent, size: 22),
                                 padding: EdgeInsets.zero,
                                 constraints: const BoxConstraints(),
-                                tooltip: t['tooltip']!,
+                                tooltip: l10n.reportPlayerTooltip,
                                 onPressed: () => _sikayetEtDialogGoster(context, isim),
                               ),
                             if (!benMiyim) const SizedBox(width: 8),
-
-                            // 4. Oyuncu Skoru
-                            Text(
-                              "$skor ${l10n.pointsSuffix}",
-                              style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w900,
-                                color: benMiyim ? Colors.purple.shade900 : Colors.purple.shade400,
+                            Flexible(
+                              flex: 3,
+                              child: Text(
+                                l10n.scoreWithPoints(skor),
+                                textAlign: TextAlign.end,
+                                style: TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w900,
+                                  color: benMiyim ? Colors.white : Colors.purple,
+                                ),
                               ),
                             ),
                           ],
@@ -342,143 +296,153 @@ class _ResultPageState extends State<ResultPage> {
                   ],
                 ),
               ),
-              const SizedBox(height: 25),
-// ---------------- BÖLÜM 5 SONU ----------------
-
+              const SizedBox(height: 20),
 
 // ============================================================================
-// BÖLÜM 6: GENEL İSTATİSTİK KARTI (PUAN VE SIRALAMA)
+// BÖLÜM 6: İSTATİSTİK PANELİ (Modern Kart)
 // ============================================================================
               Container(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: Colors.grey.shade50,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: Colors.grey.shade300),
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(24),
+                  boxShadow: [
+                    BoxShadow(color: Colors.purple.withOpacity(0.08), blurRadius: 15, offset: const Offset(0, 5)),
+                  ],
+                  border: Border.all(color: Colors.purple.shade100, width: 2),
                 ),
                 child: Column(
                   children: [
-                    Text(l10n.overallStatsTitle,
+                    Text(
+                        l10n.overallStatsTitle,
                         style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: Colors.purple,
-                            fontSize: 13)),
-                    const SizedBox(height: 15),
+                          fontWeight: FontWeight.w900,
+                          color: Color(0xFF310062),
+                          fontSize: 16,
+                          letterSpacing: 1.5,
+                        )
+                    ),
+                    const SizedBox(height: 20),
 
-                    // --- Alt Başlık: Genel Puan Satırı ---
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    // --- 6.1. Alt Başlık: Genel Puan ---
+                    Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      runSpacing: 4,
+                      spacing: 8,
                       children: [
                         Row(
+                          mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(Icons.stars, color: Colors.amber, size: 20),
+                            const Icon(Icons.stars_rounded, color: Colors.amber, size: 26),
                             const SizedBox(width: 8),
-                            Text(l10n.overallScoreLabel,
-                                style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
+                            Flexible(
+                              child: Text(l10n.overallScoreLabel,
+                                  style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15, color: Colors.black87)),
+                            ),
                           ],
                         ),
-                        Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.only(left: 8.0),
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              alignment: Alignment.centerRight,
-                              child: Row(
-                                children: [
-                                  Text("${widget.yeniGenelPuan} ${l10n.pointsSuffix}",
-                                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: Colors.blue)),
-                                  const SizedBox(width: 6),
-                                  Text(
-                                    (widget.yeniGenelPuan - widget.eskiGenelPuan) >= 0
-                                        ? "(+${widget.yeniGenelPuan - widget.eskiGenelPuan})"
-                                        : "(${widget.yeniGenelPuan - widget.eskiGenelPuan})",
-                                    style: TextStyle(
-                                      color: (widget.yeniGenelPuan - widget.eskiGenelPuan) >= 0
-                                          ? Colors.green.shade700
-                                          : Colors.red.shade700,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 12,
-                                    ),
-                                  ),
-                                ],
+                        Wrap(
+                          spacing: 6,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Text(l10n.scoreWithPoints(widget.yeniGenelPuan),
+                                style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18, color: Colors.purple)),
+                            Text(
+                              (widget.yeniGenelPuan - widget.eskiGenelPuan) >= 0
+                                  ? "(+${widget.yeniGenelPuan - widget.eskiGenelPuan})"
+                                  : "(${widget.yeniGenelPuan - widget.eskiGenelPuan})",
+                              style: TextStyle(
+                                color: (widget.yeniGenelPuan - widget.eskiGenelPuan) >= 0 ? Colors.green : Colors.red,
+                                fontWeight: FontWeight.w900,
+                                fontSize: 14,
                               ),
                             ),
-                          ),
+                          ],
                         ),
                       ],
                     ),
-                    const Divider(height: 24),
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 12),
+                      child: Divider(height: 1, color: Colors.black12, thickness: 1),
+                    ),
 
-                    // --- Alt Başlık: Sıralama Satırı ---
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    // --- 6.2. Alt Başlık: Sıralama ---
+                    Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 8,
+                      runSpacing: 4,
                       children: [
                         Row(
+                          mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Icon(Icons.leaderboard, color: Colors.purple, size: 20),
+                            const Icon(Icons.leaderboard_rounded, color: Colors.purpleAccent, size: 26),
                             const SizedBox(width: 8),
-                            Text(l10n.rankingLabel,
-                                style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
+                            Flexible(
+                              child: Text(l10n.rankingLabel,
+                                  style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15, color: Colors.black87)),
+                            ),
                           ],
                         ),
-                        Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.only(left: 8.0),
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              alignment: Alignment.centerRight,
-                              child: Row(
-                                children: [
-                                  Text("#${widget.yeniSiralama}",
-                                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
-                                  const SizedBox(width: 6),
-                                  if (siralamaFarki > 0)
-                                    Text(l10n.wentUpLabel(siralamaFarki),
-                                        style: TextStyle(color: Colors.green.shade800, fontWeight: FontWeight.bold, fontSize: 12))
-                                  else if (siralamaFarki < 0)
-                                    Text(l10n.wentDownLabel(siralamaFarki.abs()),
-                                        style: TextStyle(color: Colors.red.shade800, fontWeight: FontWeight.bold, fontSize: 12))
-                                  else
-                                    Text(l10n.noChangeLabel,
-                                        style: const TextStyle(color: Colors.grey, fontWeight: FontWeight.bold, fontSize: 12)),
-                                ],
-                              ),
-                            ),
-                          ),
+                        Wrap(
+                          spacing: 6,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Text("#${widget.yeniSiralama}",
+                                style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18, color: Colors.purple)),
+                            if (siralamaFarki > 0)
+                              Text(l10n.wentUpLabel(siralamaFarki),
+                                  style: const TextStyle(color: Colors.green, fontWeight: FontWeight.w900, fontSize: 14))
+                            else if (siralamaFarki < 0)
+                              Text(l10n.wentDownLabel(siralamaFarki.abs()),
+                                  style: const TextStyle(color: Colors.red, fontWeight: FontWeight.w900, fontSize: 14))
+                            else
+                              Text(l10n.noChangeLabel,
+                                  style: const TextStyle(color: Colors.black54, fontWeight: FontWeight.w900, fontSize: 14)),
+                          ],
                         ),
                       ],
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 35),
-// ---------------- BÖLÜM 6 SONU ----------------
-
+              const SizedBox(height: 25),
 
 // ============================================================================
 // BÖLÜM 7: ANA SAYFAYA DÖN BUTONU VE REKLAM ALANI
 // ============================================================================
-              ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.purple,
-                  foregroundColor: Colors.white,
-                  minimumSize: const Size(double.infinity, 50),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(15)),
+              // 🚀 YENİ: 3D GRADIENT ANA SAYFAYA DÖN BUTONU
+              Container(
+                decoration: BoxDecoration(
+                  gradient: const LinearGradient(colors: [Color(0xFF9C27B0), Color(0xFFE91E63)]), // Mor'dan Pembeye Şık Geçiş
+                  borderRadius: BorderRadius.circular(20),
+                  boxShadow: [
+                    BoxShadow(color: Colors.pinkAccent.withOpacity(0.4), blurRadius: 10, offset: const Offset(0, 4)),
+                  ],
                 ),
-                icon: const Icon(Icons.home, size: 22),
-                label: Text(l10n.returnToHomeButton,
-                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-                onPressed: () {
-                  Navigator.of(context).popUntil((route) => route.isFirst);
-                },
+                child: ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.transparent,
+                    shadowColor: Colors.transparent,
+                    minimumSize: Size(sWidth * 0.90, 55),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                  ),
+                  icon: const Icon(Icons.home_rounded, size: 26, color: Colors.white),
+                  label: Text(l10n.returnToHomeButton, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: Colors.white, letterSpacing: 0.5)),
+                  onPressed: () async {
+                    if (!await waitForAdBreak(context) || !context.mounted) return;
+                    Navigator.of(context).popUntil((route) => route.isFirst);
+                  },
+                ),
               ),
+              const SizedBox(height: 10),
             ],
           ),
         ),
       ),
 
-      // --- Alt Başlık: Alt Banner Reklam ---
+      // --- 7.1. Alt Başlık: Alt Banner Reklam ---
       bottomNavigationBar: const SafeArea(
         child: BottomBannerAdWidget(),
       ),

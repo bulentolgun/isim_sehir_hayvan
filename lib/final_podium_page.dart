@@ -2,6 +2,7 @@
 // BÖLÜM 1: İçe Aktarmalar ve Sınıf Tanımları
 // ==========================================
 import 'package:flutter/material.dart';
+import 'l10n/app_localizations.dart';
 import 'lobby_page.dart'; // 🔴 Nokta atışı: Kendi lobi dosyan eklendi!
 
 class FinalPodiumPage extends StatefulWidget {
@@ -89,6 +90,7 @@ class _FinalPodiumPageState extends State<FinalPodiumPage> {
 // ==========================================
   Widget _kursuSutunu(Map<String, dynamic> kisi, int sira, double yukseklik,
       Color renk, bool goster) {
+    final l10n = AppLocalizations.of(context)!;
     return AnimatedOpacity(
       opacity: goster ? 1.0 : 0.0,
       duration: const Duration(milliseconds: 800),
@@ -102,7 +104,7 @@ class _FinalPodiumPageState extends State<FinalPodiumPage> {
             if (goster && sira == 1)
               const Text("👑", style: TextStyle(fontSize: 45)),
             Text(
-              kisi['ad'] + (kisi['benMi'] ? "\n(Sen)" : ""),
+              '${kisi['ad']}${kisi['benMi'] ? '\n${l10n.youLabel}' : ''}',
               textAlign: TextAlign.center,
               style: TextStyle(
                   fontWeight: FontWeight.bold,
@@ -113,7 +115,8 @@ class _FinalPodiumPageState extends State<FinalPodiumPage> {
               overflow: TextOverflow.ellipsis,
             ),
             const SizedBox(height: 4),
-            Text("${kisi['puan']} Puan",
+            Text(l10n.scoreWithPoints(kisi['puan'] as int),
+                textAlign: TextAlign.center,
                 style: const TextStyle(
                     fontWeight: FontWeight.bold,
                     color: Colors.black54,
@@ -161,6 +164,7 @@ class _FinalPodiumPageState extends State<FinalPodiumPage> {
 // ==========================================
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
       body: Stack(
@@ -169,14 +173,15 @@ class _FinalPodiumPageState extends State<FinalPodiumPage> {
             child: Column(
               children: [
                 const SizedBox(height: 50),
-                const Text("🏆 TURNUVA BİTTİ 🏆",
-                    style: TextStyle(
+                Text(l10n.tournamentFinished,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
                         fontSize: 26,
                         fontWeight: FontWeight.bold,
                         color: Color(0xFF5E17EB))),
                 const SizedBox(height: 10),
-                const Text("İşte Şampiyonlar!",
-                    style: TextStyle(
+                Text(l10n.tournamentChampions,
+                    style: const TextStyle(
                         fontSize: 18,
                         color: Colors.black54,
                         fontWeight: FontWeight.w500)),
@@ -217,8 +222,9 @@ class _FinalPodiumPageState extends State<FinalPodiumPage> {
                         elevation: 4,
                       ),
                       onPressed: _birinciGoster ? _anaMenuyeDon : null,
-                      child: const Text("ANA MENÜYE DÖN ↩️",
-                          style: TextStyle(
+                      child: Text(l10n.returnToMainMenuButton,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.bold,
                               fontSize: 16)),

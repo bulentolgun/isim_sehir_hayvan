@@ -1,65 +1,98 @@
+// ============================================================================
+// BÖLÜM 1: KÜTÜPHANELER VE BAĞLANTI DİNLEME SERVİSİ
+// ============================================================================
+import 'dart:async';
 import 'package:app_links/app_links.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
+
+import 'services/room_invites.dart';
 
 class DeepLinkService {
-  static final _appLinks = AppLinks();
+  static final AppLinks _appLinks = AppLinks();
+  static StreamSubscription<Uri>? _linkSubscription;
+  static String? _sonKod;
+  static DateTime? _sonIslemZamani;
 
-  // =============================================================== //
-  // BÖLÜM 1: LİNK DİNLEME VE BAŞLATMA SERVİSİ
-  // Görevi: Uygulama açıkken veya kapalıyken gelen linkleri yakalamak
-  // =============================================================== //
+  // ========================================================================
+  // ALT BÖLÜM 1.1: UYGULAMA KAPALIYKEN VE AÇIKKEN LİNK DİNLEME
+  // ========================================================================
+  static void initDeepLinks(void Function(String odaKodu) onOdaKoduAlindi) {
+    // Tekrarlı init çağrılarında eski dinleyiciyi kapat.
+    _linkSubscription?.cancel();
+    _linkSubscription = null;
 
-  static void initDeepLinks(Function(String odaKodu) onOdaKoduAlindi) {
-    // DURUM 1: Uygulama tamamen KAPALIYKEN (Soğuk Başlangıç)
+    if (kIsWeb) {
+      _odaKoduAyristir(Uri.base, onOdaKoduAlindi);
+      return;
+    }
+
     _appLinks.getInitialLink().then((uri) {
       if (uri != null) {
         _odaKoduAyristir(uri, onOdaKoduAlindi);
       }
+    }).catchError((Object e) {
+      debugPrint('İlk bağlantı alınamadı: $e');
     });
 
-    // DURUM 2: Uygulama ARKA PLANDAYKEN linke tıklandıysa
-    _appLinks.uriLinkStream.listen((uri) {
-      _odaKoduAyristir(uri, onOdaKoduAlindi);
-    });
+    _linkSubscription = _appLinks.uriLinkStream.listen(
+          (uri) => _odaKoduAyristir(uri, onOdaKoduAlindi),
+      onError: (Object e) => debugPrint('Bağlantı dinleme hatası: $e'),
+    );
   }
+  // ========================================================================
+  // ALT BÖLÜM 1.1 SONU
+  // ========================================================================
 
-  // ----------------------- BÖLÜM 1 SONU -------------------------- //
+  // ========================================================================
+  // ALT BÖLÜM 1.2: DİNLEYİCİYİ KAPATMA
+  // ========================================================================
+  static Future<void> dispose() async {
+    await _linkSubscription?.cancel();
+    _linkSubscription = null;
+    _sonKod = null;
+    _sonIslemZamani = null;
+  }
+  // ========================================================================
+  // ALT BÖLÜM 1.2 SONU
+  // ========================================================================
+  // ============================================================================
+  // BÖLÜM 1 SONU
+  // ============================================================================
 
+  // ============================================================================
+  // BÖLÜM 2: LİNK AYRIŞTIRMA VE ODA KODU DOĞRULAMA
+  // ============================================================================
+  // ========================================================================
+  // ALT BÖLÜM 2.1: URL PARAMETRESİNDEN ODA KODUNU OKUMA
+  // ========================================================================
+  static void _odaKoduAyristir(
+      Uri uri,
+      void Function(String odaKodu) onOdaKoduAlindi,
+      ) {
+    final code = roomCodeFromInvite(uri, allowLocal: kDebugMode);
+    if (code == null) return;
 
-  // =============================================================== //
-  // BÖLÜM 2: LİNK AYRIŞTIRMA VE ODA KODU ÇIKARMA
-  // Görevi: Yakalanan linkin içinden oda numarasını ayıklamak
-  // =============================================================== //
-
-  static void _odaKoduAyristir(Uri uri, Function(String odaKodu) onOdaKoduAlindi) {
-    debugPrint("🔗 SİSTEME GELEN LİNK: ${uri.toString()}");
-
-    // --- A PLANI: Standart URL Parametresi Kontrolü ---
-    if (uri.queryParameters.containsKey('code')) {
-      String? code = uri.queryParameters['code'];
-      if (code != null && code.isNotEmpty) {
-        debugPrint("✅ ODA KODU PARAMETREDEN YAKALANDI: $code");
-        onOdaKoduAlindi(code);
-      }
+    // Aynı linkin ilk açılış ve stream üzerinden iki kez gelmesini önle.
+    final now = DateTime.now();
+    if (_sonKod == code &&
+        _sonIslemZamani != null &&
+        now.difference(_sonIslemZamani!) < const Duration(seconds: 3)) {
+      debugPrint('ℹ️ Tekrarlanan davet bağlantısı atlandı: $code');
+      return;
     }
 
-    // --- B PLANI: Alternatif Metin Ayrıştırma (Regex) ---
-    else if (uri.toString().contains('code=')) {
-      try {
-        var parts = uri.toString().split('code=');
-        if (parts.length > 1) {
-          // Sadece rakamları filtrele ve kodu çıkar
-          String code = parts[1].split('&')[0].replaceAll(RegExp(r'[^0-9]'), '');
-          if (code.isNotEmpty) {
-            debugPrint("✅ ODA KODU METİNDEN YAKALANDI: $code");
-            onOdaKoduAlindi(code);
-          }
-        }
-      } catch (e) {
-        debugPrint("⚠️ Link ayrıştırma hatası: $e");
-      }
-    }
+    _sonKod = code;
+    _sonIslemZamani = now;
+    debugPrint('✅ Oda kodu yakalandı: $code');
+    onOdaKoduAlindi(code);
   }
-
-// ----------------------- BÖLÜM 2 SONU -------------------------- //
+// ========================================================================
+// ALT BÖLÜM 2.1 SONU
+// ========================================================================
+// ============================================================================
+// BÖLÜM 2 SONU
+// ============================================================================
 }
+// ============================================================================
+// DOSYA SONU
+// ============================================================================

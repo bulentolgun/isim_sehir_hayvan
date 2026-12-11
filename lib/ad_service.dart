@@ -5,7 +5,6 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:flutter/foundation.dart'
     show kIsWeb; // Web çökmesini önlemek için eklendi
 import 'package:app_tracking_transparency/app_tracking_transparency.dart'; // 🔴 EKLENDİ: Apple İzin Paketi
-import 'adsense_stub.dart' if (dart.library.html) 'adsense_web.dart';
 
 // ==========================================
 // ==========================================
@@ -13,14 +12,18 @@ import 'adsense_stub.dart' if (dart.library.html) 'adsense_web.dart';
 // ==========================================
 class AdService {
   static final AdService instance = AdService._init();
+  static const _playTestAds = bool.fromEnvironment('PLAY_TEST_ADS');
 
   AdService._init();
 
   InterstitialAd? _interstitialAd;
+  bool _adsInitialized = false;
   bool _isInterstitialLoading = false;
+  bool _isInterstitialShowing = false;
 
   // 🔴 YENİ EKLENEN METOT: Reklamları ve iOS İzinlerini Başlatma
   Future<void> initializeAds() async {
+    if (interstitialAdUnitId.isEmpty) return;
     // Sadece web değilse ve cihaz iOS ise izin sor
     if (!kIsWeb && Platform.isIOS) {
       // iOS için ATT (Takip İzni) durumunu kontrol et
@@ -34,6 +37,7 @@ class AdService {
     }
     // İzin penceresi gösterildikten (veya zaten izin verildikten) sonra AdMob'u başlat
     await MobileAds.instance.initialize();
+    _adsInitialized = true;
 
     // 🟢 1. DEĞİŞİKLİK BURADA: AdMob başlar başlamaz geçiş reklamını hafızaya al
     loadInterstitialAd();
@@ -42,21 +46,33 @@ class AdService {
   // 🛡️ DÜZELTME: Desteklenmeyen platformlarda (Web, Desktop) çökmeyi önleyen güvenli ID çekimi
   String get bannerAdUnitId {
     if (kIsWeb) return '';
-    if (Platform.isAndroid) return 'ca-app-pub-1815802672526148/6431616325';
+    if (Platform.isAndroid) {
+      return _playTestAds
+          ? 'ca-app-pub-3940256099942544/6300978111'
+          : 'ca-app-pub-1815802672526148/6431616325';
+    }
     if (Platform.isIOS) return 'ca-app-pub-1815802672526148/6619379627';
     return '';
   }
 
   String get mediumRectangleAdUnitId {
     if (kIsWeb) return '';
-    if (Platform.isAndroid) return 'ca-app-pub-1815802672526148/4022103076';
+    if (Platform.isAndroid) {
+      return _playTestAds
+          ? 'ca-app-pub-3940256099942544/6300978111'
+          : 'ca-app-pub-1815802672526148/4022103076';
+    }
     if (Platform.isIOS) return 'ca-app-pub-1815802672526148/1842916854';
     return '';
   }
 
   String get interstitialAdUnitId {
     if (kIsWeb) return '';
-    if (Platform.isAndroid) return 'ca-app-pub-1815802672526148/2648283988';
+    if (Platform.isAndroid) {
+      return _playTestAds
+          ? 'ca-app-pub-3940256099942544/1033173712'
+          : 'ca-app-pub-1815802672526148/2648283988';
+    }
 
     // 🟢 2. DEĞİŞİKLİK BURADA: iOS Geçiş (Interstitial) Test ID'si düzeltildi
     if (Platform.isIOS) return 'ca-app-pub-1815802672526148/4852223570';
@@ -69,13 +85,15 @@ class AdService {
 // BÖLÜM 2: Geçiş Reklamı (Interstitial) Yükleme ve Gösterme
 // ==========================================
   void loadInterstitialAd() {
-    String adId = interstitialAdUnitId;
-    if (adId.isEmpty || _interstitialAd != null || _isInterstitialLoading)
+    final adId = interstitialAdUnitId;
+    if (!_adsInitialized || adId.isEmpty || _interstitialAd != null ||
+        _isInterstitialLoading) {
       return;
+    }
 
     _isInterstitialLoading = true;
 
-    InterstitialAd.load(
+    unawaited(InterstitialAd.load(
       adUnitId: adId,
       request: const AdRequest(),
       adLoadCallback: InterstitialAdLoadCallback(
@@ -89,41 +107,46 @@ class AdService {
           _isInterstitialLoading = false;
         },
       ),
-    );
+    ).catchError((Object error) {
+      _isInterstitialLoading = false;
+      debugPrint('Geçiş reklamı yüklenemedi: $error');
+    }));
   }
 
-  // 🎯 6 SANİYE EMNİYET KONTROLLÜ GEÇİŞ REKLAMI
-  void showEmniyetliGecisReklami({required Function onReklamBitti}) {
-    if (_interstitialAd == null) {
-      onReklamBitti();
+  Future<bool> showInterstitial() async {
+    if (_isInterstitialShowing) return false;
+    final ad = _interstitialAd;
+    if (ad == null) {
       loadInterstitialAd();
-      return;
+      return false;
     }
 
-    bool akisTetiklendiMi = false;
-    Timer? emniyetTimer;
+    _interstitialAd = null;
+    _isInterstitialShowing = true;
+    final completion = Completer<bool>();
 
-    void tetikleVeTemizle() {
-      if (!akisTetiklendiMi) {
-        akisTetiklendiMi = true;
-        emniyetTimer?.cancel();
-        _interstitialAd?.dispose();
-        _interstitialAd = null;
-        loadInterstitialAd(); // Sonraki kullanım için arkadan yenisini yükle
-        onReklamBitti();
-      }
+    void finish(bool displayed) {
+      if (completion.isCompleted) return;
+      completion.complete(displayed);
+      _isInterstitialShowing = false;
+      unawaited(ad.dispose());
+      loadInterstitialAd();
     }
 
-    emniyetTimer = Timer(const Duration(seconds: 6), () {
-      tetikleVeTemizle();
-    });
-
-    _interstitialAd!.fullScreenContentCallback = FullScreenContentCallback(
-      onAdDismissedFullScreenContent: (ad) => tetikleVeTemizle(),
-      onAdFailedToShowFullScreenContent: (ad, error) => tetikleVeTemizle(),
+    ad.fullScreenContentCallback = FullScreenContentCallback(
+      onAdDismissedFullScreenContent: (_) => finish(true),
+      onAdFailedToShowFullScreenContent: (_, error) {
+        debugPrint('Geçiş reklamı hatası: ${error.message}');
+        finish(false);
+      },
     );
-
-    _interstitialAd!.show();
+    try {
+      await ad.show();
+    } catch (error) {
+      debugPrint('Geçiş reklamı hatası: $error');
+      finish(false);
+    }
+    return completion.future;
   }
 
 // ---------------- BÖLÜM 2 SONU ----------------
@@ -233,21 +256,26 @@ class _BottomBannerAdWidgetState extends State<BottomBannerAdWidget> {
     }
     // ... kodun devamı aynı kalacak ...
 
-    return Container(
-      width: double.infinity,
-      height: _bannerAd!.size.height.toDouble() + 6,
-      decoration: BoxDecoration(
-        color: Colors.black,
-        border: Border(
-          top: BorderSide(
-            color: Colors.purple.shade200.withOpacity(0.3),
-            width: 1,
+    final ad = _bannerAd!;
+    return LayoutBuilder(builder: (context, constraints) {
+      if (constraints.maxWidth < ad.size.width) return const SizedBox.shrink();
+      return Container(
+        width: double.infinity,
+        height: ad.size.height.toDouble() + 6,
+        decoration: BoxDecoration(
+          color: Colors.black,
+          border: Border(
+            top: BorderSide(color: Colors.purple.shade200.withValues(alpha: 0.3)),
           ),
         ),
-      ),
-      alignment: Alignment.center,
-      child: AdWidget(ad: _bannerAd!),
-    );
+        alignment: Alignment.center,
+        child: SizedBox(
+          width: ad.size.width.toDouble(),
+          height: ad.size.height.toDouble(),
+          child: AdWidget(ad: ad),
+        ),
+      );
+    });
   }
 }
 // ---------------- BÖLÜM 4 SONU ----------------
@@ -299,9 +327,7 @@ class _MediumRectangleAdWidgetState extends State<MediumRectangleAdWidget> {
 
   @override
   Widget build(BuildContext context) {
-    // 🚀 YENİ EKLENEN SATIR: Eğer Web ise mor kutuyu hiç çizme!
-    // 🚀 YENİ EKLENEN SATIR: Eğer Web ise artık hayalet kutu değil, AdSense'i göster!
-    if (kIsWeb) return const AdSenseWidget();
+    if (kIsWeb) return const SizedBox.shrink();
 
     if (!_isAdLoaded || _mediumAd == null) {
       return Container(

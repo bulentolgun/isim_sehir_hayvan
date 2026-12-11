@@ -1,0 +1,5431 @@
+{
+  "surum": 1,
+  "kategoriler": [
+    {
+      "id": "genel_kultur",
+      "ad": "Genel Kültür ve Tarih",
+      "kartlar": [
+        {
+          "kelime": "ANKARA",
+          "yasaklar": [
+            "Başkent",
+            "Türkiye",
+            "Anıtkabir",
+            "Meclis",
+            "Şehir"
+          ]
+        },
+        {
+          "kelime": "PUSULA",
+          "yasaklar": [
+            "Yön",
+            "Kuzey",
+            "İbre",
+            "Harita",
+            "Kaybolmak"
+          ]
+        },
+        {
+          "kelime": "MÜZE",
+          "yasaklar": [
+            "Tarih",
+            "Eser",
+            "Gezmek",
+            "Antika",
+            "Bilet"
+          ]
+        },
+        {
+          "kelime": "ARKEOLOG",
+          "yasaklar": [
+            "Kazı",
+            "Tarih",
+            "Toprak",
+            "Antik",
+            "Eser"
+          ]
+        },
+        {
+          "kelime": "PASAPORT",
+          "yasaklar": [
+            "Yurt Dışı",
+            "Vize",
+            "Sınır",
+            "Uçak",
+            "Kimlik"
+          ]
+        },
+        {
+          "kelime": "KRALİÇE",
+          "yasaklar": [
+            "Kral",
+            "Taç",
+            "Saray",
+            "Ülke",
+            "Kadın"
+          ]
+        },
+        {
+          "kelime": "PİRAMİT",
+          "yasaklar": [
+            "Mısır",
+            "Firavun",
+            "Üçgen",
+            "Çöl",
+            "Mezar"
+          ]
+        },
+        {
+          "kelime": "İMPARATORLUK",
+          "yasaklar": [
+            "Osmanlı",
+            "Roma",
+            "Devlet",
+            "Padişah",
+            "Sınır"
+          ]
+        },
+        {
+          "kelime": "CUMHURİYET",
+          "yasaklar": [
+            "29 Ekim",
+            "Atatürk",
+            "Halk",
+            "Yönetim",
+            "Bayram"
+          ]
+        },
+        {
+          "kelime": "ANITKABİR",
+          "yasaklar": [
+            "Atatürk",
+            "Ankara",
+            "Mezar",
+            "Aslanlı Yol",
+            "Ziyaret"
+          ]
+        },
+        {
+          "kelime": "KIZ KULESİ",
+          "yasaklar": [
+            "İstanbul",
+            "Boğaz",
+            "Deniz",
+            "Üsküdar",
+            "Ada"
+          ]
+        },
+        {
+          "kelime": "GALATA KULESİ",
+          "yasaklar": [
+            "İstanbul",
+            "Karaköy",
+            "Hezarfen",
+            "Uçmak",
+            "Manzara"
+          ]
+        },
+        {
+          "kelime": "İSTİKLAL MARŞI",
+          "yasaklar": [
+            "Mehmet Akif",
+            "Bayrak",
+            "Tören",
+            "Okul",
+            "Şiir"
+          ]
+        },
+        {
+          "kelime": "KUM SAATİ",
+          "yasaklar": [
+            "Zaman",
+            "Süre",
+            "Cam",
+            "Akıtmak",
+            "Ters"
+          ]
+        },
+        {
+          "kelime": "DENİZ FENERİ",
+          "yasaklar": [
+            "Gemi",
+            "Işık",
+            "Kıyı",
+            "Kule",
+            "Gece"
+          ]
+        },
+        {
+          "kelime": "İPEK YOLU",
+          "yasaklar": [
+            "Ticaret",
+            "Çin",
+            "Kervan",
+            "Tarih",
+            "Kumaş"
+          ]
+        },
+        {
+          "kelime": "TRUVA ATI",
+          "yasaklar": [
+            "Çanakkale",
+            "Tahta",
+            "Savaş",
+            "Hile",
+            "Asker"
+          ]
+        },
+        {
+          "kelime": "PERİ BACALARI",
+          "yasaklar": [
+            "Kapadokya",
+            "Nevşehir",
+            "Taş",
+            "Volkan",
+            "Balon"
+          ]
+        },
+        {
+          "kelime": "PAMUKKALE TRAVERTENLERİ",
+          "yasaklar": [
+            "Denizli",
+            "Beyaz",
+            "Su",
+            "Termal",
+            "Basamak"
+          ]
+        },
+        {
+          "kelime": "YEREBATAN SARNICI",
+          "yasaklar": [
+            "İstanbul",
+            "Su",
+            "Sütun",
+            "Medusa",
+            "Tarihi"
+          ]
+        },
+        {
+          "kelime": "ÇANAKKALE BOĞAZI",
+          "yasaklar": [
+            "Deniz",
+            "Köprü",
+            "Marmara",
+            "Ege",
+            "Savaş"
+          ]
+        },
+        {
+          "kelime": "KURTULUŞ SAVAŞI",
+          "yasaklar": [
+            "Atatürk",
+            "Milli Mücadele",
+            "Zafer",
+            "Ordu",
+            "1919"
+          ]
+        },
+        {
+          "kelime": "NASREDDİN HOCA",
+          "yasaklar": [
+            "Fıkra",
+            "Eşek",
+            "Göle Maya",
+            "Akşehir",
+            "Kavuk"
+          ]
+        },
+        {
+          "kelime": "BOĞAZİÇİ KÖPRÜSÜ",
+          "yasaklar": [
+            "İstanbul",
+            "Asya",
+            "Avrupa",
+            "Deniz",
+            "Geçmek"
+          ]
+        },
+        {
+          "kelime": "SULTANAHMET CAMİİ",
+          "yasaklar": [
+            "İstanbul",
+            "Mavi",
+            "Minare",
+            "Meydan",
+            "Tarihi"
+          ]
+        },
+        {
+          "kelime": "TOPKAPI SARAYI",
+          "yasaklar": [
+            "Osmanlı",
+            "Padişah",
+            "İstanbul",
+            "Harem",
+            "Müze"
+          ]
+        },
+        {
+          "kelime": "EFES ANTİK KENTİ",
+          "yasaklar": [
+            "İzmir",
+            "Selçuk",
+            "Tarih",
+            "Tiyatro",
+            "Roma"
+          ]
+        },
+        {
+          "kelime": "GÖBEKLİTEPE",
+          "yasaklar": [
+            "Şanlıurfa",
+            "Tarih",
+            "Tapınak",
+            "Taş",
+            "En Eski"
+          ]
+        },
+        {
+          "kelime": "NEMRUT DAĞI",
+          "yasaklar": [
+            "Adıyaman",
+            "Heykel",
+            "Güneş",
+            "Doğuş",
+            "Kral"
+          ]
+        },
+        {
+          "kelime": "UZUN İNCE YOL",
+          "yasaklar": [
+            "Aşık Veysel",
+            "Türkü",
+            "Saz",
+            "Gidiyorum",
+            "Gündüz Gece"
+          ]
+        },
+        {
+          "kelime": "MATBAA",
+          "yasaklar": [
+            "Gutenberg",
+            "Baskı",
+            "Kitap",
+            "Kağıt",
+            "Çoğaltmak"
+          ]
+        },
+        {
+          "kelime": "PİRİ REİS",
+          "yasaklar": [
+            "Harita",
+            "Denizci",
+            "Osmanlı",
+            "Amiral",
+            "Dünya"
+          ]
+        },
+        {
+          "kelime": "FATİH SULTAN MEHMET",
+          "yasaklar": [
+            "İstanbul",
+            "Fetih",
+            "1453",
+            "Padişah",
+            "Osmanlı"
+          ]
+        },
+        {
+          "kelime": "MİMAR SİNAN",
+          "yasaklar": [
+            "Cami",
+            "Selimiye",
+            "Süleymaniye",
+            "Mimar",
+            "Osmanlı"
+          ]
+        },
+        {
+          "kelime": "KLEOPATRA",
+          "yasaklar": [
+            "Mısır",
+            "Kraliçe",
+            "Antik",
+            "Sezar",
+            "Nil"
+          ]
+        },
+        {
+          "kelime": "RÖNESANS",
+          "yasaklar": [
+            "Avrupa",
+            "Sanat",
+            "Yeniden Doğuş",
+            "İtalya",
+            "Leonardo"
+          ]
+        },
+        {
+          "kelime": "REFORM",
+          "yasaklar": [
+            "Kilise",
+            "Luther",
+            "Değişim",
+            "Avrupa",
+            "Protestan"
+          ]
+        },
+        {
+          "kelime": "KALE",
+          "yasaklar": [
+            "Sur",
+            "Burç",
+            "Asker",
+            "Savunma",
+            "Hisar"
+          ]
+        },
+        {
+          "kelime": "KERVANSARAY",
+          "yasaklar": [
+            "Tüccar",
+            "Yol",
+            "Konaklama",
+            "Selçuklu",
+            "Deve"
+          ]
+        },
+        {
+          "kelime": "FERMAN",
+          "yasaklar": [
+            "Padişah",
+            "Emir",
+            "Osmanlı",
+            "Belge",
+            "Tuğra"
+          ]
+        },
+        {
+          "kelime": "TUĞRA",
+          "yasaklar": [
+            "İmza",
+            "Padişah",
+            "Osmanlı",
+            "Hat",
+            "Mühür"
+          ]
+        },
+        {
+          "kelime": "MİNYATÜR",
+          "yasaklar": [
+            "Resim",
+            "Küçük",
+            "Osmanlı",
+            "Sanat",
+            "Kitap"
+          ]
+        },
+        {
+          "kelime": "HİYEROGLİF",
+          "yasaklar": [
+            "Mısır",
+            "Yazı",
+            "Sembol",
+            "Antik",
+            "Taş"
+          ]
+        },
+        {
+          "kelime": "MUMYA",
+          "yasaklar": [
+            "Mısır",
+            "Ceset",
+            "Sargı",
+            "Firavun",
+            "Mezar"
+          ]
+        },
+        {
+          "kelime": "LAHİT",
+          "yasaklar": [
+            "Mezar",
+            "Taş",
+            "Tabut",
+            "Antik",
+            "Ölü"
+          ]
+        },
+        {
+          "kelime": "AKROPOL",
+          "yasaklar": [
+            "Atina",
+            "Yunanistan",
+            "Tapınak",
+            "Tepe",
+            "Antik"
+          ]
+        },
+        {
+          "kelime": "KOLEZYUM",
+          "yasaklar": [
+            "Roma",
+            "Gladyatör",
+            "Arena",
+            "İtalya",
+            "Antik"
+          ]
+        },
+        {
+          "kelime": "EYFEL KULESİ",
+          "yasaklar": [
+            "Paris",
+            "Fransa",
+            "Demir",
+            "Turist",
+            "Manzara"
+          ]
+        },
+        {
+          "kelime": "ÖZGÜRLÜK HEYKELİ",
+          "yasaklar": [
+            "Amerika",
+            "New York",
+            "Meşale",
+            "Taç",
+            "Ada"
+          ]
+        },
+        {
+          "kelime": "ÇİN SEDDİ",
+          "yasaklar": [
+            "Duvar",
+            "Uzun",
+            "Asya",
+            "Savunma",
+            "Tarihi"
+          ]
+        },
+        {
+          "kelime": "TAÇ MAHAL",
+          "yasaklar": [
+            "Hindistan",
+            "Mermer",
+            "Aşk",
+            "Anıt",
+            "Agra"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gunluk_yasam",
+      "ad": "Günlük Yaşam ve Eşyalar",
+      "kartlar": [
+        {
+          "kelime": "ŞEMSİYE",
+          "yasaklar": [
+            "Yağmur",
+            "Islanmak",
+            "Açmak",
+            "Rüzgar",
+            "Su"
+          ]
+        },
+        {
+          "kelime": "BUZDOLABI",
+          "yasaklar": [
+            "Soğuk",
+            "Mutfak",
+            "Yemek",
+            "Buz",
+            "Saklamak"
+          ]
+        },
+        {
+          "kelime": "TERZİ",
+          "yasaklar": [
+            "Kumaş",
+            "Dikiş",
+            "İğne",
+            "İplik",
+            "Elbise"
+          ]
+        },
+        {
+          "kelime": "BAKLAVA",
+          "yasaklar": [
+            "Tatlı",
+            "Fıstık",
+            "Şerbet",
+            "Yufka",
+            "Bayram"
+          ]
+        },
+        {
+          "kelime": "KARGO",
+          "yasaklar": [
+            "Paket",
+            "Kurye",
+            "Teslimat",
+            "Kutu",
+            "Sipariş"
+          ]
+        },
+        {
+          "kelime": "KAHVALTI",
+          "yasaklar": [
+            "Sabah",
+            "Peynir",
+            "Zeytin",
+            "Çay",
+            "Yumurta"
+          ]
+        },
+        {
+          "kelime": "ÇAYDANLIK",
+          "yasaklar": [
+            "Dem",
+            "Su",
+            "Ocak",
+            "Kaynamak",
+            "Bardak"
+          ]
+        },
+        {
+          "kelime": "BAVUL",
+          "yasaklar": [
+            "Yolculuk",
+            "Valiz",
+            "Kıyafet",
+            "Tatil",
+            "Tekerlek"
+          ]
+        },
+        {
+          "kelime": "GÖZLÜK",
+          "yasaklar": [
+            "Görmek",
+            "Cam",
+            "Çerçeve",
+            "Numara",
+            "Güneş"
+          ]
+        },
+        {
+          "kelime": "YASTIK",
+          "yasaklar": [
+            "Uyku",
+            "Baş",
+            "Yatak",
+            "Kılıf",
+            "Yumuşak"
+          ]
+        },
+        {
+          "kelime": "AYNA",
+          "yasaklar": [
+            "Bakmak",
+            "Yansıma",
+            "Cam",
+            "Saç",
+            "Görmek"
+          ]
+        },
+        {
+          "kelime": "KİLİT",
+          "yasaklar": [
+            "Anahtar",
+            "Kapı",
+            "Açmak",
+            "Kapatmak",
+            "Güvenlik"
+          ]
+        },
+        {
+          "kelime": "CÜZDAN",
+          "yasaklar": [
+            "Para",
+            "Kart",
+            "Kimlik",
+            "Cep",
+            "Deri"
+          ]
+        },
+        {
+          "kelime": "MERDİVEN",
+          "yasaklar": [
+            "Basamak",
+            "Çıkmak",
+            "İnmek",
+            "Kat",
+            "Asansör"
+          ]
+        },
+        {
+          "kelime": "SÜPÜRGE",
+          "yasaklar": [
+            "Temizlik",
+            "Toz",
+            "Elektrik",
+            "Halı",
+            "Çekmek"
+          ]
+        },
+        {
+          "kelime": "DİŞ FIRÇASI",
+          "yasaklar": [
+            "Macun",
+            "Ağız",
+            "Temizlemek",
+            "Sabah",
+            "Akşam"
+          ]
+        },
+        {
+          "kelime": "ÇALAR SAAT",
+          "yasaklar": [
+            "Sabah",
+            "Uyanmak",
+            "Zil",
+            "Alarm",
+            "Zaman"
+          ]
+        },
+        {
+          "kelime": "PAMUK ŞEKER",
+          "yasaklar": [
+            "Lunapark",
+            "Pembe",
+            "Tatlı",
+            "Çubuk",
+            "Çocuk"
+          ]
+        },
+        {
+          "kelime": "UYKU TULUMU",
+          "yasaklar": [
+            "Kamp",
+            "Çadır",
+            "Gece",
+            "Sıcak",
+            "Yatmak"
+          ]
+        },
+        {
+          "kelime": "ÇAMAŞIR MAKİNESİ",
+          "yasaklar": [
+            "Yıkamak",
+            "Kıyafet",
+            "Deterjan",
+            "Kirli",
+            "Su"
+          ]
+        },
+        {
+          "kelime": "BULAŞIK SÜNGERİ",
+          "yasaklar": [
+            "Mutfak",
+            "Tabak",
+            "Yıkamak",
+            "Köpük",
+            "Deterjan"
+          ]
+        },
+        {
+          "kelime": "TIRNAK MAKASI",
+          "yasaklar": [
+            "Kesmek",
+            "El",
+            "Ayak",
+            "Uzamak",
+            "Metal"
+          ]
+        },
+        {
+          "kelime": "KURU YEMİŞ",
+          "yasaklar": [
+            "Fındık",
+            "Fıstık",
+            "Çekirdek",
+            "Badem",
+            "Ceviz"
+          ]
+        },
+        {
+          "kelime": "TÜRK KAHVESİ",
+          "yasaklar": [
+            "Fincan",
+            "Cezve",
+            "Fal",
+            "Köpük",
+            "Telve"
+          ]
+        },
+        {
+          "kelime": "SİMİT SARAYI",
+          "yasaklar": [
+            "Susam",
+            "Çay",
+            "Kahvaltı",
+            "Hamur",
+            "Yuvarlak"
+          ]
+        },
+        {
+          "kelime": "SICAK SU TORBASI",
+          "yasaklar": [
+            "Kış",
+            "Isınmak",
+            "Karın",
+            "Ağrı",
+            "Lastik"
+          ]
+        },
+        {
+          "kelime": "SAÇ KURUTMA MAKİNESİ",
+          "yasaklar": [
+            "Banyo",
+            "Islak",
+            "Sıcak",
+            "Hava",
+            "Fön"
+          ]
+        },
+        {
+          "kelime": "ISLAK MENDİL",
+          "yasaklar": [
+            "Silmek",
+            "El",
+            "Temizlemek",
+            "Paket",
+            "Kağıt"
+          ]
+        },
+        {
+          "kelime": "KÜÇÜK EV ALETLERİ",
+          "yasaklar": [
+            "Mutfak",
+            "Tost",
+            "Blender",
+            "Mikser",
+            "Elektrik"
+          ]
+        },
+        {
+          "kelime": "HIZLI TREN BİLETİ",
+          "yasaklar": [
+            "Yolculuk",
+            "Gar",
+            "Ray",
+            "Koltuk",
+            "Vagon"
+          ]
+        },
+        {
+          "kelime": "ASANSÖR",
+          "yasaklar": [
+            "Kat",
+            "Düğme",
+            "Bina",
+            "Yukarı",
+            "Aşağı"
+          ]
+        },
+        {
+          "kelime": "KOLTUK",
+          "yasaklar": [
+            "Oturmak",
+            "Salon",
+            "Kanepe",
+            "Yumuşak",
+            "Mobilya"
+          ]
+        },
+        {
+          "kelime": "PERDE",
+          "yasaklar": [
+            "Pencere",
+            "Kumaş",
+            "Güneş",
+            "Korniş",
+            "Çekmek"
+          ]
+        },
+        {
+          "kelime": "HALI",
+          "yasaklar": [
+            "Zemin",
+            "Desen",
+            "Dokuma",
+            "Süpürmek",
+            "Serme"
+          ]
+        },
+        {
+          "kelime": "ÇEKMECE",
+          "yasaklar": [
+            "Dolap",
+            "Açmak",
+            "Kulp",
+            "Eşya",
+            "Saklamak"
+          ]
+        },
+        {
+          "kelime": "MANDAL",
+          "yasaklar": [
+            "Çamaşır",
+            "İp",
+            "Asmak",
+            "Plastik",
+            "Sıkıştırmak"
+          ]
+        },
+        {
+          "kelime": "ÜTÜ",
+          "yasaklar": [
+            "Kırışık",
+            "Kıyafet",
+            "Buhar",
+            "Sıcak",
+            "Düzeltmek"
+          ]
+        },
+        {
+          "kelime": "ASKI",
+          "yasaklar": [
+            "Elbise",
+            "Dolap",
+            "Omuz",
+            "Asmak",
+            "Kanca"
+          ]
+        },
+        {
+          "kelime": "HAVLU",
+          "yasaklar": [
+            "Banyo",
+            "Kurulanmak",
+            "Islak",
+            "Pamuk",
+            "El"
+          ]
+        },
+        {
+          "kelime": "SABUN",
+          "yasaklar": [
+            "Köpük",
+            "Yıkamak",
+            "Temizlik",
+            "Su",
+            "El"
+          ]
+        },
+        {
+          "kelime": "TARAK",
+          "yasaklar": [
+            "Saç",
+            "Diş",
+            "Taramak",
+            "Fırça",
+            "Düğüm"
+          ]
+        },
+        {
+          "kelime": "MAKAS",
+          "yasaklar": [
+            "Kesmek",
+            "Kağıt",
+            "Metal",
+            "İki",
+            "Bıçak"
+          ]
+        },
+        {
+          "kelime": "ÇATAL",
+          "yasaklar": [
+            "Yemek",
+            "Kaşık",
+            "Diş",
+            "Tabak",
+            "Batırmak"
+          ]
+        },
+        {
+          "kelime": "KEVGİR",
+          "yasaklar": [
+            "Süzmek",
+            "Delik",
+            "Makarna",
+            "Mutfak",
+            "Su"
+          ]
+        },
+        {
+          "kelime": "RENDE",
+          "yasaklar": [
+            "Peynir",
+            "Havuç",
+            "Metal",
+            "Küçültmek",
+            "Mutfak"
+          ]
+        },
+        {
+          "kelime": "KEPÇE",
+          "yasaklar": [
+            "Çorba",
+            "Tencere",
+            "Kaşık",
+            "Servis",
+            "Sıvı"
+          ]
+        },
+        {
+          "kelime": "FIRIN",
+          "yasaklar": [
+            "Pişirmek",
+            "Sıcak",
+            "Tepsi",
+            "Hamur",
+            "Mutfak"
+          ]
+        },
+        {
+          "kelime": "PASPAS",
+          "yasaklar": [
+            "Yer",
+            "Silmek",
+            "Temizlik",
+            "Islak",
+            "Kapı"
+          ]
+        },
+        {
+          "kelime": "AMPUL",
+          "yasaklar": [
+            "Işık",
+            "Elektrik",
+            "Lamba",
+            "Duy",
+            "Aydınlık"
+          ]
+        },
+        {
+          "kelime": "PRİZ",
+          "yasaklar": [
+            "Fiş",
+            "Elektrik",
+            "Duvar",
+            "Akım",
+            "Kablo"
+          ]
+        },
+        {
+          "kelime": "ÇÖP KUTUSU",
+          "yasaklar": [
+            "Atık",
+            "Poşet",
+            "Koku",
+            "Kapak",
+            "Atmak"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "okul_bilim",
+      "ad": "Okul, Bilim ve Coğrafya",
+      "kartlar": [
+        {
+          "kelime": "KÜTÜPHANE",
+          "yasaklar": [
+            "Kitap",
+            "Okumak",
+            "Sessiz",
+            "Raf",
+            "Ödünç"
+          ]
+        },
+        {
+          "kelime": "ASTRONOT",
+          "yasaklar": [
+            "Uzay",
+            "Ay",
+            "Roket",
+            "Kıyafet",
+            "Gezegen"
+          ]
+        },
+        {
+          "kelime": "KAKTÜS",
+          "yasaklar": [
+            "Çöl",
+            "Diken",
+            "Bitki",
+            "Susuz",
+            "Saksı"
+          ]
+        },
+        {
+          "kelime": "GÖKKUŞAĞI",
+          "yasaklar": [
+            "Yağmur",
+            "Güneş",
+            "Renk",
+            "Yedi",
+            "Gökyüzü"
+          ]
+        },
+        {
+          "kelime": "VOLKAN",
+          "yasaklar": [
+            "Yanardağ",
+            "Lav",
+            "Patlama",
+            "Kül",
+            "Dağ"
+          ]
+        },
+        {
+          "kelime": "MİKROSKOP",
+          "yasaklar": [
+            "Küçük",
+            "Laboratuvar",
+            "Hücre",
+            "Büyütmek",
+            "Bilim"
+          ]
+        },
+        {
+          "kelime": "SÖZLÜK",
+          "yasaklar": [
+            "Kelime",
+            "Anlam",
+            "Harf",
+            "Aramak",
+            "Dil"
+          ]
+        },
+        {
+          "kelime": "TERMOMETRE",
+          "yasaklar": [
+            "Sıcaklık",
+            "Derece",
+            "Ateş",
+            "Ölçmek",
+            "Hava"
+          ]
+        },
+        {
+          "kelime": "PERGEL",
+          "yasaklar": [
+            "Daire",
+            "Çizmek",
+            "Matematik",
+            "İğne",
+            "Kalem"
+          ]
+        },
+        {
+          "kelime": "DEPREM",
+          "yasaklar": [
+            "Sarsıntı",
+            "Fay",
+            "Bina",
+            "Afet",
+            "Yer"
+          ]
+        },
+        {
+          "kelime": "EKVATOR",
+          "yasaklar": [
+            "Dünya",
+            "Çizgi",
+            "Orta",
+            "Sıcak",
+            "Kutup"
+          ]
+        },
+        {
+          "kelime": "FOTOSENTEZ",
+          "yasaklar": [
+            "Bitki",
+            "Güneş",
+            "Yaprak",
+            "Oksijen",
+            "Yeşil"
+          ]
+        },
+        {
+          "kelime": "ATMOSFER",
+          "yasaklar": [
+            "Hava",
+            "Dünya",
+            "Katman",
+            "Gaz",
+            "Uzay"
+          ]
+        },
+        {
+          "kelime": "OKYANUS",
+          "yasaklar": [
+            "Deniz",
+            "Büyük",
+            "Su",
+            "Balina",
+            "Kıta"
+          ]
+        },
+        {
+          "kelime": "GALAKSİ",
+          "yasaklar": [
+            "Yıldız",
+            "Uzay",
+            "Samanyolu",
+            "Gezegen",
+            "Evren"
+          ]
+        },
+        {
+          "kelime": "KARA TAHTA",
+          "yasaklar": [
+            "Tebeşir",
+            "Sınıf",
+            "Öğretmen",
+            "Yazmak",
+            "Silgi"
+          ]
+        },
+        {
+          "kelime": "GÜNEŞ TUTULMASI",
+          "yasaklar": [
+            "Ay",
+            "Dünya",
+            "Karanlık",
+            "Gündüz",
+            "Gökyüzü"
+          ]
+        },
+        {
+          "kelime": "KUTUP AYISI",
+          "yasaklar": [
+            "Beyaz",
+            "Buzul",
+            "Soğuk",
+            "Kar",
+            "Hayvan"
+          ]
+        },
+        {
+          "kelime": "YER ÇEKİMİ",
+          "yasaklar": [
+            "Newton",
+            "Elma",
+            "Düşmek",
+            "Uzay",
+            "Kuvvet"
+          ]
+        },
+        {
+          "kelime": "SU DÖNGÜSÜ",
+          "yasaklar": [
+            "Yağmur",
+            "Buhar",
+            "Bulut",
+            "Deniz",
+            "Kar"
+          ]
+        },
+        {
+          "kelime": "PERİYODİK TABLO",
+          "yasaklar": [
+            "Element",
+            "Kimya",
+            "Atom",
+            "Oksijen",
+            "Demir"
+          ]
+        },
+        {
+          "kelime": "DENEY TÜPÜ",
+          "yasaklar": [
+            "Laboratuvar",
+            "Cam",
+            "Kimya",
+            "Sıvı",
+            "Bilim"
+          ]
+        },
+        {
+          "kelime": "OKUL ZİLİ",
+          "yasaklar": [
+            "Teneffüs",
+            "Ders",
+            "Çalmak",
+            "Sınıf",
+            "Öğrenci"
+          ]
+        },
+        {
+          "kelime": "KARNE GÜNÜ",
+          "yasaklar": [
+            "Not",
+            "Tatil",
+            "Okul",
+            "Dönem",
+            "Takdir"
+          ]
+        },
+        {
+          "kelime": "BÜYÜTEÇ CAMI",
+          "yasaklar": [
+            "Küçük",
+            "Görmek",
+            "Yakın",
+            "Mercek",
+            "Dedektif"
+          ]
+        },
+        {
+          "kelime": "GÜNEŞ SİSTEMİ",
+          "yasaklar": [
+            "Gezegen",
+            "Dünya",
+            "Mars",
+            "Yörünge",
+            "Yıldız"
+          ]
+        },
+        {
+          "kelime": "KÜRESEL ISINMA",
+          "yasaklar": [
+            "İklim",
+            "Buzul",
+            "Sıcaklık",
+            "Dünya",
+            "Çevre"
+          ]
+        },
+        {
+          "kelime": "SİVİL SAVUNMA",
+          "yasaklar": [
+            "Deprem",
+            "Afet",
+            "Tatbikat",
+            "Okul",
+            "Yardım"
+          ]
+        },
+        {
+          "kelime": "AĞRI DAĞI",
+          "yasaklar": [
+            "Türkiye",
+            "En Yüksek",
+            "Zirve",
+            "Kar",
+            "Doğu"
+          ]
+        },
+        {
+          "kelime": "İNGİLİZCE KELİME DEFTERİ",
+          "yasaklar": [
+            "Sözlük",
+            "Ezber",
+            "Yazmak",
+            "Ders",
+            "Yabancı Dil"
+          ]
+        },
+        {
+          "kelime": "ATOM",
+          "yasaklar": [
+            "Proton",
+            "Nötron",
+            "Elektron",
+            "Madde",
+            "Çekirdek"
+          ]
+        },
+        {
+          "kelime": "MOLEKÜL",
+          "yasaklar": [
+            "Atom",
+            "Bağ",
+            "Kimya",
+            "Su",
+            "Bileşik"
+          ]
+        },
+        {
+          "kelime": "MİKNATIS",
+          "yasaklar": [
+            "Demir",
+            "Çekmek",
+            "Kutup",
+            "Metal",
+            "Manyetik"
+          ]
+        },
+        {
+          "kelime": "PİPET",
+          "yasaklar": [
+            "Sıvı",
+            "Çekmek",
+            "Laboratuvar",
+            "Ölçmek",
+            "Damla"
+          ]
+        },
+        {
+          "kelime": "HÜCRE",
+          "yasaklar": [
+            "Canlı",
+            "Çekirdek",
+            "Zar",
+            "Mikroskop",
+            "Doku"
+          ]
+        },
+        {
+          "kelime": "DNA",
+          "yasaklar": [
+            "Gen",
+            "Kalıtım",
+            "Sarmal",
+            "Kromozom",
+            "Canlı"
+          ]
+        },
+        {
+          "kelime": "FOSİL",
+          "yasaklar": [
+            "Kalıntı",
+            "Taş",
+            "Dinozor",
+            "Geçmiş",
+            "Kazı"
+          ]
+        },
+        {
+          "kelime": "EVRİM",
+          "yasaklar": [
+            "Değişim",
+            "Tür",
+            "Darwin",
+            "Doğal Seçilim",
+            "Nesil"
+          ]
+        },
+        {
+          "kelime": "KROKİ",
+          "yasaklar": [
+            "Çizim",
+            "Adres",
+            "Yön",
+            "Harita",
+            "Taslak"
+          ]
+        },
+        {
+          "kelime": "PARALEL",
+          "yasaklar": [
+            "Enlem",
+            "Ekvator",
+            "Çizgi",
+            "Dünya",
+            "Yatay"
+          ]
+        },
+        {
+          "kelime": "MERİDYEN",
+          "yasaklar": [
+            "Boylam",
+            "Greenwich",
+            "Dünya",
+            "Saat",
+            "Kutup"
+          ]
+        },
+        {
+          "kelime": "DELTA",
+          "yasaklar": [
+            "Nehir",
+            "Deniz",
+            "Alüvyon",
+            "Üçgen",
+            "Ova"
+          ]
+        },
+        {
+          "kelime": "PLATO",
+          "yasaklar": [
+            "Yüksek",
+            "Düzlük",
+            "Yayla",
+            "Coğrafya",
+            "Vadi"
+          ]
+        },
+        {
+          "kelime": "KANYON",
+          "yasaklar": [
+            "Vadi",
+            "Akarsu",
+            "Derin",
+            "Kaya",
+            "Uçurum"
+          ]
+        },
+        {
+          "kelime": "BUZUL",
+          "yasaklar": [
+            "Kutup",
+            "Donmuş",
+            "Su",
+            "Erimek",
+            "Dağ"
+          ]
+        },
+        {
+          "kelime": "MUSON",
+          "yasaklar": [
+            "Yağmur",
+            "Rüzgar",
+            "Asya",
+            "Mevsim",
+            "Hindistan"
+          ]
+        },
+        {
+          "kelime": "TELESKOP",
+          "yasaklar": [
+            "Uzay",
+            "Yıldız",
+            "Mercek",
+            "Gözlem",
+            "Gökbilim"
+          ]
+        },
+        {
+          "kelime": "KARA DELİK",
+          "yasaklar": [
+            "Uzay",
+            "Çekim",
+            "Işık",
+            "Yıldız",
+            "Olay Ufku"
+          ]
+        },
+        {
+          "kelime": "KUYRUKLU YILDIZ",
+          "yasaklar": [
+            "Uzay",
+            "Buz",
+            "Halley",
+            "Güneş",
+            "Yörünge"
+          ]
+        },
+        {
+          "kelime": "SÜPERNOVA",
+          "yasaklar": [
+            "Yıldız",
+            "Patlama",
+            "Uzay",
+            "Işık",
+            "Enerji"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "teknoloji",
+      "ad": "Teknoloji ve İletişim",
+      "kartlar": [
+        {
+          "kelime": "TELEFON",
+          "yasaklar": [
+            "Aramak",
+            "Konuşmak",
+            "Ekran",
+            "Mesaj",
+            "Şarj"
+          ]
+        },
+        {
+          "kelime": "ALGORİTMA",
+          "yasaklar": [
+            "Kod",
+            "Bilgisayar",
+            "Adım",
+            "Çözüm",
+            "Program"
+          ]
+        },
+        {
+          "kelime": "PİL",
+          "yasaklar": [
+            "Enerji",
+            "Kumanda",
+            "Artı",
+            "Eksi",
+            "Bitmek"
+          ]
+        },
+        {
+          "kelime": "FOTOKOPİ",
+          "yasaklar": [
+            "Kağıt",
+            "Çoğaltmak",
+            "Makine",
+            "Siyah Beyaz",
+            "Belge"
+          ]
+        },
+        {
+          "kelime": "İNTERNET",
+          "yasaklar": [
+            "Ağ",
+            "Wi-Fi",
+            "Site",
+            "Bağlantı",
+            "Tarayıcı"
+          ]
+        },
+        {
+          "kelime": "KLAVYE",
+          "yasaklar": [
+            "Tuş",
+            "Yazmak",
+            "Harf",
+            "Bilgisayar",
+            "Fare"
+          ]
+        },
+        {
+          "kelime": "ŞİFRE",
+          "yasaklar": [
+            "Parola",
+            "Gizli",
+            "Giriş",
+            "Hesap",
+            "Unutmak"
+          ]
+        },
+        {
+          "kelime": "KULAKLIK",
+          "yasaklar": [
+            "Müzik",
+            "Dinlemek",
+            "Ses",
+            "Kablo",
+            "Bluetooth"
+          ]
+        },
+        {
+          "kelime": "YAZICI",
+          "yasaklar": [
+            "Kağıt",
+            "Çıktı",
+            "Mürekkep",
+            "Bilgisayar",
+            "Belge"
+          ]
+        },
+        {
+          "kelime": "DRONE",
+          "yasaklar": [
+            "Uçmak",
+            "Kamera",
+            "Kumanda",
+            "Pervane",
+            "Hava"
+          ]
+        },
+        {
+          "kelime": "UYDU",
+          "yasaklar": [
+            "Uzay",
+            "Televizyon",
+            "Sinyal",
+            "Dünya",
+            "Yörünge"
+          ]
+        },
+        {
+          "kelime": "EKRAN",
+          "yasaklar": [
+            "Görüntü",
+            "Monitör",
+            "Dokunmatik",
+            "Cam",
+            "İzlemek"
+          ]
+        },
+        {
+          "kelime": "BATARYA",
+          "yasaklar": [
+            "Şarj",
+            "Pil",
+            "Enerji",
+            "Telefon",
+            "Dolmak"
+          ]
+        },
+        {
+          "kelime": "ANTİVİRÜS",
+          "yasaklar": [
+            "Bilgisayar",
+            "Koruma",
+            "Zararlı",
+            "Program",
+            "Tarama"
+          ]
+        },
+        {
+          "kelime": "ROBOT",
+          "yasaklar": [
+            "Makine",
+            "Otomatik",
+            "Yapay",
+            "Metal",
+            "İnsan"
+          ]
+        },
+        {
+          "kelime": "YAPAY ZEKA",
+          "yasaklar": [
+            "Bilgisayar",
+            "Robot",
+            "Öğrenmek",
+            "Teknoloji",
+            "Akıl"
+          ]
+        },
+        {
+          "kelime": "UZAKTAN KUMANDA",
+          "yasaklar": [
+            "Televizyon",
+            "Kanal",
+            "Tuş",
+            "Pil",
+            "Değiştirmek"
+          ]
+        },
+        {
+          "kelime": "AKILLI SAAT",
+          "yasaklar": [
+            "Kol",
+            "Adım",
+            "Bildirim",
+            "Zaman",
+            "Ekran"
+          ]
+        },
+        {
+          "kelime": "SOSYAL MEDYA",
+          "yasaklar": [
+            "Paylaşım",
+            "Beğeni",
+            "Takip",
+            "İnternet",
+            "Hesap"
+          ]
+        },
+        {
+          "kelime": "GÜNEŞ PANELİ",
+          "yasaklar": [
+            "Elektrik",
+            "Enerji",
+            "Çatı",
+            "Işık",
+            "Üretmek"
+          ]
+        },
+        {
+          "kelime": "FLASH BELLEK",
+          "yasaklar": [
+            "USB",
+            "Dosya",
+            "Depolama",
+            "Bilgisayar",
+            "Taşımak"
+          ]
+        },
+        {
+          "kelime": "EKRAN GÖRÜNTÜSÜ",
+          "yasaklar": [
+            "Fotoğraf",
+            "Telefon",
+            "Kaydetmek",
+            "Tuş",
+            "Paylaşmak"
+          ]
+        },
+        {
+          "kelime": "KABLOSUZ AĞ",
+          "yasaklar": [
+            "Wi-Fi",
+            "Modem",
+            "İnternet",
+            "Şifre",
+            "Bağlanmak"
+          ]
+        },
+        {
+          "kelime": "SANAL GERÇEKLİK",
+          "yasaklar": [
+            "Gözlük",
+            "Oyun",
+            "Üç Boyutlu",
+            "Dünya",
+            "Simülasyon"
+          ]
+        },
+        {
+          "kelime": "SESLİ MESAJ",
+          "yasaklar": [
+            "Mikrofon",
+            "Konuşmak",
+            "Dinlemek",
+            "Göndermek",
+            "Telefon"
+          ]
+        },
+        {
+          "kelime": "ÜÇ BOYUTLU YAZICI",
+          "yasaklar": [
+            "Plastik",
+            "Model",
+            "Üretmek",
+            "Katman",
+            "Tasarım"
+          ]
+        },
+        {
+          "kelime": "ELEKTRİKLİ OTOMOBİL",
+          "yasaklar": [
+            "Şarj",
+            "Benzin",
+            "Araba",
+            "Batarya",
+            "Çevre"
+          ]
+        },
+        {
+          "kelime": "KARAKOD OKUYUCU",
+          "yasaklar": [
+            "QR",
+            "Kamera",
+            "Menü",
+            "Telefon",
+            "Taramak"
+          ]
+        },
+        {
+          "kelime": "BULUT DEPOLAMA",
+          "yasaklar": [
+            "İnternet",
+            "Dosya",
+            "Yedek",
+            "Sunucu",
+            "Alan"
+          ]
+        },
+        {
+          "kelime": "MOBİL UYGULAMA MAĞAZASI",
+          "yasaklar": [
+            "İndirmek",
+            "Telefon",
+            "Oyun",
+            "App Store",
+            "Google Play"
+          ]
+        },
+        {
+          "kelime": "MODEM",
+          "yasaklar": [
+            "İnternet",
+            "Bağlantı",
+            "Wi-Fi",
+            "Sinyal",
+            "Router"
+          ]
+        },
+        {
+          "kelime": "SUNUCU",
+          "yasaklar": [
+            "Veri",
+            "Ağ",
+            "İstemci",
+            "Barındırma",
+            "Bilgisayar"
+          ]
+        },
+        {
+          "kelime": "İŞLEMCİ",
+          "yasaklar": [
+            "CPU",
+            "Hız",
+            "Çekirdek",
+            "Bilgisayar",
+            "Komut"
+          ]
+        },
+        {
+          "kelime": "ANAKART",
+          "yasaklar": [
+            "Bilgisayar",
+            "Parça",
+            "İşlemci",
+            "Devre",
+            "RAM"
+          ]
+        },
+        {
+          "kelime": "RAM",
+          "yasaklar": [
+            "Bellek",
+            "Geçici",
+            "Bilgisayar",
+            "Hız",
+            "Gigabayt"
+          ]
+        },
+        {
+          "kelime": "FİBER OPTİK",
+          "yasaklar": [
+            "Işık",
+            "Kablo",
+            "İnternet",
+            "Cam",
+            "Hız"
+          ]
+        },
+        {
+          "kelime": "BLUETOOTH",
+          "yasaklar": [
+            "Kablosuz",
+            "Eşleştirmek",
+            "Kulaklık",
+            "Telefon",
+            "Bağlantı"
+          ]
+        },
+        {
+          "kelime": "MİKROFON",
+          "yasaklar": [
+            "Ses",
+            "Konuşmak",
+            "Kayıt",
+            "Sahne",
+            "Hoparlör"
+          ]
+        },
+        {
+          "kelime": "HOPARLÖR",
+          "yasaklar": [
+            "Ses",
+            "Müzik",
+            "Dinlemek",
+            "Desibel",
+            "Amplifikatör"
+          ]
+        },
+        {
+          "kelime": "PROJEKSİYON",
+          "yasaklar": [
+            "Perde",
+            "Görüntü",
+            "Işık",
+            "Sunum",
+            "Yansıtmak"
+          ]
+        },
+        {
+          "kelime": "TARAYICI",
+          "yasaklar": [
+            "Belge",
+            "Dijital",
+            "Kağıt",
+            "Görüntü",
+            "Bilgisayar"
+          ]
+        },
+        {
+          "kelime": "KODLAMA",
+          "yasaklar": [
+            "Program",
+            "Yazılım",
+            "Komut",
+            "Algoritma",
+            "Geliştirici"
+          ]
+        },
+        {
+          "kelime": "VERİ TABANI",
+          "yasaklar": [
+            "Tablo",
+            "Kayıt",
+            "SQL",
+            "Sorgu",
+            "Bilgi"
+          ]
+        },
+        {
+          "kelime": "GÜVENLİK DUVARI",
+          "yasaklar": [
+            "Ağ",
+            "Engellemek",
+            "İnternet",
+            "Firewall",
+            "Koruma"
+          ]
+        },
+        {
+          "kelime": "GÜNCELLEME",
+          "yasaklar": [
+            "Sürüm",
+            "Yazılım",
+            "Yeni",
+            "İndirmek",
+            "Hata"
+          ]
+        },
+        {
+          "kelime": "VİDEO KONFERANS",
+          "yasaklar": [
+            "Toplantı",
+            "Kamera",
+            "İnternet",
+            "Uzaktan",
+            "Görüşme"
+          ]
+        },
+        {
+          "kelime": "E-POSTA",
+          "yasaklar": [
+            "Mesaj",
+            "Adres",
+            "Göndermek",
+            "Gelen Kutusu",
+            "Ek"
+          ]
+        },
+        {
+          "kelime": "DOKUNMATİK EKRAN",
+          "yasaklar": [
+            "Parmak",
+            "Telefon",
+            "Kaydırmak",
+            "Cam",
+            "Tuş"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sanat_spor",
+      "ad": "Sanat, Kültür ve Spor",
+      "kartlar": [
+        {
+          "kelime": "TİYATRO",
+          "yasaklar": [
+            "Sahne",
+            "Oyuncu",
+            "Perde",
+            "İzleyici",
+            "Oyun"
+          ]
+        },
+        {
+          "kelime": "SATRANÇ",
+          "yasaklar": [
+            "Şah",
+            "Mat",
+            "Piyon",
+            "Tahta",
+            "Vezir"
+          ]
+        },
+        {
+          "kelime": "HEYKEL",
+          "yasaklar": [
+            "Taş",
+            "Mermer",
+            "Sanat",
+            "Müze",
+            "Yontmak"
+          ]
+        },
+        {
+          "kelime": "UÇURTMA",
+          "yasaklar": [
+            "Rüzgar",
+            "İp",
+            "Gökyüzü",
+            "Kuyruk",
+            "Çocuk"
+          ]
+        },
+        {
+          "kelime": "YELKENLİ",
+          "yasaklar": [
+            "Deniz",
+            "Rüzgar",
+            "Tekne",
+            "Direk",
+            "Kumaş"
+          ]
+        },
+        {
+          "kelime": "GİTAR",
+          "yasaklar": [
+            "Tel",
+            "Müzik",
+            "Çalmak",
+            "Akustik",
+            "Pena"
+          ]
+        },
+        {
+          "kelime": "PİYANO",
+          "yasaklar": [
+            "Tuş",
+            "Siyah Beyaz",
+            "Müzik",
+            "Çalmak",
+            "Nota"
+          ]
+        },
+        {
+          "kelime": "ORKESTRA",
+          "yasaklar": [
+            "Şef",
+            "Müzik",
+            "Enstrüman",
+            "Konser",
+            "Keman"
+          ]
+        },
+        {
+          "kelime": "RESSAM",
+          "yasaklar": [
+            "Tablo",
+            "Fırça",
+            "Boya",
+            "Tuval",
+            "Çizmek"
+          ]
+        },
+        {
+          "kelime": "KARİKATÜR",
+          "yasaklar": [
+            "Komik",
+            "Çizim",
+            "Dergi",
+            "Mizah",
+            "Balon"
+          ]
+        },
+        {
+          "kelime": "OLİMPİYAT",
+          "yasaklar": [
+            "Spor",
+            "Madalya",
+            "Dört Yıl",
+            "Meşale",
+            "Yarışma"
+          ]
+        },
+        {
+          "kelime": "HAKEM",
+          "yasaklar": [
+            "Düdük",
+            "Maç",
+            "Kırmızı Kart",
+            "Futbol",
+            "Karar"
+          ]
+        },
+        {
+          "kelime": "KALECİ",
+          "yasaklar": [
+            "Futbol",
+            "Gol",
+            "Eldiven",
+            "Top",
+            "Kurtarmak"
+          ]
+        },
+        {
+          "kelime": "MARATON",
+          "yasaklar": [
+            "Koşu",
+            "Uzun",
+            "Yarış",
+            "42 Kilometre",
+            "Atlet"
+          ]
+        },
+        {
+          "kelime": "KAMP",
+          "yasaklar": [
+            "Çadır",
+            "Ateş",
+            "Doğa",
+            "Uyku Tulumu",
+            "Orman"
+          ]
+        },
+        {
+          "kelime": "HALK OYUNLARI",
+          "yasaklar": [
+            "Halay",
+            "Zeybek",
+            "Horon",
+            "Dans",
+            "Yöresel"
+          ]
+        },
+        {
+          "kelime": "KUKLA GÖSTERİSİ",
+          "yasaklar": [
+            "İp",
+            "El",
+            "Sahne",
+            "Oynatmak",
+            "Çocuk"
+          ]
+        },
+        {
+          "kelime": "BALE DANSÇISI",
+          "yasaklar": [
+            "Parmak Ucu",
+            "Tütü",
+            "Müzik",
+            "Sahne",
+            "Zıplamak"
+          ]
+        },
+        {
+          "kelime": "KEMAN YAYI",
+          "yasaklar": [
+            "Tel",
+            "Müzik",
+            "Çalmak",
+            "Orkestra",
+            "Ahşap"
+          ]
+        },
+        {
+          "kelime": "FOTOĞRAF MAKİNESİ",
+          "yasaklar": [
+            "Çekmek",
+            "Lens",
+            "Flaş",
+            "Anı",
+            "Kare"
+          ]
+        },
+        {
+          "kelime": "PENALTI ATIŞI",
+          "yasaklar": [
+            "Futbol",
+            "Kaleci",
+            "Gol",
+            "Ceza Sahası",
+            "Top"
+          ]
+        },
+        {
+          "kelime": "SERBEST VURUŞ",
+          "yasaklar": [
+            "Futbol",
+            "Faul",
+            "Baraj",
+            "Hakem",
+            "Top"
+          ]
+        },
+        {
+          "kelime": "MASA TENİSİ",
+          "yasaklar": [
+            "Pinpon",
+            "Raket",
+            "Top",
+            "File",
+            "Küçük"
+          ]
+        },
+        {
+          "kelime": "YÜZME HAVUZU",
+          "yasaklar": [
+            "Su",
+            "Kulaç",
+            "Bone",
+            "Gözlük",
+            "Spor"
+          ]
+        },
+        {
+          "kelime": "DAĞ TIRMANIŞI",
+          "yasaklar": [
+            "Zirve",
+            "İp",
+            "Kaya",
+            "Spor",
+            "Yüksek"
+          ]
+        },
+        {
+          "kelime": "YAĞLI BOYA TABLO",
+          "yasaklar": [
+            "Tuval",
+            "Ressam",
+            "Fırça",
+            "Renk",
+            "Sanat"
+          ]
+        },
+        {
+          "kelime": "SİNEMA SALONU KOLTUĞU",
+          "yasaklar": [
+            "Film",
+            "Patlamış Mısır",
+            "Perde",
+            "Bilet",
+            "İzlemek"
+          ]
+        },
+        {
+          "kelime": "BASKETBOL POTASI ÇEMBERİ",
+          "yasaklar": [
+            "Top",
+            "Smaç",
+            "File",
+            "Saha",
+            "Sayı"
+          ]
+        },
+        {
+          "kelime": "AÇIK HAVA KONSERİ",
+          "yasaklar": [
+            "Müzik",
+            "Sahne",
+            "Şarkıcı",
+            "Bilet",
+            "Kalabalık"
+          ]
+        },
+        {
+          "kelime": "GELENEKSEL TÜRK TİYATROSU",
+          "yasaklar": [
+            "Karagöz",
+            "Hacivat",
+            "Orta Oyunu",
+            "Meddah",
+            "Sahne"
+          ]
+        },
+        {
+          "kelime": "KEMAN",
+          "yasaklar": [
+            "Yay",
+            "Tel",
+            "Müzik",
+            "Omuz",
+            "Çalmak"
+          ]
+        },
+        {
+          "kelime": "FLÜT",
+          "yasaklar": [
+            "Üflemek",
+            "Nefes",
+            "Enstrüman",
+            "Delik",
+            "Müzik"
+          ]
+        },
+        {
+          "kelime": "DAVUL",
+          "yasaklar": [
+            "Tokmak",
+            "Ritim",
+            "Vurmak",
+            "Deri",
+            "Müzik"
+          ]
+        },
+        {
+          "kelime": "BAĞLAMA",
+          "yasaklar": [
+            "Saz",
+            "Türkü",
+            "Tel",
+            "Tezene",
+            "Çalmak"
+          ]
+        },
+        {
+          "kelime": "NOTA",
+          "yasaklar": [
+            "Müzik",
+            "Sol",
+            "Porte",
+            "Melodi",
+            "Okumak"
+          ]
+        },
+        {
+          "kelime": "BALE",
+          "yasaklar": [
+            "Dans",
+            "Parmak Ucu",
+            "Tütü",
+            "Sahne",
+            "Klasik"
+          ]
+        },
+        {
+          "kelime": "OPERA",
+          "yasaklar": [
+            "Şarkı",
+            "Sahne",
+            "Soprano",
+            "Orkestra",
+            "Klasik"
+          ]
+        },
+        {
+          "kelime": "KORO",
+          "yasaklar": [
+            "Topluluk",
+            "Şarkı",
+            "Şef",
+            "Ses",
+            "Birlikte"
+          ]
+        },
+        {
+          "kelime": "VOLEYBOL",
+          "yasaklar": [
+            "File",
+            "Top",
+            "Smaç",
+            "Servis",
+            "Altı"
+          ]
+        },
+        {
+          "kelime": "BASKETBOL",
+          "yasaklar": [
+            "Pota",
+            "Top",
+            "Sayı",
+            "Smaç",
+            "Beş"
+          ]
+        },
+        {
+          "kelime": "TENİS",
+          "yasaklar": [
+            "Raket",
+            "File",
+            "Top",
+            "Servis",
+            "Kort"
+          ]
+        },
+        {
+          "kelime": "GÜREŞ",
+          "yasaklar": [
+            "Minder",
+            "Pehlivan",
+            "Tuş",
+            "Rakip",
+            "Kuvvet"
+          ]
+        },
+        {
+          "kelime": "BOKS",
+          "yasaklar": [
+            "Eldiven",
+            "Ring",
+            "Yumruk",
+            "Nakavt",
+            "Raunt"
+          ]
+        },
+        {
+          "kelime": "ESKRİM",
+          "yasaklar": [
+            "Kılıç",
+            "Maske",
+            "Düello",
+            "Flöre",
+            "Puan"
+          ]
+        },
+        {
+          "kelime": "OKÇULUK",
+          "yasaklar": [
+            "Yay",
+            "Hedef",
+            "Ok",
+            "Atış",
+            "Nişan"
+          ]
+        },
+        {
+          "kelime": "BİLARDO",
+          "yasaklar": [
+            "Istaka",
+            "Top",
+            "Masa",
+            "Delik",
+            "Vuruş"
+          ]
+        },
+        {
+          "kelime": "BOWLİNG",
+          "yasaklar": [
+            "Lobut",
+            "Top",
+            "Salon",
+            "Atış",
+            "Devirme"
+          ]
+        },
+        {
+          "kelime": "JİMNASTİK",
+          "yasaklar": [
+            "Esneklik",
+            "Takla",
+            "Denge",
+            "Minder",
+            "Hareket"
+          ]
+        },
+        {
+          "kelime": "KAYAK",
+          "yasaklar": [
+            "Kar",
+            "Dağ",
+            "Baton",
+            "Pist",
+            "Kış"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deyim_kalip",
+      "ad": "Deyimler, Masallar ve Kalıplar",
+      "kartlar": [
+        {
+          "kelime": "KELOĞLAN",
+          "yasaklar": [
+            "Masal",
+            "Saçsız",
+            "Annesi",
+            "Padişah",
+            "Zeki"
+          ]
+        },
+        {
+          "kelime": "PINOKYO",
+          "yasaklar": [
+            "Yalan",
+            "Burun",
+            "Tahta",
+            "Kukla",
+            "Uzamak"
+          ]
+        },
+        {
+          "kelime": "KÜLKEDİSİ",
+          "yasaklar": [
+            "Ayakkabı",
+            "Cam",
+            "Balo",
+            "Gece Yarısı",
+            "Prens"
+          ]
+        },
+        {
+          "kelime": "RAPUNZEL",
+          "yasaklar": [
+            "Saç",
+            "Uzun",
+            "Kule",
+            "Prens",
+            "Masal"
+          ]
+        },
+        {
+          "kelime": "ALADDİN",
+          "yasaklar": [
+            "Lamba",
+            "Cin",
+            "Uçan Halı",
+            "Dilek",
+            "Masal"
+          ]
+        },
+        {
+          "kelime": "GÜLİVER",
+          "yasaklar": [
+            "Cüceler",
+            "Dev",
+            "Seyahat",
+            "Kitap",
+            "Ada"
+          ]
+        },
+        {
+          "kelime": "PAMUK PRENSES",
+          "yasaklar": [
+            "Yedi Cüceler",
+            "Elma",
+            "Zehir",
+            "Ayna",
+            "Cadı"
+          ]
+        },
+        {
+          "kelime": "SİHİRLİ LAMBA",
+          "yasaklar": [
+            "Alaaddin",
+            "Cin",
+            "Dilek",
+            "Ovmak",
+            "Masal"
+          ]
+        },
+        {
+          "kelime": "UÇAN HALI",
+          "yasaklar": [
+            "Gökyüzü",
+            "Masal",
+            "Binmek",
+            "Kilim",
+            "Sihirli"
+          ]
+        },
+        {
+          "kelime": "KAF DAĞI",
+          "yasaklar": [
+            "Masal",
+            "Zümrüdüanka",
+            "Uzak",
+            "Yüksek",
+            "Efsane"
+          ]
+        },
+        {
+          "kelime": "GÖZ BOYAMAK",
+          "yasaklar": [
+            "Kandırmak",
+            "Aldatmak",
+            "Gösteriş",
+            "Renk",
+            "Deyim"
+          ]
+        },
+        {
+          "kelime": "KULAK MİSAFİRİ",
+          "yasaklar": [
+            "Dinlemek",
+            "Duymak",
+            "Konuşma",
+            "Gizli",
+            "Deyim"
+          ]
+        },
+        {
+          "kelime": "ETEKLERİ ZİL ÇALMAK",
+          "yasaklar": [
+            "Sevinmek",
+            "Mutlu",
+            "Heyecan",
+            "Ses",
+            "Deyim"
+          ]
+        },
+        {
+          "kelime": "AĞZI KULAKLARINA VARMAK",
+          "yasaklar": [
+            "Gülmek",
+            "Çok Sevinmek",
+            "Mutluluk",
+            "Yüz",
+            "Deyim"
+          ]
+        },
+        {
+          "kelime": "İĞNE ATSAN YERE DÜŞMEZ",
+          "yasaklar": [
+            "Kalabalık",
+            "İnsan",
+            "Sıkışık",
+            "Yer",
+            "Deyim"
+          ]
+        },
+        {
+          "kelime": "BURNU HAVADA",
+          "yasaklar": [
+            "Kibirli",
+            "Kendini Beğenmiş",
+            "Üstün",
+            "Büyüklenmek",
+            "Deyim"
+          ]
+        },
+        {
+          "kelime": "DİLİ TUTULMAK",
+          "yasaklar": [
+            "Konuşamamak",
+            "Şaşırmak",
+            "Korkmak",
+            "Sessiz",
+            "Deyim"
+          ]
+        },
+        {
+          "kelime": "GÖZE GİRMEK",
+          "yasaklar": [
+            "Beğenilmek",
+            "Sevilmek",
+            "Başarı",
+            "Takdir",
+            "Deyim"
+          ]
+        },
+        {
+          "kelime": "KÜPLERE BİNMEK",
+          "yasaklar": [
+            "Sinirlenmek",
+            "Öfkelenmek",
+            "Çok Kızmak",
+            "Bağırmak",
+            "Deyim"
+          ]
+        },
+        {
+          "kelime": "SÜT DÖKMÜŞ KEDİ",
+          "yasaklar": [
+            "Suçlu",
+            "Utanmak",
+            "Sessiz",
+            "Pişman",
+            "Deyim"
+          ]
+        },
+        {
+          "kelime": "KIRMIZI BAŞLIKLI KIZ",
+          "yasaklar": [
+            "Kurt",
+            "Büyükanne",
+            "Masal",
+            "Orman",
+            "Sepet"
+          ]
+        },
+        {
+          "kelime": "KÜÇÜK KARA BALIK",
+          "yasaklar": [
+            "Kitap",
+            "Deniz",
+            "Yüzmek",
+            "Masal",
+            "Özgürlük"
+          ]
+        },
+        {
+          "kelime": "ÇİRKİN ÖRDEK YAVRUSU",
+          "yasaklar": [
+            "Kuğu",
+            "Masal",
+            "Göl",
+            "Büyümek",
+            "Kuş"
+          ]
+        },
+        {
+          "kelime": "BİR VARMIŞ BİR YOKMUŞ",
+          "yasaklar": [
+            "Masal",
+            "Başlangıç",
+            "Tekerleme",
+            "Evvel Zaman",
+            "Anlatmak"
+          ]
+        },
+        {
+          "kelime": "DAMLAYA DAMLAYA GÖL OLUR",
+          "yasaklar": [
+            "Birikmek",
+            "Tasarruf",
+            "Su",
+            "Atasözü",
+            "Küçük"
+          ]
+        },
+        {
+          "kelime": "SAKLAMA SAMANI GELİR ZAMANI",
+          "yasaklar": [
+            "Atasözü",
+            "Biriktirmek",
+            "İhtiyaç",
+            "Gelecek",
+            "Eşya"
+          ]
+        },
+        {
+          "kelime": "ÜZÜM ÜZÜME BAKA BAKA KARARIR",
+          "yasaklar": [
+            "Atasözü",
+            "Arkadaş",
+            "Benzemek",
+            "Meyve",
+            "Etkilenmek"
+          ]
+        },
+        {
+          "kelime": "AYAĞINI YORGANINA GÖRE UZAT",
+          "yasaklar": [
+            "Atasözü",
+            "Harcama",
+            "Bütçe",
+            "Para",
+            "Gelir"
+          ]
+        },
+        {
+          "kelime": "BUGÜNÜN İŞİNİ YARINA BIRAKMA",
+          "yasaklar": [
+            "Atasözü",
+            "Ertelemek",
+            "Çalışmak",
+            "Zaman",
+            "Tembel"
+          ]
+        },
+        {
+          "kelime": "GÜLME KOMŞUNA GELİR BAŞINA",
+          "yasaklar": [
+            "Atasözü",
+            "Alay",
+            "Durum",
+            "Aynı",
+            "İnsan"
+          ]
+        },
+        {
+          "kelime": "PABUCU DAMA ATILMAK",
+          "yasaklar": [
+            "Gözden Düşmek",
+            "Yeni",
+            "Eski",
+            "Değer",
+            "Unutulmak"
+          ]
+        },
+        {
+          "kelime": "İPE UN SERMEK",
+          "yasaklar": [
+            "Bahane",
+            "Kaçınmak",
+            "İş",
+            "İstememek",
+            "Ertelemek"
+          ]
+        },
+        {
+          "kelime": "ÇAM DEVİRMEK",
+          "yasaklar": [
+            "Pot",
+            "Kırmak",
+            "Söz",
+            "Gaf",
+            "Patavatsızlık"
+          ]
+        },
+        {
+          "kelime": "ELİ AÇIK",
+          "yasaklar": [
+            "Cömert",
+            "Para",
+            "Vermek",
+            "Yardım",
+            "Cimri"
+          ]
+        },
+        {
+          "kelime": "ELİ AYAĞINA DOLAŞMAK",
+          "yasaklar": [
+            "Telaş",
+            "Heyecan",
+            "Şaşkınlık",
+            "Panik",
+            "Acele"
+          ]
+        },
+        {
+          "kelime": "DİŞİNİ SIKMAK",
+          "yasaklar": [
+            "Sabır",
+            "Dayanmak",
+            "Zorluk",
+            "Katlanmak",
+            "Beklemek"
+          ]
+        },
+        {
+          "kelime": "KULAK ARKASI ETMEK",
+          "yasaklar": [
+            "Önemsememek",
+            "Unutmak",
+            "Uyarı",
+            "Dinlememek",
+            "İhmal"
+          ]
+        },
+        {
+          "kelime": "BALTAYI TAŞA VURMAK",
+          "yasaklar": [
+            "Hata",
+            "Söz",
+            "Pot",
+            "Kırmak",
+            "İncitmek"
+          ]
+        },
+        {
+          "kelime": "PİREYİ DEVE YAPMAK",
+          "yasaklar": [
+            "Abartmak",
+            "Küçük",
+            "Büyük",
+            "Olay",
+            "Büyütmek"
+          ]
+        },
+        {
+          "kelime": "GÖZDEN DÜŞMEK",
+          "yasaklar": [
+            "Değer",
+            "İtibar",
+            "Sevgi",
+            "Kaybetmek",
+            "Beğeni"
+          ]
+        },
+        {
+          "kelime": "AĞZINDAN BAL DAMLAMAK",
+          "yasaklar": [
+            "Tatlı",
+            "Söz",
+            "Konuşmak",
+            "Güzel",
+            "İltifat"
+          ]
+        },
+        {
+          "kelime": "DÖRT GÖZLE BEKLEMEK",
+          "yasaklar": [
+            "Özlem",
+            "Sabırsızlık",
+            "Gelmek",
+            "Hasret",
+            "Heyecan"
+          ]
+        },
+        {
+          "kelime": "KILINI KIPIRDATMAMAK",
+          "yasaklar": [
+            "Yardım",
+            "Çaba",
+            "Hareketsiz",
+            "Umursamamak",
+            "Tembel"
+          ]
+        },
+        {
+          "kelime": "TAŞ ÜSTÜNDE TAŞ BIRAKMAMAK",
+          "yasaklar": [
+            "Yıkmak",
+            "Harabe",
+            "Her Şey",
+            "Tahrip",
+            "Yok Etmek"
+          ]
+        },
+        {
+          "kelime": "SABREDEN DERVİŞ MURADINA ERMİŞ",
+          "yasaklar": [
+            "Beklemek",
+            "İstek",
+            "Sabır",
+            "Atasözü",
+            "Kavuşmak"
+          ]
+        },
+        {
+          "kelime": "AK AKÇE KARA GÜN İÇİNDİR",
+          "yasaklar": [
+            "Para",
+            "Tasarruf",
+            "Birikim",
+            "Zorluk",
+            "Atasözü"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hayvan_doga",
+      "ad": "Hayvanlar ve Doğa",
+      "kartlar": [
+        {
+          "kelime": "ASLAN",
+          "yasaklar": [
+            "Yele",
+            "Kükremek",
+            "Orman",
+            "Kral",
+            "Kedi"
+          ]
+        },
+        {
+          "kelime": "KAPLAN",
+          "yasaklar": [
+            "Çizgili",
+            "Turuncu",
+            "Yırtıcı",
+            "Kedi",
+            "Orman"
+          ]
+        },
+        {
+          "kelime": "FİL",
+          "yasaklar": [
+            "Hortum",
+            "Fil Dişi",
+            "Büyük",
+            "Kulak",
+            "Afrika"
+          ]
+        },
+        {
+          "kelime": "ZÜRAFA",
+          "yasaklar": [
+            "Boyun",
+            "Uzun",
+            "Benek",
+            "Afrika",
+            "Yaprak"
+          ]
+        },
+        {
+          "kelime": "ZEBRA",
+          "yasaklar": [
+            "Çizgi",
+            "Siyah",
+            "Beyaz",
+            "At",
+            "Afrika"
+          ]
+        },
+        {
+          "kelime": "KANGURU",
+          "yasaklar": [
+            "Kese",
+            "Zıplamak",
+            "Avustralya",
+            "Yavru",
+            "Kuyruk"
+          ]
+        },
+        {
+          "kelime": "KOALA",
+          "yasaklar": [
+            "Okaliptüs",
+            "Avustralya",
+            "Ağaç",
+            "Uyku",
+            "Gri"
+          ]
+        },
+        {
+          "kelime": "PANDA",
+          "yasaklar": [
+            "Bambu",
+            "Çin",
+            "Ayı",
+            "Siyah",
+            "Beyaz"
+          ]
+        },
+        {
+          "kelime": "TİMSAH",
+          "yasaklar": [
+            "Sürüngen",
+            "Diş",
+            "Nehir",
+            "Yeşil",
+            "Çene"
+          ]
+        },
+        {
+          "kelime": "KAPLUMBAĞA",
+          "yasaklar": [
+            "Kabuk",
+            "Yavaş",
+            "Sürüngen",
+            "Uzun Ömür",
+            "Yumurta"
+          ]
+        },
+        {
+          "kelime": "KİRPİ",
+          "yasaklar": [
+            "Diken",
+            "Top",
+            "Yuvarlanmak",
+            "Gece",
+            "Küçük"
+          ]
+        },
+        {
+          "kelime": "SİNCAP",
+          "yasaklar": [
+            "Fındık",
+            "Ağaç",
+            "Kuyruk",
+            "Zıplamak",
+            "Ceviz"
+          ]
+        },
+        {
+          "kelime": "TAVŞAN",
+          "yasaklar": [
+            "Havuç",
+            "Kulak",
+            "Zıplamak",
+            "Hızlı",
+            "Kemirgen"
+          ]
+        },
+        {
+          "kelime": "YUNUS",
+          "yasaklar": [
+            "Deniz",
+            "Memeli",
+            "Zeki",
+            "Yüzmek",
+            "Gösteri"
+          ]
+        },
+        {
+          "kelime": "BALİNA",
+          "yasaklar": [
+            "Okyanus",
+            "Memeli",
+            "Büyük",
+            "Püskürtmek",
+            "Mavi"
+          ]
+        },
+        {
+          "kelime": "AHTAPOT",
+          "yasaklar": [
+            "Sekiz",
+            "Kol",
+            "Deniz",
+            "Mürekkep",
+            "Vantuz"
+          ]
+        },
+        {
+          "kelime": "DENİZANASI",
+          "yasaklar": [
+            "Şeffaf",
+            "Deniz",
+            "Yakmak",
+            "Dokunaç",
+            "Jöle"
+          ]
+        },
+        {
+          "kelime": "YENGEÇ",
+          "yasaklar": [
+            "Kıskaç",
+            "Yan Yürümek",
+            "Deniz",
+            "Kabuk",
+            "Bacak"
+          ]
+        },
+        {
+          "kelime": "KARTAL",
+          "yasaklar": [
+            "Kanat",
+            "Yırtıcı",
+            "Kuş",
+            "Pençe",
+            "Yüksek"
+          ]
+        },
+        {
+          "kelime": "BAYKUŞ",
+          "yasaklar": [
+            "Gece",
+            "Kuş",
+            "Göz",
+            "Bilgelik",
+            "Ötmek"
+          ]
+        },
+        {
+          "kelime": "LEYLEK",
+          "yasaklar": [
+            "Göç",
+            "Uzun Bacak",
+            "Yuva",
+            "Gaga",
+            "Bebek"
+          ]
+        },
+        {
+          "kelime": "PENGUEN",
+          "yasaklar": [
+            "Kutup",
+            "Kuş",
+            "Siyah Beyaz",
+            "Uçamamak",
+            "Buz"
+          ]
+        },
+        {
+          "kelime": "FLAMİNGO",
+          "yasaklar": [
+            "Pembe",
+            "Kuş",
+            "Uzun Bacak",
+            "Göl",
+            "Tek Ayak"
+          ]
+        },
+        {
+          "kelime": "KELEBEK",
+          "yasaklar": [
+            "Kanat",
+            "Tırtıl",
+            "Koza",
+            "Renk",
+            "Çiçek"
+          ]
+        },
+        {
+          "kelime": "KARINCA",
+          "yasaklar": [
+            "Koloni",
+            "Yuva",
+            "Çalışkan",
+            "Böcek",
+            "Kraliçe"
+          ]
+        },
+        {
+          "kelime": "ARI",
+          "yasaklar": [
+            "Bal",
+            "Kovan",
+            "İğne",
+            "Çiçek",
+            "Polen"
+          ]
+        },
+        {
+          "kelime": "YUSUFÇUK",
+          "yasaklar": [
+            "Böcek",
+            "Kanat",
+            "Su",
+            "Uçmak",
+            "Uzun"
+          ]
+        },
+        {
+          "kelime": "ÇAM",
+          "yasaklar": [
+            "İğne Yaprak",
+            "Kozalak",
+            "Orman",
+            "Ağaç",
+            "Yeşil"
+          ]
+        },
+        {
+          "kelime": "MEŞE",
+          "yasaklar": [
+            "Palamut",
+            "Ağaç",
+            "Orman",
+            "Yaprak",
+            "Odun"
+          ]
+        },
+        {
+          "kelime": "SÖĞÜT",
+          "yasaklar": [
+            "Ağaç",
+            "Dal",
+            "Su",
+            "Salkım",
+            "Yaprak"
+          ]
+        },
+        {
+          "kelime": "LALE",
+          "yasaklar": [
+            "Çiçek",
+            "Soğan",
+            "İstanbul",
+            "Bahar",
+            "Hollanda"
+          ]
+        },
+        {
+          "kelime": "PAPATYA",
+          "yasaklar": [
+            "Beyaz",
+            "Sarı",
+            "Çiçek",
+            "Fal",
+            "Taç Yaprak"
+          ]
+        },
+        {
+          "kelime": "GÜL",
+          "yasaklar": [
+            "Diken",
+            "Çiçek",
+            "Kırmızı",
+            "Koku",
+            "Aşk"
+          ]
+        },
+        {
+          "kelime": "ORKİDE",
+          "yasaklar": [
+            "Çiçek",
+            "Saksı",
+            "Mor",
+            "Hassas",
+            "Salon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yiyecek",
+      "ad": "Yiyecek ve İçecekler",
+      "kartlar": [
+        {
+          "kelime": "MANTI",
+          "yasaklar": [
+            "Yoğurt",
+            "Hamur",
+            "Kıyma",
+            "Kayseri",
+            "Sarımsak"
+          ]
+        },
+        {
+          "kelime": "DOLMA",
+          "yasaklar": [
+            "Biber",
+            "Pirinç",
+            "İç",
+            "Doldurmak",
+            "Zeytinyağı"
+          ]
+        },
+        {
+          "kelime": "SARMA",
+          "yasaklar": [
+            "Yaprak",
+            "Pirinç",
+            "Asma",
+            "Zeytinyağı",
+            "Rulo"
+          ]
+        },
+        {
+          "kelime": "LAHMACUN",
+          "yasaklar": [
+            "Kıyma",
+            "İnce",
+            "Hamur",
+            "Fırın",
+            "Limon"
+          ]
+        },
+        {
+          "kelime": "PİDE",
+          "yasaklar": [
+            "Hamur",
+            "Fırın",
+            "Kaşar",
+            "Kıymalı",
+            "Uzun"
+          ]
+        },
+        {
+          "kelime": "KÖFTE",
+          "yasaklar": [
+            "Kıyma",
+            "Izgara",
+            "Soğan",
+            "Yuvarlak",
+            "Baharat"
+          ]
+        },
+        {
+          "kelime": "DÖNER",
+          "yasaklar": [
+            "Et",
+            "Şiş",
+            "Kesmek",
+            "Ekmek",
+            "Dürüm"
+          ]
+        },
+        {
+          "kelime": "İSKENDER",
+          "yasaklar": [
+            "Bursa",
+            "Döner",
+            "Yoğurt",
+            "Tereyağı",
+            "Pide"
+          ]
+        },
+        {
+          "kelime": "KARNIYARIK",
+          "yasaklar": [
+            "Patlıcan",
+            "Kıyma",
+            "Fırın",
+            "Soğan",
+            "Domates"
+          ]
+        },
+        {
+          "kelime": "MENEMEN",
+          "yasaklar": [
+            "Yumurta",
+            "Domates",
+            "Biber",
+            "Kahvaltı",
+            "Tava"
+          ]
+        },
+        {
+          "kelime": "OMLET",
+          "yasaklar": [
+            "Yumurta",
+            "Tava",
+            "Kahvaltı",
+            "Çırpmak",
+            "Peynir"
+          ]
+        },
+        {
+          "kelime": "TARHANA",
+          "yasaklar": [
+            "Çorba",
+            "Yoğurt",
+            "Kurutmak",
+            "Un",
+            "Kış"
+          ]
+        },
+        {
+          "kelime": "MERCİMEK ÇORBASI",
+          "yasaklar": [
+            "Kırmızı",
+            "Limon",
+            "Blender",
+            "Sıcak",
+            "Bakliyat"
+          ]
+        },
+        {
+          "kelime": "AŞURE",
+          "yasaklar": [
+            "Buğday",
+            "Nohut",
+            "Tatlı",
+            "Muharrem",
+            "Nar"
+          ]
+        },
+        {
+          "kelime": "SÜTLAÇ",
+          "yasaklar": [
+            "Pirinç",
+            "Süt",
+            "Tatlı",
+            "Fırın",
+            "Şeker"
+          ]
+        },
+        {
+          "kelime": "KÜNEFE",
+          "yasaklar": [
+            "Kadayıf",
+            "Peynir",
+            "Şerbet",
+            "Hatay",
+            "Sıcak"
+          ]
+        },
+        {
+          "kelime": "LOKUM",
+          "yasaklar": [
+            "Şeker",
+            "Nişasta",
+            "Kahve",
+            "Tatlı",
+            "Pudra"
+          ]
+        },
+        {
+          "kelime": "HELVA",
+          "yasaklar": [
+            "İrmik",
+            "Tahin",
+            "Tatlı",
+            "Un",
+            "Kavurmak"
+          ]
+        },
+        {
+          "kelime": "DONDURMA",
+          "yasaklar": [
+            "Soğuk",
+            "Külah",
+            "Süt",
+            "Yaz",
+            "Maraş"
+          ]
+        },
+        {
+          "kelime": "AYRAN",
+          "yasaklar": [
+            "Yoğurt",
+            "Su",
+            "Tuz",
+            "Köpük",
+            "İçecek"
+          ]
+        },
+        {
+          "kelime": "ŞALGAM",
+          "yasaklar": [
+            "Adana",
+            "Mor",
+            "Acı",
+            "İçecek",
+            "Turp"
+          ]
+        },
+        {
+          "kelime": "BOZA",
+          "yasaklar": [
+            "Darı",
+            "Kış",
+            "Tarçın",
+            "Leblebi",
+            "İçecek"
+          ]
+        },
+        {
+          "kelime": "SALEP",
+          "yasaklar": [
+            "Süt",
+            "Tarçın",
+            "Kış",
+            "Orkide",
+            "Sıcak"
+          ]
+        },
+        {
+          "kelime": "LİMONATA",
+          "yasaklar": [
+            "Limon",
+            "Şeker",
+            "Su",
+            "Soğuk",
+            "Yaz"
+          ]
+        },
+        {
+          "kelime": "AVOKADO",
+          "yasaklar": [
+            "Yeşil",
+            "Çekirdek",
+            "Meyve",
+            "Yağ",
+            "Guacamole"
+          ]
+        },
+        {
+          "kelime": "ANANAS",
+          "yasaklar": [
+            "Tropikal",
+            "Meyve",
+            "Diken",
+            "Sarı",
+            "Kabuk"
+          ]
+        },
+        {
+          "kelime": "NAR",
+          "yasaklar": [
+            "Kırmızı",
+            "Tane",
+            "Meyve",
+            "Çekirdek",
+            "Ekşi"
+          ]
+        },
+        {
+          "kelime": "KARPUZ",
+          "yasaklar": [
+            "Yaz",
+            "Yeşil",
+            "Kırmızı",
+            "Çekirdek",
+            "Dilim"
+          ]
+        },
+        {
+          "kelime": "KAVUN",
+          "yasaklar": [
+            "Sarı",
+            "Yaz",
+            "Meyve",
+            "Koku",
+            "Çekirdek"
+          ]
+        },
+        {
+          "kelime": "KİRAZ",
+          "yasaklar": [
+            "Kırmızı",
+            "Sap",
+            "Meyve",
+            "Yaz",
+            "Çekirdek"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "meslekler",
+      "ad": "Meslekler",
+      "kartlar": [
+        {
+          "kelime": "DOKTOR",
+          "yasaklar": [
+            "Hasta",
+            "Hastane",
+            "Muayene",
+            "İlaç",
+            "Tedavi"
+          ]
+        },
+        {
+          "kelime": "HEMŞİRE",
+          "yasaklar": [
+            "Hasta",
+            "Hastane",
+            "İğne",
+            "Bakım",
+            "Doktor"
+          ]
+        },
+        {
+          "kelime": "ECZACI",
+          "yasaklar": [
+            "İlaç",
+            "Reçete",
+            "Eczane",
+            "Hasta",
+            "Vitamin"
+          ]
+        },
+        {
+          "kelime": "AVUKAT",
+          "yasaklar": [
+            "Mahkeme",
+            "Müvekkil",
+            "Savunma",
+            "Hukuk",
+            "Dava"
+          ]
+        },
+        {
+          "kelime": "HAKİM",
+          "yasaklar": [
+            "Mahkeme",
+            "Karar",
+            "Cübbe",
+            "Dava",
+            "Adalet"
+          ]
+        },
+        {
+          "kelime": "SAVCI",
+          "yasaklar": [
+            "Suç",
+            "Soruşturma",
+            "İddianame",
+            "Mahkeme",
+            "Hukuk"
+          ]
+        },
+        {
+          "kelime": "MÜHENDİS",
+          "yasaklar": [
+            "Proje",
+            "Hesap",
+            "Tasarım",
+            "Teknik",
+            "Matematik"
+          ]
+        },
+        {
+          "kelime": "MİMAR",
+          "yasaklar": [
+            "Bina",
+            "Plan",
+            "Çizim",
+            "Tasarım",
+            "İnşaat"
+          ]
+        },
+        {
+          "kelime": "ÖĞRETMEN",
+          "yasaklar": [
+            "Okul",
+            "Öğrenci",
+            "Ders",
+            "Sınıf",
+            "Tahta"
+          ]
+        },
+        {
+          "kelime": "PİLOT",
+          "yasaklar": [
+            "Uçak",
+            "Kokpit",
+            "Uçmak",
+            "Kaptan",
+            "Havalimanı"
+          ]
+        },
+        {
+          "kelime": "İTFAİYECİ",
+          "yasaklar": [
+            "Yangın",
+            "Su",
+            "Hortum",
+            "Kurtarmak",
+            "Alev"
+          ]
+        },
+        {
+          "kelime": "POLİS",
+          "yasaklar": [
+            "Suç",
+            "Üniforma",
+            "Emniyet",
+            "Karakol",
+            "Güvenlik"
+          ]
+        },
+        {
+          "kelime": "BERBER",
+          "yasaklar": [
+            "Saç",
+            "Sakal",
+            "Makas",
+            "Tıraş",
+            "Erkek"
+          ]
+        },
+        {
+          "kelime": "AŞÇI",
+          "yasaklar": [
+            "Yemek",
+            "Mutfak",
+            "Tencere",
+            "Pişirmek",
+            "Şef"
+          ]
+        },
+        {
+          "kelime": "FIRINCI",
+          "yasaklar": [
+            "Ekmek",
+            "Hamur",
+            "Un",
+            "Fırın",
+            "Pişirmek"
+          ]
+        },
+        {
+          "kelime": "KASAP",
+          "yasaklar": [
+            "Et",
+            "Bıçak",
+            "Kıyma",
+            "Dükkan",
+            "Kesmek"
+          ]
+        },
+        {
+          "kelime": "MARANGOZ",
+          "yasaklar": [
+            "Ahşap",
+            "Testere",
+            "Mobilya",
+            "Çivi",
+            "Atölye"
+          ]
+        },
+        {
+          "kelime": "TESİSATÇI",
+          "yasaklar": [
+            "Boru",
+            "Su",
+            "Musluk",
+            "Tamir",
+            "Kaçak"
+          ]
+        },
+        {
+          "kelime": "ELEKTRİKÇİ",
+          "yasaklar": [
+            "Kablo",
+            "Priz",
+            "Akım",
+            "Tamir",
+            "Sigorta"
+          ]
+        },
+        {
+          "kelime": "VETERİNER",
+          "yasaklar": [
+            "Hayvan",
+            "Muayene",
+            "Aşı",
+            "Tedavi",
+            "Klinik"
+          ]
+        },
+        {
+          "kelime": "GAZETECİ",
+          "yasaklar": [
+            "Haber",
+            "Röportaj",
+            "Manşet",
+            "Basın",
+            "Muhabir"
+          ]
+        },
+        {
+          "kelime": "MÜZİSYEN",
+          "yasaklar": [
+            "Müzik",
+            "Enstrüman",
+            "Nota",
+            "Sahne",
+            "Konser"
+          ]
+        },
+        {
+          "kelime": "ÇİFTÇİ",
+          "yasaklar": [
+            "Tarla",
+            "Ekin",
+            "Traktör",
+            "Hasat",
+            "Toprak"
+          ]
+        },
+        {
+          "kelime": "BALIKÇI",
+          "yasaklar": [
+            "Deniz",
+            "Ağ",
+            "Olta",
+            "Tekne",
+            "Avlamak"
+          ]
+        },
+        {
+          "kelime": "MİMARİ RESTORATÖR",
+          "yasaklar": [
+            "Tarihi Yapı",
+            "Onarım",
+            "Koruma",
+            "Eser",
+            "Mimarlık"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "saglik_vucut",
+      "ad": "Sağlık ve İnsan Vücudu",
+      "kartlar": [
+        {
+          "kelime": "KALP",
+          "yasaklar": [
+            "Kan",
+            "Pompa",
+            "Atmak",
+            "Nabız",
+            "Göğüs"
+          ]
+        },
+        {
+          "kelime": "AKCİĞER",
+          "yasaklar": [
+            "Nefes",
+            "Oksijen",
+            "Solunum",
+            "Göğüs",
+            "Hava"
+          ]
+        },
+        {
+          "kelime": "KARACİĞER",
+          "yasaklar": [
+            "Safra",
+            "Organ",
+            "Detoks",
+            "Karın",
+            "Metabolizma"
+          ]
+        },
+        {
+          "kelime": "BÖBREK",
+          "yasaklar": [
+            "İdrar",
+            "Kan",
+            "Süzmek",
+            "Organ",
+            "Diyaliz"
+          ]
+        },
+        {
+          "kelime": "MİDE",
+          "yasaklar": [
+            "Yemek",
+            "Sindirim",
+            "Asit",
+            "Karın",
+            "Bulantı"
+          ]
+        },
+        {
+          "kelime": "BEYİN",
+          "yasaklar": [
+            "Düşünmek",
+            "Kafa",
+            "Sinir",
+            "Hafıza",
+            "Organ"
+          ]
+        },
+        {
+          "kelime": "OMURGA",
+          "yasaklar": [
+            "Sırt",
+            "Kemik",
+            "Omur",
+            "Dik",
+            "Omurilik"
+          ]
+        },
+        {
+          "kelime": "DİRSEK",
+          "yasaklar": [
+            "Kol",
+            "Eklem",
+            "Bükmek",
+            "Kemik",
+            "Orta"
+          ]
+        },
+        {
+          "kelime": "DİZ",
+          "yasaklar": [
+            "Bacak",
+            "Eklem",
+            "Kapak",
+            "Yürümek",
+            "Bükmek"
+          ]
+        },
+        {
+          "kelime": "BİLEK",
+          "yasaklar": [
+            "El",
+            "Ayak",
+            "Eklem",
+            "Saat",
+            "Nabız"
+          ]
+        },
+        {
+          "kelime": "KİRPİK",
+          "yasaklar": [
+            "Göz",
+            "Kapak",
+            "Kıl",
+            "Rimel",
+            "Uzun"
+          ]
+        },
+        {
+          "kelime": "KAŞ",
+          "yasaklar": [
+            "Göz",
+            "Yüz",
+            "Kıl",
+            "Alın",
+            "Almak"
+          ]
+        },
+        {
+          "kelime": "DİL",
+          "yasaklar": [
+            "Tat",
+            "Ağız",
+            "Konuşmak",
+            "Yalamak",
+            "Kas"
+          ]
+        },
+        {
+          "kelime": "DAMAR",
+          "yasaklar": [
+            "Kan",
+            "Atardamar",
+            "Toplardamar",
+            "Dolaşım",
+            "İğne"
+          ]
+        },
+        {
+          "kelime": "KAS",
+          "yasaklar": [
+            "Güç",
+            "Hareket",
+            "Lif",
+            "Spor",
+            "Vücut"
+          ]
+        },
+        {
+          "kelime": "AŞI",
+          "yasaklar": [
+            "İğne",
+            "Bağışıklık",
+            "Hastalık",
+            "Koruma",
+            "Doz"
+          ]
+        },
+        {
+          "kelime": "ALERJİ",
+          "yasaklar": [
+            "Kaşıntı",
+            "Polen",
+            "Hapşırmak",
+            "Bağışıklık",
+            "Döküntü"
+          ]
+        },
+        {
+          "kelime": "MİGREN",
+          "yasaklar": [
+            "Baş Ağrısı",
+            "Işık",
+            "Bulantı",
+            "Atak",
+            "Şiddetli"
+          ]
+        },
+        {
+          "kelime": "KIRIK",
+          "yasaklar": [
+            "Kemik",
+            "Alçı",
+            "Düşmek",
+            "Çatlak",
+            "Ağrı"
+          ]
+        },
+        {
+          "kelime": "BURKULMA",
+          "yasaklar": [
+            "Eklem",
+            "Ayak",
+            "Şişlik",
+            "Ağrı",
+            "Bağ"
+          ]
+        },
+        {
+          "kelime": "ATEŞ",
+          "yasaklar": [
+            "Derece",
+            "Termometre",
+            "Hastalık",
+            "Sıcaklık",
+            "Enfeksiyon"
+          ]
+        },
+        {
+          "kelime": "ÖKSÜRÜK",
+          "yasaklar": [
+            "Boğaz",
+            "Akciğer",
+            "Balgam",
+            "Soğuk Algınlığı",
+            "Ses"
+          ]
+        },
+        {
+          "kelime": "HAPŞIRIK",
+          "yasaklar": [
+            "Burun",
+            "Alerji",
+            "Mendil",
+            "Çok Yaşa",
+            "Refleks"
+          ]
+        },
+        {
+          "kelime": "REÇETE",
+          "yasaklar": [
+            "Doktor",
+            "İlaç",
+            "Eczane",
+            "Yazmak",
+            "Tedavi"
+          ]
+        },
+        {
+          "kelime": "STETOSKOP",
+          "yasaklar": [
+            "Doktor",
+            "Kalp",
+            "Dinlemek",
+            "Akciğer",
+            "Muayene"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ulkeler_sehirler",
+      "ad": "Ülkeler ve Şehirler",
+      "kartlar": [
+        {
+          "kelime": "İSVİÇRE",
+          "yasaklar": [
+            "Alpler",
+            "Çikolata",
+            "Saat",
+            "Bern",
+            "Tarafsızlık"
+          ]
+        },
+        {
+          "kelime": "ALMANYA",
+          "yasaklar": [
+            "Berlin",
+            "Almanca",
+            "Avrupa",
+            "Otomobil",
+            "Bavyera"
+          ]
+        },
+        {
+          "kelime": "FRANSA",
+          "yasaklar": [
+            "Paris",
+            "Eyfel",
+            "Peynir",
+            "Avrupa",
+            "Fransızca"
+          ]
+        },
+        {
+          "kelime": "İTALYA",
+          "yasaklar": [
+            "Roma",
+            "Pizza",
+            "Çizme",
+            "Makarna",
+            "Venedik"
+          ]
+        },
+        {
+          "kelime": "İSPANYA",
+          "yasaklar": [
+            "Madrid",
+            "Flamenko",
+            "Boğa",
+            "Barcelona",
+            "Avrupa"
+          ]
+        },
+        {
+          "kelime": "PORTEKİZ",
+          "yasaklar": [
+            "Lizbon",
+            "Atlantik",
+            "Ronaldo",
+            "Fado",
+            "İberya"
+          ]
+        },
+        {
+          "kelime": "JAPONYA",
+          "yasaklar": [
+            "Tokyo",
+            "Suşi",
+            "Samuray",
+            "Ada",
+            "Kiraz Çiçeği"
+          ]
+        },
+        {
+          "kelime": "HİNDİSTAN",
+          "yasaklar": [
+            "Yeni Delhi",
+            "Bollywood",
+            "Taj Mahal",
+            "Baharat",
+            "Asya"
+          ]
+        },
+        {
+          "kelime": "BREZİLYA",
+          "yasaklar": [
+            "Amazon",
+            "Samba",
+            "Futbol",
+            "Rio",
+            "Karnaval"
+          ]
+        },
+        {
+          "kelime": "ARJANTİN",
+          "yasaklar": [
+            "Buenos Aires",
+            "Tango",
+            "Messi",
+            "Güney Amerika",
+            "Pampa"
+          ]
+        },
+        {
+          "kelime": "KANADA",
+          "yasaklar": [
+            "Akçaağaç",
+            "Ottawa",
+            "Soğuk",
+            "Kuzey Amerika",
+            "Fransızca"
+          ]
+        },
+        {
+          "kelime": "AVUSTRALYA",
+          "yasaklar": [
+            "Kanguru",
+            "Sidney",
+            "Kıta",
+            "Canberra",
+            "Koala"
+          ]
+        },
+        {
+          "kelime": "MISIR",
+          "yasaklar": [
+            "Kahire",
+            "Nil",
+            "Piramit",
+            "Firavun",
+            "Çöl"
+          ]
+        },
+        {
+          "kelime": "NORVEÇ",
+          "yasaklar": [
+            "Oslo",
+            "Fiyort",
+            "İskandinavya",
+            "Kuzey Işıkları",
+            "Viking"
+          ]
+        },
+        {
+          "kelime": "İSVEÇ",
+          "yasaklar": [
+            "Stockholm",
+            "İskandinavya",
+            "IKEA",
+            "Nobel",
+            "Soğuk"
+          ]
+        },
+        {
+          "kelime": "FİNLANDİYA",
+          "yasaklar": [
+            "Helsinki",
+            "Sauna",
+            "Göl",
+            "Noel Baba",
+            "Kuzey"
+          ]
+        },
+        {
+          "kelime": "İZLANDA",
+          "yasaklar": [
+            "Reykjavik",
+            "Volkan",
+            "Gayzer",
+            "Ada",
+            "Buz"
+          ]
+        },
+        {
+          "kelime": "HOLLANDA",
+          "yasaklar": [
+            "Amsterdam",
+            "Lale",
+            "Yel Değirmeni",
+            "Bisiklet",
+            "Kanal"
+          ]
+        },
+        {
+          "kelime": "BELÇİKA",
+          "yasaklar": [
+            "Brüksel",
+            "Çikolata",
+            "Avrupa Birliği",
+            "Waffle",
+            "Flaman"
+          ]
+        },
+        {
+          "kelime": "YUNANİSTAN",
+          "yasaklar": [
+            "Atina",
+            "Ege",
+            "Ada",
+            "Antik",
+            "Sirtaki"
+          ]
+        },
+        {
+          "kelime": "İZMİR",
+          "yasaklar": [
+            "Ege",
+            "Kordon",
+            "Boyoz",
+            "Saat Kulesi",
+            "Alsancak"
+          ]
+        },
+        {
+          "kelime": "BURSA",
+          "yasaklar": [
+            "Uludağ",
+            "İskender",
+            "Yeşil",
+            "Osmanlı",
+            "Teleferik"
+          ]
+        },
+        {
+          "kelime": "ANTALYA",
+          "yasaklar": [
+            "Akdeniz",
+            "Turizm",
+            "Plaj",
+            "Kaleiçi",
+            "Düden"
+          ]
+        },
+        {
+          "kelime": "TRABZON",
+          "yasaklar": [
+            "Karadeniz",
+            "Sümela",
+            "Hamsi",
+            "Horon",
+            "Uzungöl"
+          ]
+        },
+        {
+          "kelime": "KONYA",
+          "yasaklar": [
+            "Mevlana",
+            "Semazen",
+            "İç Anadolu",
+            "Etliekmek",
+            "Selçuklu"
+          ]
+        },
+        {
+          "kelime": "GAZİANTEP",
+          "yasaklar": [
+            "Baklava",
+            "Fıstık",
+            "Zeugma",
+            "Antep",
+            "Gastronomi"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "duygular",
+      "ad": "Duygular ve Kişilik",
+      "kartlar": [
+        {
+          "kelime": "MUTLULUK",
+          "yasaklar": [
+            "Sevinç",
+            "Gülümsemek",
+            "Neşe",
+            "Huzur",
+            "Keyif"
+          ]
+        },
+        {
+          "kelime": "ÜZÜNTÜ",
+          "yasaklar": [
+            "Ağlamak",
+            "Keder",
+            "Gözyaşı",
+            "Mutsuz",
+            "Acı"
+          ]
+        },
+        {
+          "kelime": "KORKU",
+          "yasaklar": [
+            "Tehlike",
+            "Titremek",
+            "Kaçmak",
+            "Panik",
+            "Cesaret"
+          ]
+        },
+        {
+          "kelime": "ÖFKE",
+          "yasaklar": [
+            "Sinir",
+            "Kızmak",
+            "Bağırmak",
+            "Hiddet",
+            "Sakin"
+          ]
+        },
+        {
+          "kelime": "ŞAŞKINLIK",
+          "yasaklar": [
+            "Sürpriz",
+            "Beklenmedik",
+            "Hayret",
+            "İnanamamak",
+            "Donakalmak"
+          ]
+        },
+        {
+          "kelime": "UTANÇ",
+          "yasaklar": [
+            "Mahcup",
+            "Kızarmak",
+            "Ar",
+            "Hata",
+            "Gizlenmek"
+          ]
+        },
+        {
+          "kelime": "KISKANÇLIK",
+          "yasaklar": [
+            "Haset",
+            "İmrenmek",
+            "Rakip",
+            "Paylaşmak",
+            "Çekememek"
+          ]
+        },
+        {
+          "kelime": "ÖZLEM",
+          "yasaklar": [
+            "Hasret",
+            "Uzaklık",
+            "Kavuşmak",
+            "Beklemek",
+            "Hatıra"
+          ]
+        },
+        {
+          "kelime": "PİŞMANLIK",
+          "yasaklar": [
+            "Keşke",
+            "Hata",
+            "Geçmiş",
+            "Üzüntü",
+            "Özür"
+          ]
+        },
+        {
+          "kelime": "MERAK",
+          "yasaklar": [
+            "Soru",
+            "Öğrenmek",
+            "Bilmek",
+            "Araştırmak",
+            "Gizem"
+          ]
+        },
+        {
+          "kelime": "UMUT",
+          "yasaklar": [
+            "Gelecek",
+            "Beklemek",
+            "İnanç",
+            "İyimserlik",
+            "Dilek"
+          ]
+        },
+        {
+          "kelime": "CESARET",
+          "yasaklar": [
+            "Korku",
+            "Yürek",
+            "Risk",
+            "Kahraman",
+            "Gözü Pek"
+          ]
+        },
+        {
+          "kelime": "SABIR",
+          "yasaklar": [
+            "Beklemek",
+            "Dayanmak",
+            "Tahammül",
+            "Acele",
+            "Zaman"
+          ]
+        },
+        {
+          "kelime": "EMPATİ",
+          "yasaklar": [
+            "Anlamak",
+            "Duygu",
+            "Kendini Yerine Koymak",
+            "Başkası",
+            "Dinlemek"
+          ]
+        },
+        {
+          "kelime": "CÖMERTLİK",
+          "yasaklar": [
+            "Vermek",
+            "Paylaşmak",
+            "Para",
+            "Cimrilik",
+            "Yardım"
+          ]
+        },
+        {
+          "kelime": "DÜRÜSTLÜK",
+          "yasaklar": [
+            "Doğru",
+            "Yalan",
+            "Güven",
+            "Samimiyet",
+            "Ahlak"
+          ]
+        },
+        {
+          "kelime": "İNATÇILIK",
+          "yasaklar": [
+            "Israr",
+            "Vazgeçmemek",
+            "Fikir",
+            "Keçi",
+            "Direnmek"
+          ]
+        },
+        {
+          "kelime": "TEMBELLİK",
+          "yasaklar": [
+            "Çalışmamak",
+            "Üşenmek",
+            "Ertelemek",
+            "Yatmak",
+            "Gayret"
+          ]
+        },
+        {
+          "kelime": "NEZAKET",
+          "yasaklar": [
+            "Kibar",
+            "Saygı",
+            "Teşekkür",
+            "Lütfen",
+            "Davranış"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ulasim",
+      "ad": "Ulaşım ve Seyahat",
+      "kartlar": [
+        {
+          "kelime": "OTOBÜS",
+          "yasaklar": [
+            "Durak",
+            "Yolcu",
+            "Şoför",
+            "Bilet",
+            "Toplu Taşıma"
+          ]
+        },
+        {
+          "kelime": "METRO",
+          "yasaklar": [
+            "Yer Altı",
+            "Ray",
+            "İstasyon",
+            "Tren",
+            "Şehir"
+          ]
+        },
+        {
+          "kelime": "TRAMVAY",
+          "yasaklar": [
+            "Ray",
+            "Cadde",
+            "Durak",
+            "Elektrik",
+            "Vagon"
+          ]
+        },
+        {
+          "kelime": "VAPUR",
+          "yasaklar": [
+            "Deniz",
+            "İskele",
+            "Yolcu",
+            "Martı",
+            "Boğaz"
+          ]
+        },
+        {
+          "kelime": "FERİBOT",
+          "yasaklar": [
+            "Deniz",
+            "Araç",
+            "İskele",
+            "Gemi",
+            "Karşıya"
+          ]
+        },
+        {
+          "kelime": "HELİKOPTER",
+          "yasaklar": [
+            "Pervane",
+            "Uçmak",
+            "Pilot",
+            "Hava",
+            "Dikey"
+          ]
+        },
+        {
+          "kelime": "BİSİKLET",
+          "yasaklar": [
+            "Pedal",
+            "İki Tekerlek",
+            "Zincir",
+            "Sürmek",
+            "Gidon"
+          ]
+        },
+        {
+          "kelime": "MOTOSİKLET",
+          "yasaklar": [
+            "Kask",
+            "Motor",
+            "İki Tekerlek",
+            "Gaz",
+            "Sürücü"
+          ]
+        },
+        {
+          "kelime": "TAKSİ",
+          "yasaklar": [
+            "Sarı",
+            "Taksimetre",
+            "Şoför",
+            "Yolcu",
+            "Ücret"
+          ]
+        },
+        {
+          "kelime": "AMBULANS",
+          "yasaklar": [
+            "Hasta",
+            "Siren",
+            "112",
+            "Hastane",
+            "Acil"
+          ]
+        },
+        {
+          "kelime": "TRAKTÖR",
+          "yasaklar": [
+            "Tarla",
+            "Çiftçi",
+            "Tekerlek",
+            "Pulluk",
+            "Motor"
+          ]
+        },
+        {
+          "kelime": "KAMYON",
+          "yasaklar": [
+            "Yük",
+            "Kasa",
+            "Şoför",
+            "Nakliye",
+            "Büyük"
+          ]
+        },
+        {
+          "kelime": "KARAVAN",
+          "yasaklar": [
+            "Tatil",
+            "Tekerlek",
+            "Ev",
+            "Kamp",
+            "Yolculuk"
+          ]
+        },
+        {
+          "kelime": "HAVAALANI",
+          "yasaklar": [
+            "Uçak",
+            "Pist",
+            "Terminal",
+            "Bagaj",
+            "Yolcu"
+          ]
+        },
+        {
+          "kelime": "LİMAN",
+          "yasaklar": [
+            "Gemi",
+            "Deniz",
+            "Yük",
+            "İskele",
+            "Konteyner"
+          ]
+        },
+        {
+          "kelime": "OTOGAR",
+          "yasaklar": [
+            "Otobüs",
+            "Terminal",
+            "Bilet",
+            "Peron",
+            "Yolculuk"
+          ]
+        },
+        {
+          "kelime": "KAVŞAK",
+          "yasaklar": [
+            "Yol",
+            "Trafik",
+            "Işık",
+            "Dönüş",
+            "Kesişme"
+          ]
+        },
+        {
+          "kelime": "EMNİYET KEMERİ",
+          "yasaklar": [
+            "Araba",
+            "Güvenlik",
+            "Bağlamak",
+            "Koltuk",
+            "Kaza"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sinema_edebiyat",
+      "ad": "Sinema ve Edebiyat",
+      "kartlar": [
+        {
+          "kelime": "ROMAN",
+          "yasaklar": [
+            "Kitap",
+            "Yazar",
+            "Karakter",
+            "Olay",
+            "Uzun"
+          ]
+        },
+        {
+          "kelime": "HİKAYE",
+          "yasaklar": [
+            "Olay",
+            "Kısa",
+            "Yazar",
+            "Anlatmak",
+            "Kahraman"
+          ]
+        },
+        {
+          "kelime": "ŞİİR",
+          "yasaklar": [
+            "Dize",
+            "Kafiye",
+            "Şair",
+            "Mısra",
+            "Duygu"
+          ]
+        },
+        {
+          "kelime": "DENEME",
+          "yasaklar": [
+            "Yazar",
+            "Düşünce",
+            "Öznel",
+            "Metin",
+            "Montaigne"
+          ]
+        },
+        {
+          "kelime": "BİYOGRAFİ",
+          "yasaklar": [
+            "Hayat",
+            "Kişi",
+            "Yaşam Öyküsü",
+            "Kitap",
+            "Anlatmak"
+          ]
+        },
+        {
+          "kelime": "OTOBİYOGRAFİ",
+          "yasaklar": [
+            "Kendi",
+            "Hayat",
+            "Yazar",
+            "Birinci Kişi",
+            "Anı"
+          ]
+        },
+        {
+          "kelime": "SENARYO",
+          "yasaklar": [
+            "Film",
+            "Diyalog",
+            "Sahne",
+            "Yazmak",
+            "Olay"
+          ]
+        },
+        {
+          "kelime": "YÖNETMEN",
+          "yasaklar": [
+            "Film",
+            "Kamera",
+            "Oyuncu",
+            "Çekim",
+            "Sahne"
+          ]
+        },
+        {
+          "kelime": "DUBLAJ",
+          "yasaklar": [
+            "Ses",
+            "Film",
+            "Çeviri",
+            "Konuşma",
+            "Seslendirme"
+          ]
+        },
+        {
+          "kelime": "ALTYAZI",
+          "yasaklar": [
+            "Film",
+            "Yazı",
+            "Çeviri",
+            "Ekran",
+            "Konuşma"
+          ]
+        },
+        {
+          "kelime": "FRAGMAN",
+          "yasaklar": [
+            "Film",
+            "Tanıtım",
+            "Kısa",
+            "Vizyon",
+            "İzlemek"
+          ]
+        },
+        {
+          "kelime": "BELGESEL",
+          "yasaklar": [
+            "Gerçek",
+            "Bilgi",
+            "Doğa",
+            "Film",
+            "Araştırma"
+          ]
+        },
+        {
+          "kelime": "ANİMASYON",
+          "yasaklar": [
+            "Çizgi",
+            "Hareket",
+            "Karakter",
+            "Bilgisayar",
+            "Film"
+          ]
+        },
+        {
+          "kelime": "KOMEDİ",
+          "yasaklar": [
+            "Gülmek",
+            "Mizah",
+            "Film",
+            "Komik",
+            "Eğlence"
+          ]
+        },
+        {
+          "kelime": "DRAM",
+          "yasaklar": [
+            "Duygu",
+            "Üzüntü",
+            "Film",
+            "Olay",
+            "Ağlamak"
+          ]
+        },
+        {
+          "kelime": "DEDEKTİF",
+          "yasaklar": [
+            "Suç",
+            "Gizem",
+            "İpucu",
+            "Soruşturma",
+            "Çözmek"
+          ]
+        },
+        {
+          "kelime": "DON KİŞOT",
+          "yasaklar": [
+            "Yel Değirmeni",
+            "Şövalye",
+            "Cervantes",
+            "Sancho Panza",
+            "Roman"
+          ]
+        },
+        {
+          "kelime": "KÜÇÜK PRENS",
+          "yasaklar": [
+            "Gezegen",
+            "Gül",
+            "Tilki",
+            "Kitap",
+            "Exupéry"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "giyim_moda",
+      "ad": "Giyim ve Moda",
+      "kartlar": [
+        {
+          "kelime": "GÖMLEK",
+          "yasaklar": [
+            "Düğme",
+            "Yaka",
+            "Kol",
+            "Ütü",
+            "Kıyafet"
+          ]
+        },
+        {
+          "kelime": "PANTOLON",
+          "yasaklar": [
+            "Bacak",
+            "Cep",
+            "Kemer",
+            "Fermuar",
+            "Kıyafet"
+          ]
+        },
+        {
+          "kelime": "ETEK",
+          "yasaklar": [
+            "Bel",
+            "Diz",
+            "Kadın",
+            "Kıyafet",
+            "Pile"
+          ]
+        },
+        {
+          "kelime": "ELBİSE",
+          "yasaklar": [
+            "Tek Parça",
+            "Kadın",
+            "Kıyafet",
+            "Düğün",
+            "Giyinmek"
+          ]
+        },
+        {
+          "kelime": "CEKET",
+          "yasaklar": [
+            "Kol",
+            "Yaka",
+            "Düğme",
+            "Takım",
+            "Kıyafet"
+          ]
+        },
+        {
+          "kelime": "MONT",
+          "yasaklar": [
+            "Kış",
+            "Soğuk",
+            "Kapüşon",
+            "Fermuar",
+            "Kalın"
+          ]
+        },
+        {
+          "kelime": "KABAN",
+          "yasaklar": [
+            "Kış",
+            "Uzun",
+            "Yün",
+            "Soğuk",
+            "Dış Giyim"
+          ]
+        },
+        {
+          "kelime": "KAZAK",
+          "yasaklar": [
+            "Yün",
+            "Örgü",
+            "Kış",
+            "Kol",
+            "Sıcak"
+          ]
+        },
+        {
+          "kelime": "HIRKA",
+          "yasaklar": [
+            "Düğme",
+            "Örgü",
+            "Yün",
+            "Açık",
+            "Üst"
+          ]
+        },
+        {
+          "kelime": "ÇORAP",
+          "yasaklar": [
+            "Ayak",
+            "Topuk",
+            "Çift",
+            "Ayakkabı",
+            "Pamuk"
+          ]
+        },
+        {
+          "kelime": "TERLİK",
+          "yasaklar": [
+            "Ayak",
+            "Ev",
+            "Yaz",
+            "Taban",
+            "Açık"
+          ]
+        },
+        {
+          "kelime": "BOT",
+          "yasaklar": [
+            "Kış",
+            "Ayak",
+            "Bağcık",
+            "Kar",
+            "Ayakkabı"
+          ]
+        },
+        {
+          "kelime": "ÇİZME",
+          "yasaklar": [
+            "Uzun",
+            "Ayak",
+            "Yağmur",
+            "Deri",
+            "Diz"
+          ]
+        },
+        {
+          "kelime": "ŞAPKA",
+          "yasaklar": [
+            "Baş",
+            "Güneş",
+            "Siperlik",
+            "Takmak",
+            "Kep"
+          ]
+        },
+        {
+          "kelime": "ATKI",
+          "yasaklar": [
+            "Boyun",
+            "Kış",
+            "Yün",
+            "Sarmak",
+            "Soğuk"
+          ]
+        },
+        {
+          "kelime": "ELDİVEN",
+          "yasaklar": [
+            "El",
+            "Parmak",
+            "Kış",
+            "Soğuk",
+            "Çift"
+          ]
+        },
+        {
+          "kelime": "KRAVAT",
+          "yasaklar": [
+            "Boyun",
+            "Gömlek",
+            "Düğüm",
+            "Takım Elbise",
+            "Resmi"
+          ]
+        },
+        {
+          "kelime": "PAPYON",
+          "yasaklar": [
+            "Boyun",
+            "Kelebek",
+            "Smokin",
+            "Düğün",
+            "Gömlek"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eylemler",
+      "ad": "Fiiller ve Eylemler",
+      "kartlar": [
+        {
+          "kelime": "KOŞMAK",
+          "yasaklar": [
+            "Hız",
+            "Ayak",
+            "Spor",
+            "Yarış",
+            "Adım"
+          ]
+        },
+        {
+          "kelime": "YÜRÜMEK",
+          "yasaklar": [
+            "Adım",
+            "Ayak",
+            "Yol",
+            "Yavaş",
+            "Gitmek"
+          ]
+        },
+        {
+          "kelime": "ZIPLAMAK",
+          "yasaklar": [
+            "Havaya",
+            "Ayak",
+            "Yukarı",
+            "Sıçramak",
+            "Trambolin"
+          ]
+        },
+        {
+          "kelime": "YÜZMEK",
+          "yasaklar": [
+            "Su",
+            "Havuz",
+            "Kulaç",
+            "Deniz",
+            "Spor"
+          ]
+        },
+        {
+          "kelime": "TIRMANMAK",
+          "yasaklar": [
+            "Yukarı",
+            "Dağ",
+            "Merdiven",
+            "İp",
+            "Zirve"
+          ]
+        },
+        {
+          "kelime": "DÜŞMEK",
+          "yasaklar": [
+            "Yer",
+            "Aşağı",
+            "Denge",
+            "Kaymak",
+            "Çarpmak"
+          ]
+        },
+        {
+          "kelime": "UYUMAK",
+          "yasaklar": [
+            "Yatak",
+            "Gece",
+            "Göz",
+            "Rüya",
+            "Dinlenmek"
+          ]
+        },
+        {
+          "kelime": "UYANMAK",
+          "yasaklar": [
+            "Sabah",
+            "Alarm",
+            "Göz Açmak",
+            "Uyku",
+            "Kalkmak"
+          ]
+        },
+        {
+          "kelime": "DÜŞÜNMEK",
+          "yasaklar": [
+            "Akıl",
+            "Beyin",
+            "Fikir",
+            "Zihin",
+            "Karar"
+          ]
+        },
+        {
+          "kelime": "UNUTMAK",
+          "yasaklar": [
+            "Hafıza",
+            "Hatırlamak",
+            "Akıl",
+            "Geçmiş",
+            "Anı"
+          ]
+        },
+        {
+          "kelime": "HATIRLAMAK",
+          "yasaklar": [
+            "Hafıza",
+            "Anı",
+            "Geçmiş",
+            "Unutmak",
+            "Akıl"
+          ]
+        },
+        {
+          "kelime": "GÜLMEK",
+          "yasaklar": [
+            "Kahkaha",
+            "Komik",
+            "Neşe",
+            "Ağız",
+            "Mutluluk"
+          ]
+        },
+        {
+          "kelime": "AĞLAMAK",
+          "yasaklar": [
+            "Gözyaşı",
+            "Üzüntü",
+            "Bebek",
+            "Hıçkırık",
+            "Göz"
+          ]
+        },
+        {
+          "kelime": "FISILDAMAK",
+          "yasaklar": [
+            "Sessiz",
+            "Kulak",
+            "Konuşmak",
+            "Gizli",
+            "Alçak Ses"
+          ]
+        },
+        {
+          "kelime": "BAĞIRMAK",
+          "yasaklar": [
+            "Yüksek Ses",
+            "Çığlık",
+            "Konuşmak",
+            "Öfke",
+            "Ses"
+          ]
+        },
+        {
+          "kelime": "DİNLEMEK",
+          "yasaklar": [
+            "Kulak",
+            "Ses",
+            "Müzik",
+            "Konuşma",
+            "Duy"
+          ]
+        },
+        {
+          "kelime": "OKUMAK",
+          "yasaklar": [
+            "Kitap",
+            "Yazı",
+            "Harf",
+            "Göz",
+            "Anlamak"
+          ]
+        },
+        {
+          "kelime": "YAZMAK",
+          "yasaklar": [
+            "Kalem",
+            "Kağıt",
+            "Harf",
+            "Cümle",
+            "Not"
+          ]
+        },
+        {
+          "kelime": "ÇİZMEK",
+          "yasaklar": [
+            "Kalem",
+            "Resim",
+            "Çizgi",
+            "Kağıt",
+            "Şekil"
+          ]
+        },
+        {
+          "kelime": "SİLMEK",
+          "yasaklar": [
+            "Silgi",
+            "Yazı",
+            "Temizlemek",
+            "Tahta",
+            "Leke"
+          ]
+        },
+        {
+          "kelime": "KATLAMAK",
+          "yasaklar": [
+            "Kağıt",
+            "Kıyafet",
+            "İkiye",
+            "Bükmek",
+            "Düzenlemek"
+          ]
+        },
+        {
+          "kelime": "KARIŞTIRMAK",
+          "yasaklar": [
+            "Kaşık",
+            "Malzeme",
+            "Çırpmak",
+            "Birleştirmek",
+            "Homojen"
+          ]
+        },
+        {
+          "kelime": "YOĞURMAK",
+          "yasaklar": [
+            "Hamur",
+            "El",
+            "Un",
+            "Ekmek",
+            "Bastırmak"
+          ]
+        },
+        {
+          "kelime": "SÜZMEK",
+          "yasaklar": [
+            "Sıvı",
+            "Süzgeç",
+            "Ayırmak",
+            "Delik",
+            "Makarna"
+          ]
+        },
+        {
+          "kelime": "KAVURMAK",
+          "yasaklar": [
+            "Tava",
+            "Yağ",
+            "Ateş",
+            "Soğan",
+            "Pişirmek"
+          ]
+        }
+      ]
+    }
+  ]
+}

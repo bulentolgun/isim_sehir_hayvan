@@ -107,7 +107,7 @@ class PrivacyPolicyPage extends StatelessWidget {
         border: Border.all(color: Colors.indigo.shade100, width: 1.5),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.04),
+            color: Colors.black.withValues(alpha: 0.04),
             blurRadius: 5,
             offset: const Offset(0, 3),
           ),

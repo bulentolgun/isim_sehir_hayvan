@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'l10n/app_localizations.dart';
 import 'dart:math';
 import 'lobby_page.dart';
-import 'game_mode_page.dart';
 import 'ad_service.dart'; // 🎯 AdMob Reklam Servisimiz Eklendi
 
 class ProfilePage extends StatefulWidget {
@@ -157,6 +157,7 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   void _profilKaydet() {
+    final l10n = AppLocalizations.of(context)!;
     String girilenIsim = _nameController.text.trim();
     String kucukHarfIsim = girilenIsim.toLowerCase();
 
@@ -169,8 +170,7 @@ class _ProfilePageState extends State<ProfilePage> {
         .replaceAll('ç', 'c');
 
     if (girilenIsim.isEmpty || girilenIsim.length < 3) {
-      _uyariMesajiGoster(
-          "⚠️ Lütfen en az 3 karakterden oluşan geçerli bir takma ad giriniz!");
+      _uyariMesajiGoster(l10n.nicknameMinLength(3));
       return;
     }
 
@@ -183,14 +183,12 @@ class _ProfilePageState extends State<ProfilePage> {
     }
 
     if (yasakliMi) {
-      _uyariMesajiGoster(
-          "⚠️ Lütfen topluluk kurallarına uygun, temiz bir takma ad seçiniz!");
+      _uyariMesajiGoster(l10n.aiProfanityError);
       return;
     }
 
     if (alinmisIsimler.contains(kucukHarfIsim)) {
-      _uyariMesajiGoster(
-          "⚠️ Bu takma ad zaten alınmış! Farklı bir isim deneyiniz.");
+      _uyariMesajiGoster(l10n.nicknameTaken);
       return;
     }
 
@@ -224,6 +222,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: const Color(0xFFF3F2F7),
       body: Center(
@@ -244,15 +243,15 @@ class _ProfilePageState extends State<ProfilePage> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text("İsim Şehir Hayvan Oyunu",
-                    style: TextStyle(
+                Text(l10n.gameTitle,
+                    style: const TextStyle(
                         fontSize: 26,
                         fontWeight: FontWeight.bold,
                         color: Color(0xFF5E17EB)),
                     textAlign: TextAlign.center),
                 const SizedBox(height: 8),
-                const Text("Başlamak için bir takma ad girin",
-                    style: TextStyle(color: Colors.grey, fontSize: 14),
+                Text(l10n.profileNicknamePrompt,
+                    style: const TextStyle(color: Colors.grey, fontSize: 14),
                     textAlign: TextAlign.center),
                 const SizedBox(height: 32),
                 Stack(
@@ -299,7 +298,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   decoration: InputDecoration(
                     prefixIcon: const Icon(Icons.person_outline,
                         color: Color(0xFF5E17EB)),
-                    hintText: "Takma Adınız (Nickname)",
+                    hintText: l10n.nicknameLabel,
                     counterText: "",
                     filled: true,
                     fillColor: Colors.grey[50],
@@ -324,8 +323,8 @@ class _ProfilePageState extends State<ProfilePage> {
                           borderRadius: BorderRadius.circular(15)),
                       elevation: 0,
                     ),
-                    child: const Text("Devam Et",
-                        style: TextStyle(
+                    child: Text(l10n.continueButton,
+                        style: const TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
                             color: Colors.white)),

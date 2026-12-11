@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'l10n/app_localizations.dart'; // 🚀 Doğru Çeviri Yolu
@@ -150,7 +151,7 @@ class _ContactUsPageState extends State<ContactUsPage> {
 
                 // 🎯 BİLDİRİM TÜRÜ SEÇİMİ (DROPDOWN)
                 DropdownButtonFormField<String>(
-                  value: _secilenTur,
+                  initialValue: _secilenTur,
                   decoration: InputDecoration(
                     labelText: l10n.feedbackSubjectLabel,
                     labelStyle: const TextStyle(color: Colors.purple),
@@ -272,23 +273,23 @@ class _ContactUsPageState extends State<ContactUsPage> {
                   ),
                 ),
 
-                const SizedBox(height: 25),
-
-                // 🎯 GELİR İÇİN ORTA BOY BANNER REKLAM (300x250)
-                Container(
-                  width: 300,
-                  height: 250,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: Colors.grey.shade50,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: Colors.purple.shade100),
+                if (!kIsWeb) ...[
+                  const SizedBox(height: 25),
+                  Container(
+                    width: 300,
+                    height: 250,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: Colors.grey.shade50,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: Colors.purple.shade100),
+                    ),
+                    child: const ClipRRect(
+                      borderRadius: BorderRadius.all(Radius.circular(16)),
+                      child: MediumRectangleAdWidget(),
+                    ),
                   ),
-                  child: const ClipRRect(
-                    borderRadius: BorderRadius.all(Radius.circular(16)),
-                    child: MediumRectangleAdWidget(),
-                  ),
-                ),
+                ],
               ],
             ),
           ),

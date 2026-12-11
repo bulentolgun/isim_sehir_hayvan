@@ -4,6 +4,7 @@
 <dict>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
+		<string>applinks:www.isimsehiroyunu.com</string>
 		<string>applinks:isim-sehir-multiplayer.web.app</string>
 	</array>
 </dict>

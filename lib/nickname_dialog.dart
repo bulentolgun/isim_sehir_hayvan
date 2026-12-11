@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'l10n/app_localizations.dart';
+
 Future<void> showNicknameDialog(
     BuildContext context, Function(String) onSaved) async {
   TextEditingController controller = TextEditingController();
@@ -9,12 +11,13 @@ Future<void> showNicknameDialog(
     context: context,
     barrierDismissible: false,
     builder: (context) {
+      final l10n = AppLocalizations.of(context)!;
       return AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Text(
-          "Yarışmacı Adın Ne Olsun?",
+        title: Text(
+          l10n.nicknameDialogTitle,
           textAlign: TextAlign.center,
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: const TextStyle(fontWeight: FontWeight.bold),
         ),
         content: Form(
           key: formKey,
@@ -22,17 +25,17 @@ Future<void> showNicknameDialog(
             controller: controller,
             maxLength: 15,
             decoration: InputDecoration(
-              hintText: "Örn: Oyuncu123",
+              hintText: l10n.nicknameExample,
               border:
                   OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
               prefixIcon: const Icon(Icons.person),
             ),
             validator: (value) {
               if (value == null || value.trim().isEmpty) {
-                return "Lütfen bir isim girin";
+                return l10n.nicknameRequired;
               }
               if (value.trim().length < 3) {
-                return "En az 3 karakter olmalı";
+                return l10n.nicknameMinLength(3);
               }
               return null;
             },
@@ -52,7 +55,7 @@ Future<void> showNicknameDialog(
                 onSaved(nickname);
               }
             },
-            child: const Text("BAŞLA", style: TextStyle(fontSize: 16)),
+            child: Text(l10n.beginButton, style: const TextStyle(fontSize: 16)),
           ),
         ],
       );

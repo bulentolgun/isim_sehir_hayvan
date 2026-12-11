@@ -568,4 +568,768 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get inviteLink => '🔗 Únete ahora:';
+
+  @override
+  String get friendsButton => 'Amigos';
+
+  @override
+  String get tabMyList => 'Mi Lista';
+
+  @override
+  String get tabRequests => 'Solicitudes';
+
+  @override
+  String get tabSearch => 'Buscar';
+
+  @override
+  String get emptyFriendList =>
+      'Aún no tienes amigos.\n¡Añádelos desde \'Buscar\'!';
+
+  @override
+  String get emptyRequests => 'No tienes solicitudes pendientes.';
+
+  @override
+  String get searchFriendHint => 'Escribe el nombre exacto...';
+
+  @override
+  String get searchUserButton => 'BUSCAR';
+
+  @override
+  String get cannotAddSelf => '¡No puedes enviarte una solicitud a ti mismo!';
+
+  @override
+  String get newOpponent => 'Nuevo Oponente';
+
+  @override
+  String get addButton => 'Añadir';
+
+  @override
+  String get wantsToBeFriend => 'Quiere ser tu amigo';
+
+  @override
+  String get onlineStatus => 'En línea';
+
+  @override
+  String get offlineStatus => 'Desconectado';
+
+  @override
+  String get inviteButton => 'Invitar';
+
+  @override
+  String get inviteSentText => 'ha sido invitado!';
+
+  @override
+  String get gameInviteTitle => '¡INVITACIÓN!';
+
+  @override
+  String get gameInviteBody => 'te invita a jugar!\n¿Quieres unirte?';
+
+  @override
+  String get rejectButton => 'Rechazar';
+
+  @override
+  String get acceptButton => 'Aceptar';
+
+  @override
+  String get roomExpired => '¡La sala ya no está disponible!';
+
+  @override
+  String get inviteDownloadAppStore => 'Descargar en App Store';
+
+  @override
+  String get inviteDownloadGooglePlay => 'Descargar en Google Play';
+
+  @override
+  String get inviteContinueOnWeb => 'Continuar en la web';
+
+  @override
+  String kelimeIslemPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points puntos',
+      one: '1 punto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String kelimeIslemGainedPoints(int points) {
+    return '+$points puntos';
+  }
+
+  @override
+  String get kelimeIslemNumberGoal => 'Alcanza el número objetivo';
+
+  @override
+  String kelimeIslemExampleWord(String word) {
+    return 'Palabra de ejemplo: $word';
+  }
+
+  @override
+  String get kelimeIslemGuest => 'Invitado';
+
+  @override
+  String kelimeIslemInviteTitle(String game) {
+    return '🎮 Invitación a $game';
+  }
+
+  @override
+  String kelimeIslemInviteBody(String player, String game) {
+    return '$player te invita a jugar a $game.';
+  }
+
+  @override
+  String get kelimeIslemInviteFailed => 'No se pudo abrir la invitación.';
+
+  @override
+  String get kelimeIslemShareFailed =>
+      'No se pudo compartir la invitación. Puedes copiar el código de la sala.';
+
+  @override
+  String get kelimeIslemCardSubtitle => 'Desafío de palabras y matemáticas';
+
+  @override
+  String get kelimeIslemOpenPackError =>
+      'No se pudo abrir el paquete de palabras.';
+
+  @override
+  String get kelimeIslemChooseJokerLetter =>
+      '★ Elige una letra para el comodín';
+
+  @override
+  String kelimeIslemNoValidWord(int points, String sampleWord) {
+    return 'No se formó ninguna palabra válida ($points puntos). Palabra de ejemplo: $sampleWord';
+  }
+
+  @override
+  String kelimeIslemValidWord(String word, int points) {
+    return '¡Bien! «$word» es válida (+$points puntos) 🎉';
+  }
+
+  @override
+  String kelimeIslemInvalidWord(int points, String word, String sampleWord) {
+    return '«$word» no aparece en el diccionario ($points puntos). Palabra de ejemplo: $sampleWord';
+  }
+
+  @override
+  String get kelimeIslemInvalidOperation =>
+      '¡Operación no válida para estos números!';
+
+  @override
+  String kelimeIslemExactResult(int target, int points) {
+    return '¡Exacto! Alcanzaste $target (+$points puntos) 🎯';
+  }
+
+  @override
+  String kelimeIslemClosestResult(int result, int difference, int points) {
+    return 'Resultado más cercano: $result (Diferencia: $difference → +$points puntos)';
+  }
+
+  @override
+  String get kelimeIslemHeader => 'LETRAS Y NÚMEROS';
+
+  @override
+  String get kelimeIslemLongestWords => 'Palabras más largas posibles';
+
+  @override
+  String get kelimeIslemShowResults => 'VER RESULTADOS';
+
+  @override
+  String get kelimeIslemNextRoundHeader => 'SIGUIENTE RONDA';
+
+  @override
+  String get kelimeIslemWordRound => 'RONDA DE LETRAS';
+
+  @override
+  String get kelimeIslemWordHint =>
+      'Toca las letras para formar una palabra ...';
+
+  @override
+  String get kelimeIslemUndo => 'Deshacer';
+
+  @override
+  String get kelimeIslemConfirmWord => 'Confirmar palabra';
+
+  @override
+  String get kelimeIslemNumberRound => 'RONDA DE NÚMEROS';
+
+  @override
+  String get kelimeIslemTarget => 'NÚMERO OBJETIVO';
+
+  @override
+  String get kelimeIslemConfirmResult => 'Confirmar resultado';
+
+  @override
+  String kelimeIslemRoundsComplete(int rounds) {
+    return '¡$rounds RONDAS COMPLETADAS!';
+  }
+
+  @override
+  String get kelimeIslemGuestScoreNote =>
+      'La puntuación de invitado no se guarda en línea.';
+
+  @override
+  String get kelimeIslemScoreSaveFailed =>
+      'No se guardó la puntuación. Inténtalo de nuevo.';
+
+  @override
+  String get kelimeIslemRetrySave => 'VOLVER A GUARDAR';
+
+  @override
+  String get kelimeIslemSoloScoreSaved => 'Guardado en individual y total ✓';
+
+  @override
+  String get kelimeIslemPlayAgain => 'JUGAR OTRA VEZ';
+
+  @override
+  String get kelimeIslemBackToMenu => 'Volver al menú';
+
+  @override
+  String get kelimeIslemWordTooShort =>
+      'Forma una palabra de al menos 3 letras. Si usas el comodín, elige una letra.';
+
+  @override
+  String get kelimeIslemCheckingPack => 'Comprobando el paquete de palabras…';
+
+  @override
+  String kelimeIslemUnknownWord(String word) {
+    return '❌ «$word» no aparece en el diccionario. ¡Inténtalo de nuevo!';
+  }
+
+  @override
+  String get kelimeIslemSubmissionFailed =>
+      'No se pudo enviar la respuesta. Inténtalo de nuevo.';
+
+  @override
+  String get kelimeIslemInvalidSubtraction =>
+      'La resta debe dar un número entero positivo.';
+
+  @override
+  String kelimeIslemInvalidDivision(int dividend, int divisor) {
+    return '$dividend no es divisible por $divisor sin resto.';
+  }
+
+  @override
+  String kelimeIslemBoardReset(int result) {
+    return 'Se limpió el tablero. Tu resultado $result sigue guardado. 📌';
+  }
+
+  @override
+  String get kelimeIslemMatchResults => '🏆 RESULTADOS DE LA PARTIDA';
+
+  @override
+  String get kelimeIslemRoomPackError =>
+      'No se pudo verificar el paquete de palabras de la sala.';
+
+  @override
+  String kelimeIslemSubmittedCount(int submitted, int total) {
+    return 'Enviadas: $submitted/$total';
+  }
+
+  @override
+  String kelimeIslemYourScore(int points) {
+    return 'Tu puntuación: $points';
+  }
+
+  @override
+  String get kelimeIslemWordGoal => 'Forma la palabra más larga';
+
+  @override
+  String get kelimeIslemJoker => 'Comodín';
+
+  @override
+  String get kelimeIslemClear => 'Borrar';
+
+  @override
+  String get kelimeIslemCheckingAnswer => 'Comprobando…';
+
+  @override
+  String kelimeIslemBoardResult(int result, int difference) {
+    return 'Tablero: $result (diferencia: $difference)';
+  }
+
+  @override
+  String kelimeIslemSavedResult(int result, int difference) {
+    return '📌 Guardado: $result (diferencia: $difference)';
+  }
+
+  @override
+  String kelimeIslemConfirmBestResult(int result) {
+    return 'Confirmar el mejor resultado ($result)';
+  }
+
+  @override
+  String get kelimeIslemSaveAndReset => 'Guardar y reiniciar';
+
+  @override
+  String kelimeIslemAnswerSaved(int points) {
+    return '¡Respuesta guardada! +$points pts. 🎉';
+  }
+
+  @override
+  String kelimeIslemWaitingForPlayers(int submitted, int total) {
+    return 'Esperando a los demás jugadores ($submitted/$total)…';
+  }
+
+  @override
+  String kelimeIslemExactWinner(String player) {
+    return '🎯 ¡$player alcanzó el objetivo exacto!';
+  }
+
+  @override
+  String kelimeIslemRoundResultsNumbered(int round) {
+    return '⏱ Resultados de la ronda $round';
+  }
+
+  @override
+  String kelimeIslemExampleSolution(String solution) {
+    return 'Ejemplo de solución: $solution';
+  }
+
+  @override
+  String get kelimeIslemNoAnswer => 'No se envió ninguna respuesta';
+
+  @override
+  String kelimeIslemTotalScore(int points) {
+    return 'Total: $points';
+  }
+
+  @override
+  String get kelimeIslemNextRound => 'Siguiente ronda';
+
+  @override
+  String get kelimeIslemWaitingForNextRound =>
+      'Esperando a que el anfitrión inicie la siguiente ronda…';
+
+  @override
+  String get kelimeIslemTitle => 'Letras y números';
+
+  @override
+  String get kelimeIslemInviteOnWhatsApp => 'Invitar por WhatsApp';
+
+  @override
+  String get kelimeIslemWaitingForHost =>
+      'Esperando a que el anfitrión inicie la partida…';
+
+  @override
+  String get kelimeIslemLeaveRoom => 'Salir de la sala';
+
+  @override
+  String get kelimeIslemArenaSubtitle => 'ARENA DE LETRAS Y NÚMEROS';
+
+  @override
+  String kelimeIslemWelcome(String player) {
+    return '¡Te damos la bienvenida, $player!';
+  }
+
+  @override
+  String get kelimeIslemInstructions =>
+      'Forma la palabra más larga con ocho letras y un comodín. Después alcanza el objetivo con seis números.';
+
+  @override
+  String get kelimeIslemMultiplayer => 'Multijugador';
+
+  @override
+  String get kelimeIslemDifficulty => 'Dificultad de las palabras';
+
+  @override
+  String get kelimeIslemPlaySolo => 'Jugar en solitario';
+
+  @override
+  String get kelimeIslemPlayWithFriends => 'Jugar con amigos (2–10 personas)';
+
+  @override
+  String get kelimeIslemRoomPackChanged =>
+      'Cambió el paquete de palabras de la sala.';
+
+  @override
+  String get kelimeIslemInvalidIntegerOperation =>
+      '¡Operación de enteros no válida!';
+
+  @override
+  String kelimeIslemPvpInvalidWord(int points, String word) {
+    return '$word (no válida, $points puntos)';
+  }
+
+  @override
+  String kelimeIslemPvpNoWord(int points) {
+    return 'No se formó ninguna palabra válida ($points puntos)';
+  }
+
+  @override
+  String kelimeIslemPvpWin(int points) {
+    return '¡Has ganado! 🏆\n+$points puntos';
+  }
+
+  @override
+  String kelimeIslemPvpLoss(int points) {
+    return '¡Tu rival ha ganado! 😢\nTus puntos: $points';
+  }
+
+  @override
+  String kelimeIslemPvpTie(int points) {
+    return '¡Empate! 🤝\nPuntos: $points';
+  }
+
+  @override
+  String get kelimeIslemMatchOver => '¡PARTIDA TERMINADA!';
+
+  @override
+  String get kelimeIslemBackToLobby => 'Volver a la sala';
+
+  @override
+  String kelimeIslemWaitingForPlayer(String player) {
+    return 'Esperando a $player…';
+  }
+
+  @override
+  String get kelimeIslemRoundResults => 'RESULTADOS DE LA RONDA';
+
+  @override
+  String get kelimeIslemFinishMatch => 'Terminar partida';
+
+  @override
+  String get kelimeIslemLeaderboardTitle => 'CLASIFICACIÓN';
+
+  @override
+  String get kelimeIslemOverall => 'Total';
+
+  @override
+  String get kelimeIslemPvp => 'PvP';
+
+  @override
+  String get kelimeIslemLeaderboardError => 'Error al cargar la clasificación.';
+
+  @override
+  String get kelimeIslemEmptyLeaderboard =>
+      'Aún no hay puntuaciones.\n¡Juega la primera partida!';
+
+  @override
+  String get kelimeIslemSoloShort => 'Individual';
+
+  @override
+  String get appLanguageTooltip => 'Idioma de la aplicación';
+
+  @override
+  String get guestPlayer => 'Invitado';
+
+  @override
+  String welcomeNamedPlayer(String player) {
+    return '¡Te damos la bienvenida, $player!';
+  }
+
+  @override
+  String readyNamedPlayer(String player) {
+    return '¿Todo listo, $player?';
+  }
+
+  @override
+  String roomInviteSignIn(String code) {
+    return 'Invitación recibida (código: $code). Inicia sesión para unirte.';
+  }
+
+  @override
+  String get roomInviteDetected =>
+      '¡Invitación detectada! Te llevamos a la sala…';
+
+  @override
+  String get roomInviteFailed => 'No se pudo abrir la invitación.';
+
+  @override
+  String get roomInviteShareFailed =>
+      'No se pudo compartir la invitación. Puedes copiar el código de la sala.';
+
+  @override
+  String namedGameInviteTitle(String game) {
+    return '🎮 Invitación a $game';
+  }
+
+  @override
+  String namedGameInviteBody(String player, String game) {
+    return '$player te invita a jugar a $game.';
+  }
+
+  @override
+  String get profileNicknamePrompt => 'Introduce un apodo para empezar';
+
+  @override
+  String get nicknameLabel => 'Tu apodo';
+
+  @override
+  String get continueButton => 'Continuar';
+
+  @override
+  String get nicknameTaken => 'Este apodo ya está en uso. Prueba con otro.';
+
+  @override
+  String get nicknameDialogTitle => '¿Cómo quieres que te llamemos?';
+
+  @override
+  String get nicknameExample => 'P. ej. Jugador123';
+
+  @override
+  String get nicknameRequired => 'Introduce un apodo';
+
+  @override
+  String nicknameMinLength(int count) {
+    return 'Tu apodo debe tener al menos $count caracteres.';
+  }
+
+  @override
+  String get beginButton => 'EMPEZAR';
+
+  @override
+  String get tournamentFinished => '🏆 TORNEO TERMINADO 🏆';
+
+  @override
+  String get tournamentChampions => '¡Estos son los campeones!';
+
+  @override
+  String scoreWithPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points puntos',
+      one: '1 punto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get commonSelfInvite => 'No puedes enviarte una solicitud de amistad.';
+
+  @override
+  String get commonInviteFailed =>
+      'No se pudo enviar la solicitud. Inténtalo de nuevo.';
+
+  @override
+  String get commonActionFailed =>
+      'No se pudo completar la acción. Inténtalo de nuevo.';
+
+  @override
+  String get commonPlayWithFriends => 'Jugar con amigos (2–10 personas)';
+
+  @override
+  String get commonCreateRoom => 'Crear sala';
+
+  @override
+  String get commonJoinByCode => 'Unirse con código';
+
+  @override
+  String get commonFriendName => 'Nombre de usuario de tu amigo…';
+
+  @override
+  String get commonSendRequest => 'Enviar solicitud';
+
+  @override
+  String get commonSentFriendRequest => 'Ha enviado una solicitud de amistad';
+
+  @override
+  String get commonInviteFriends => 'Tus amigos (crear sala e invitar)';
+
+  @override
+  String get commonCreateRoomFailed =>
+      'No se pudo crear la sala. Inténtalo de nuevo.';
+
+  @override
+  String get commonJoinRoom => 'Unirse a la sala';
+
+  @override
+  String get commonConnectionFailed =>
+      'No se pudo conectar. Inténtalo de nuevo.';
+
+  @override
+  String get commonShareCodeInstructions =>
+      'Tus amigos pueden unirse a la sala con el siguiente código.';
+
+  @override
+  String get commonInviteWhatsApp => 'Invitar por WhatsApp';
+
+  @override
+  String get commonSendInviteCode => 'Enviar el código como invitación';
+
+  @override
+  String get commonStartFailed =>
+      'No se pudo iniciar la partida. Inténtalo de nuevo.';
+
+  @override
+  String get commonWaitingForPlayers => 'Esperando al menos a 2 jugadores…';
+
+  @override
+  String get commonWaitingForHost =>
+      'Esperando a que el anfitrión inicie la partida…';
+
+  @override
+  String get commonLeaveFailed =>
+      'No se pudo salir de la sala. Inténtalo de nuevo.';
+
+  @override
+  String get commonLeaveRoom => 'Salir de la sala';
+
+  @override
+  String get commonClose => 'Cerrar';
+
+  @override
+  String get commonLeaderboard => 'Clasificación';
+
+  @override
+  String get commonLeaderboardFailed => 'No se pudo cargar la clasificación.';
+
+  @override
+  String get commonNoScores => 'Aún no hay puntuaciones.';
+
+  @override
+  String get commonTotal => 'Total';
+
+  @override
+  String get commonSolo => 'Individual';
+
+  @override
+  String get commonMultiplayer => 'Multijugador (arena)';
+
+  @override
+  String get commonRetry => 'Reintentar';
+
+  @override
+  String get commonSubmit => 'ENVIAR';
+
+  @override
+  String get commonDelete => 'Borrar';
+
+  @override
+  String get commonRoundOver => 'Ronda terminada';
+
+  @override
+  String get commonFinalResults => 'Ver resultados finales';
+
+  @override
+  String get commonNextRoundFailed =>
+      'No se pudo iniciar la siguiente ronda. Inténtalo de nuevo.';
+
+  @override
+  String get commonConnectionTimedOut =>
+      'Saliste de la sala porque se agotó el tiempo de conexión.';
+
+  @override
+  String get commonScoreSaveFailed =>
+      'No se pudo guardar tu puntuación en la clasificación.';
+
+  @override
+  String get commonReadPackFailed =>
+      'No se pudo leer el paquete de palabras. Inténtalo de nuevo.';
+
+  @override
+  String commonAlreadyFriend(String name) {
+    return '¡$name ya está en tu lista de amigos!';
+  }
+
+  @override
+  String commonPendingRequest(String name) {
+    return 'Ya tienes una solicitud pendiente para $name.';
+  }
+
+  @override
+  String commonRequestSent(String name) {
+    return '¡Solicitud de amistad enviada a $name!';
+  }
+
+  @override
+  String commonFriendAdded(String name) {
+    return '¡$name ya está en tu lista de amigos!';
+  }
+
+  @override
+  String commonIncomingRequests(int count) {
+    return 'Solicitudes de amistad recibidas ($count)';
+  }
+
+  @override
+  String commonStartGame(int count) {
+    return 'Iniciar partida ($count jugadores)';
+  }
+
+  @override
+  String commonRoomTitle(int count) {
+    return 'Sala de juego ($count/10)';
+  }
+
+  @override
+  String commonInvitation(String game, String code) {
+    return '¡Únete a mi partida de $game! Código: $code';
+  }
+
+  @override
+  String get gameSelectionTitle => 'Elige un juego';
+
+  @override
+  String get gameSelectionPrompt => '¿A qué juego quieres jugar?';
+
+  @override
+  String get categoriesCardDescription => 'Juego de palabras y categorías';
+
+  @override
+  String get playGameButton => 'JUGAR';
+
+  @override
+  String get hangmanTitle => 'Ahorcado';
+
+  @override
+  String get hangmanCardDescription => 'Adivina la palabra oculta';
+
+  @override
+  String get wordleTitle => 'Palabra Oculta (Wordle)';
+
+  @override
+  String get wordleCardDescription =>
+      'Adivina la palabra de 5 letras en 6 intentos';
+
+  @override
+  String get harfAlTitle => 'Pide Letra';
+
+  @override
+  String get harfAlCardDescription => 'Pide letras y resuelve rápido';
+
+  @override
+  String get sonHarfTitle => 'Cadena de Palabras';
+
+  @override
+  String get sonHarfCardDescription => 'Forma cadenas antes de que explote';
+
+  @override
+  String get tabooTitle => 'Tabú';
+
+  @override
+  String get tabooCardDescription =>
+      'Describe palabras sin usar las prohibidas';
+
+  @override
+  String get userAgreementText =>
+      'He leído el Acuerdo de Usuario. Acepto que hay tolerancia cero para contenido objetable, abusivo u ofensivo.';
+
+  @override
+  String get userAgreementRequired =>
+      'Debes aceptar el Acuerdo de Usuario para entrar al juego.';
+
+  @override
+  String get reportPlayerTitle => 'Reportar / Bloquear';
+
+  @override
+  String reportPlayerDescription(String player) {
+    return '¿Deseas reportar y bloquear al usuario \'$player\' por contenido inapropiado?\n\nEsto será revisado en 24 horas y el usuario se ocultará al instante.';
+  }
+
+  @override
+  String get reportPlayerBlock => 'Bloquear';
+
+  @override
+  String get reportPlayerSuccess => 'Usuario bloqueado. Ya no aparecerá.';
+
+  @override
+  String get reportPlayerTooltip => 'Reportar y Bloquear';
+
+  @override
+  String hangmanDefinitionHint(String clue) {
+    return 'Pista: $clue';
+  }
 }

@@ -1,7 +1,14 @@
+
 import 'package:flutter/material.dart';
 import 'l10n/app_localizations.dart';
 import 'lobby_page.dart';
 import 'ad_service.dart';
+import 'services/play_time_ad_gate.dart';
+
+
+// ============================================================================
+// BÖLÜM 1: KÜTÜPHANELER VE SINIF TANIMI
+// ============================================================================
 
 class GameModePage extends StatelessWidget {
   final String oyuncuAdi;
@@ -17,159 +24,220 @@ class GameModePage extends StatelessWidget {
     required this.renkIndex,
   });
 
-// ---------------- BÖLÜM 1 SONU ----------------
+  // ==========================================================================
+  // BÖLÜM 2: EKRAN ÇİZİMİ, DİL KONTROLÜ VE RESPONSIVE TASARIM
+  // ==========================================================================
 
-// ==========================================
-// BÖLÜM 2: Ana Sayfa İskeleti, Başlık ve Karşılama Alanı
-// ==========================================
   @override
   Widget build(BuildContext context) {
-    // Eğer oyuncu adı boşsa, dil dosyasındaki varsayılan ismi çeker
-    final String mevcutOyuncu = oyuncuAdi.isEmpty ? AppLocalizations.of(context)!.defaultPlayerName : oyuncuAdi;
+    final l10n = AppLocalizations.of(context)!;
+
+    final String mevcutOyuncu = oyuncuAdi.isEmpty
+        ? l10n.defaultPlayerName
+        : oyuncuAdi;
+
+    final ekran = MediaQuery.sizeOf(context);
+    final double sWidth = ekran.width;
+
+    // Telefon tasarımını koru.
+    // Tablet ve masaüstünde görsellerin aşırı büyümesini önle.
+    final double icerikGenisligi =
+    sWidth < 600 ? sWidth * 0.85 : 720.0;
+
+    final double geriButonuGenisligi =
+        icerikGenisligi * (0.70 / 0.85);
+
+    // Cihaz diline uygun görseller.
+    String dil = Localizations.localeOf(context).languageCode;
+
+    if (!['tr', 'en', 'de', 'es'].contains(dil)) {
+      dil = 'tr';
+    }
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      extendBodyBehindAppBar: true,
+      backgroundColor: const Color(0xFFFAF9FF),
+
+      // ======================================================================
+      // BÖLÜM 3: KAYDIRILABİLİR SAYFA
+      // ======================================================================
+
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 40.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              const SizedBox(height: 30),
-              const Icon(
-                Icons.sports_esports_rounded,
-                size: 90,
-                color: Colors.purple,
-              ),
-              const SizedBox(height: 20),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            return SingleChildScrollView(
+              physics: const ClampingScrollPhysics(),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: constraints.maxHeight,
+                ),
+                child: Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      const SizedBox(height: 5),
 
-              Text(
-                AppLocalizations.of(context)!.chooseGameMode, // 🚀 ÇEVİRİ EKLENDİ
-                style: const TextStyle(
-                  color: Colors.purple,
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 0.5,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                "${AppLocalizations.of(context)!.welcomePlayer} $mevcutOyuncu!\n${AppLocalizations.of(context)!.howToPlay}", // 🚀 ÇEVİRİ EKLENDİ
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  color: Colors.black,
-                  fontSize: 15,
-                ),
-              ),
-              const SizedBox(height: 40),
-// ---------------- BÖLÜM 2 SONU ----------------
-
-// ==========================================
-// BÖLÜM 3: Oyun Modu Seçim Butonları (Arkadaş Odası & Hızlı Eşleşme)
-// ==========================================
-              ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.purple,
-                  foregroundColor: Colors.white,
-                  minimumSize: const Size(double.infinity, 60),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  elevation: 3,
-                ),
-                icon: const Icon(Icons.groups_rounded, size: 28),
-                label: Text(
-                  AppLocalizations.of(context)!.playWithFriends, // 🚀 ÇEVİRİ EKLENDİ
-                  style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
-                ),
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => LobbyPage(
-                        oyuncuAdi: mevcutOyuncu,
-                        yuzIndex: yuzIndex,
-                        aksesuarIndex: aksesuarIndex,
-                        renkIndex: renkIndex,
-                        isFriendMode: true,
+                      // Oyun modu başlığı
+                      Image.asset(
+                        'assets/baslik_mod_$dil.webp',
+                        semanticLabel: l10n.chooseGameMode,
+                        width: icerikGenisligi,
+                        fit: BoxFit.contain,
                       ),
-                    ),
-                  );
-                },
-              ),
 
-              const SizedBox(height: 20),
+                      const SizedBox(height: 5),
 
-              OutlinedButton.icon(
-                style: OutlinedButton.styleFrom(
-                  side: const BorderSide(color: Colors.purple, width: 2),
-                  minimumSize: const Size(double.infinity, 60),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                ),
-                icon: const Icon(Icons.flash_on_rounded,
-                    color: Colors.purple, size: 28),
-                label: Text(
-                  AppLocalizations.of(context)!.findOpponent, // 🚀 ÇEVİRİ EKLENDİ
-                  style: const TextStyle(
-                    color: Colors.purple,
-                    fontSize: 17,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => LobbyPage(
-                        oyuncuAdi: mevcutOyuncu,
-                        yuzIndex: yuzIndex,
-                        aksesuarIndex: aksesuarIndex,
-                        renkIndex: renkIndex,
-                        isFriendMode: false,
+                      Text(
+                        '${l10n.welcomePlayer} $mevcutOyuncu!\n'
+                            '${l10n.howToPlay}',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: Colors.black87,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w900,
+                        ),
                       ),
-                    ),
-                  );
-                },
-              ),
 
-              const SizedBox(height: 40),
-// ---------------- BÖLÜM 3 SONU ----------------
+                      const SizedBox(height: 5),
 
-// ==========================================
-// BÖLÜM 4: Geri Dön Butonu ve Alt Banner Reklam
-// ==========================================
-              OutlinedButton.icon(
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-                style: OutlinedButton.styleFrom(
-                  side: BorderSide(color: Colors.grey.shade400, width: 1.2),
-                  minimumSize: const Size(double.infinity, 50),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(15)),
-                ),
-                icon: Icon(Icons.arrow_back,
-                    color: Colors.grey.shade700, size: 20),
-                label: Text(
-                  AppLocalizations.of(context)!.returnToLogin, // 🚀 ÇEVİRİ EKLENDİ
-                  style: TextStyle(
-                    color: Colors.grey.shade700,
-                    fontSize: 15,
-                    fontWeight: FontWeight.bold,
+                      // ======================================================
+                      // BÖLÜM 4: ARKADAŞLARINLA OYNA
+                      // ======================================================
+
+                      _OzelOyunButonu(
+                        imagePath: 'assets/btn_arkadas_$dil.webp',
+                        label: l10n.playWithFriends,
+                        width: icerikGenisligi,
+                        onTap: () {
+                          pushAfterAdBreak(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => LobbyPage(
+                                oyuncuAdi: mevcutOyuncu,
+                                yuzIndex: yuzIndex,
+                                aksesuarIndex: aksesuarIndex,
+                                renkIndex: renkIndex,
+                                isFriendMode: true,
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+
+                      // ======================================================
+                      // BÖLÜM 5: RAKİP BUL
+                      // ======================================================
+
+                      _OzelOyunButonu(
+                        imagePath: 'assets/btn_rakip_$dil.webp',
+                        label: l10n.findOpponent,
+                        width: icerikGenisligi,
+                        onTap: () {
+                          pushAfterAdBreak(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => LobbyPage(
+                                oyuncuAdi: mevcutOyuncu,
+                                yuzIndex: yuzIndex,
+                                aksesuarIndex: aksesuarIndex,
+                                renkIndex: renkIndex,
+                                isFriendMode: false,
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+
+
+
+                      // ======================================================
+                      // BÖLÜM 6: GERİ DÖN BUTONU
+                      // ======================================================
+
+                      _OzelOyunButonu(
+                        imagePath: 'assets/btn_geri_$dil.webp',
+                        label: l10n.goBackButton,
+                        width: geriButonuGenisligi,
+                        onTap: () {
+                          Navigator.pop(context);
+                        },
+                      ),
+
+                      const SizedBox(height: 8),
+                    ],
                   ),
                 ),
               ),
-            ],
-          ),
+            );
+          },
         ),
       ),
+
+      // ======================================================================
+      // BÖLÜM 7: ALT BANNER REKLAM ALANI
+      // ======================================================================
+
       bottomNavigationBar: const SafeArea(
         child: BottomBannerAdWidget(),
       ),
     );
   }
 }
-// ---------------- BÖLÜM 4 SONU ----------------
+
+// ============================================================================
+// BÖLÜM 8: ANİMASYONLU PHOTOSHOP BUTONU
+// ============================================================================
+
+class _OzelOyunButonu extends StatefulWidget {
+  final String imagePath;
+  final String label;
+  final double width;
+  final VoidCallback onTap;
+
+  const _OzelOyunButonu({
+    required this.imagePath,
+    required this.label,
+    required this.width,
+    required this.onTap,
+  });
+
+  @override
+  State<_OzelOyunButonu> createState() =>
+      _OzelOyunButonuState();
+}
+
+class _OzelOyunButonuState extends State<_OzelOyunButonu> {
+  bool _basildiMi = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTapDown: (_) {
+        setState(() => _basildiMi = true);
+      },
+      onTapUp: (_) {
+        setState(() => _basildiMi = false);
+        widget.onTap();
+      },
+      onTapCancel: () {
+        setState(() => _basildiMi = false);
+      },
+      child: AnimatedScale(
+        scale: _basildiMi ? 0.92 : 1.0,
+        duration: const Duration(milliseconds: 100),
+        curve: Curves.easeInOut,
+        child: Image.asset(
+          widget.imagePath,
+          semanticLabel: widget.label,
+          width: widget.width,
+          fit: BoxFit.contain,
+        ),
+      ),
+    );
+  }
+}
+
+// ============================================================================
+// SAYFA SONU
+// ============================================================================

@@ -18,6 +18,9 @@
       }
     }
   },
+  "firestore": {
+    "rules": "firestore.rules"
+  },
   "functions": [
     {
       "codebase": "default",
@@ -32,18 +35,25 @@
       "source": "functions"
     }
   ],
-  "hosting": {
-    "public": "build/web",
-    "ignore": [
-      "firebase.json",
-      "**/.*",
-      "**/node_modules/**"
-    ],
-    "rewrites": [
-      {
-        "source": "**",
-        "destination": "/index.html"
-      }
-    ]
-  }
+
+"hosting": {
+  "public": "build/web",
+  "headers": [
+    {
+      "source": "/.well-known/apple-app-site-association",
+      "headers": [{"key": "Content-Type", "value": "application/json"}]
+    }
+  ],
+  "ignore": [
+    "firebase.json",
+    "**/node_modules/**"
+  ],
+  "rewrites": [
+    {
+      "source": "**",
+      "destination": "/index.html"
+    }
+  ]
+}
+
 }

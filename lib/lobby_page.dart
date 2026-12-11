@@ -1,352 +1,597 @@
-// ==========================================
-// BÖLÜM 1: Kütüphaneler, Sınıf Tanımlaması ve Değişkenler
-// ==========================================
+// ============================================================================
+// BÖLÜM 1: KÜTÜPHANELER VE SINIF TANIMLAMASI
+// ============================================================================
 import 'dart:async';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'widgets/online_friend_invite_picker.dart';
+import 'widgets/game_ui_text.dart';
 import 'l10n/app_localizations.dart';
 import 'database_helper.dart';
 import 'game_page.dart';
 import 'ad_service.dart';
-import 'main.dart'; // 🚀 DİL KİLİDİ İÇİN EKLENDİ
+import 'main.dart';
+import 'services/global_social_service.dart';
+import 'services/multiplayer_rooms.dart';
+import 'services/play_time_ad_gate.dart';
+import 'services/room_invites.dart';
+import 'services/room_presence.dart';
 
-class LobbyPage extends StatelessWidget {
+typedef OyuncuBilgiHaritasi = Map<String, dynamic>;
+
+class LobbyPage extends StatefulWidget {
   final String oyuncuAdi;
   final int yuzIndex;
   final int aksesuarIndex;
   final int renkIndex;
   final bool isFriendMode;
-  final String? gelenOdaKodu; // 🚀 1. YENİ EKLENEN DEĞİŞKEN
+  final RoomMembership? initialRoom;
 
-  // 'const' kelimesini sildik
-  LobbyPage({
+  const LobbyPage({
     super.key,
     required this.oyuncuAdi,
     required this.yuzIndex,
     required this.aksesuarIndex,
     required this.renkIndex,
     this.isFriendMode = false,
-    this.gelenOdaKodu, // 🚀 2. CONSTRUCTOR'A EKLENDİ
+    this.initialRoom,
   });
 
-  bool _otomatikGirisTetiktendi = false; // 🚀 3. ÇOKLU ÇALIŞMAYI ÖNLEYEN KİLİT
+  @override
+  State<LobbyPage> createState() => _LobbyPageState();
+}
 
-// ---------------- BÖLÜM 1 SONU ----------------
+class _LobbyPageState extends State<LobbyPage> {
+  bool _eslesmeSuruyor = false;
+  bool _odaOlusturuluyor = false;
+  late String _mevcutOyuncu;
 
-// ==========================================
-// BÖLÜM 2: UI Yardımcı Widget'ları (Butonlar vb.)
-// ==========================================
-  Widget _buildTurButonu(
-      BuildContext context, int turSayisi, String turAciklamasi) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6.0),
-      child: OutlinedButton(
-        onPressed: () => _eslesmeVeBaslat(context, turSayisi),
-        style: OutlinedButton.styleFrom(
-          side: const BorderSide(color: Colors.purple, width: 1.5),
-          minimumSize: const Size(double.infinity, 50),
-          shape:
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+// ============================================================================
+// BÖLÜM 1 SONU
+// ============================================================================
+
+// ============================================================================
+// BÖLÜM 2: BAŞLANGIÇ (INIT) VE DİNLEYİCİLER
+// ============================================================================
+  @override
+  void initState() {
+    super.initState();
+    _mevcutOyuncu = widget.oyuncuAdi.isEmpty ? "Misafir" : widget.oyuncuAdi;
+
+    final room = widget.initialRoom;
+    if (room != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          _canliOdaLobiEkraniGoster(context, _mevcutOyuncu, room.code);
+        }
+      });
+    }
+
+    GlobalSocialService.instance.start(_mevcutOyuncu);
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+  }
+// ==========================================================================
+// BÖLÜM 2 SONU
+// ==========================================================================
+
+// ============================================================================
+// BÖLÜM 3: ANA ARAYÜZ İNŞASI (BUILD METODU)
+// ============================================================================
+  @override
+  Widget build(BuildContext mainContext) {
+    final l10n = AppLocalizations.of(mainContext)!;
+    final double sWidth = MediaQuery.of(mainContext).size.width;
+
+    String dil = Localizations.localeOf(mainContext).languageCode;
+    if (!['tr', 'en', 'de', 'es'].contains(dil)) dil = 'tr';
+
+    return Scaffold(
+      extendBodyBehindAppBar: true,
+      backgroundColor: const Color(0xFFFAF9FF),
+      floatingActionButton: Container(
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            colors: [Color(0xFFE91E63), Color(0xFF9C27B0), Color(0xFF651FFF)],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+          ),
+          borderRadius: BorderRadius.circular(30),
+          border: Border.all(color: Colors.white, width: 2.5),
+          boxShadow: [
+            BoxShadow(
+                color: Colors.pinkAccent.withValues(alpha: 0.5),
+                blurRadius: 12,
+                offset: const Offset(0, 4)),
+            BoxShadow(
+                color: Colors.deepPurpleAccent.withValues(alpha: 0.5),
+                blurRadius: 12,
+                offset: const Offset(0, 4)),
+          ],
         ),
-        child: Text(
-          "$turSayisi ${AppLocalizations.of(context)!.roundText} ($turAciklamasi)",
-          style: const TextStyle(
-            color: Colors.purple,
-            fontSize: 15,
-            fontWeight: FontWeight.bold,
+        child: FloatingActionButton.extended(
+          onPressed: () => _arkadasPaneliniAc(mainContext),
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          icon: const Icon(Icons.people_alt_rounded,
+              color: Colors.white, size: 24),
+          label: Text(l10n.friendsButton,
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w900,
+                  fontSize: 16,
+                  letterSpacing: 0.5)),
+        ),
+      ),
+      body: SizedBox(
+        width: double.infinity,
+        height: double.infinity,
+        child: SafeArea(
+          bottom: false,
+          child: Stack(
+            children: [
+              Positioned(
+                top: 12,
+                left: 16,
+                child: FutureBuilder<OyuncuBilgiHaritasi>(
+                  future: _oyuncuBilgileriniGetir(_mevcutOyuncu),
+                  builder: (context, snapshot) {
+                    int puan = snapshot.data?['puan'] ?? 0;
+                    int siralama = snapshot.data?['siralama'] ?? 1000;
+                    int toplamYarismaci =
+                        snapshot.data?['toplamYarismaci'] ?? 1000;
+                    if (siralama > toplamYarismaci) {
+                      toplamYarismaci = siralama;
+                    }
+
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text("${l10n.scoreText}: $puan",
+                            style: const TextStyle(
+                                color: Colors.black,
+                                fontWeight: FontWeight.w900,
+                                fontSize: 15)),
+                        const SizedBox(height: 2),
+                        Text("${l10n.rankText}: $siralama/$toplamYarismaci",
+                            style: const TextStyle(
+                                color: Colors.black87,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 13)),
+                      ],
+                    );
+                  },
+                ),
+              ),
+              SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(
+                    horizontal: 20.0, vertical: 10.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    const SizedBox(height: 10),
+                    if (widget.isFriendMode) ...[
+                      Image.asset('assets/baslik_arkadas_$dil.webp',
+                          semanticLabel: l10n.friendRoomTitle,
+                          width: sWidth * 0.90),
+                      const SizedBox(height: 6),
+                      Text(l10n.friendRoomSubtitle(_mevcutOyuncu),
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                              color: Colors.black87,
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 20),
+                      _OzelOyunButonu(
+                        imagePath: 'assets/btn_oda_olustur_$dil.webp',
+                        label: l10n.createRoomButton,
+                        width: sWidth * 0.90,
+                        onTap: () =>
+                            _canliOdaOlustur(mainContext, _mevcutOyuncu),
+                      ),
+                      const SizedBox(height: 10),
+                      _OzelOyunButonu(
+                        imagePath: 'assets/btn_kod_katil_$dil.webp',
+                        label: l10n.joinWithCodeButton,
+                        width: sWidth * 0.90,
+                        onTap: () =>
+                            _odaKoduGirDiyalogu(mainContext, _mevcutOyuncu),
+                      ),
+                    ] else ...[
+                      Image.asset('assets/baslik_turnuva_$dil.webp',
+                          semanticLabel: l10n.tournamentRoundsTitle,
+                          width: sWidth * 0.90),
+                      Text(l10n.tournamentRoundsSubtitle(_mevcutOyuncu),
+                          textAlign: TextAlign.center),
+                      const SizedBox(height: 15),
+                      _OzelOyunButonu(
+                          imagePath: 'assets/btn_1tur_$dil.webp',
+                          label: l10n.quickMatch,
+                          width: sWidth * 0.90,
+                          onTap: () => _eslesmeVeBaslat(mainContext, 1)),
+                      _OzelOyunButonu(
+                          imagePath: 'assets/btn_3tur_$dil.webp',
+                          label: l10n.standardLeague,
+                          width: sWidth * 0.90,
+                          onTap: () => _eslesmeVeBaslat(mainContext, 3)),
+                      _OzelOyunButonu(
+                          imagePath: 'assets/btn_5tur_$dil.webp',
+                          label: l10n.marathonGiants,
+                          width: sWidth * 0.90,
+                          onTap: () => _eslesmeVeBaslat(mainContext, 5)),
+                    ],
+                    const SizedBox(height: 15),
+                    OutlinedButton.icon(
+                      onPressed: () => Navigator.pop(mainContext),
+                      style: OutlinedButton.styleFrom(
+                        side: const BorderSide(color: Colors.black, width: 1.5),
+                        minimumSize: const Size(double.infinity, 45),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(15)),
+                      ),
+                      icon: const Icon(Icons.arrow_back,
+                          color: Colors.black, size: 20),
+                      label: Text(l10n.goBackButton,
+                          style: const TextStyle(
+                              color: Colors.black,
+                              fontSize: 15,
+                              fontWeight: FontWeight.bold)),
+                    ),
+                    if (!kIsWeb) ...[
+                      const SizedBox(height: 15),
+                      Container(
+                        width: 300,
+                        height: 250,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.1),
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(color: Colors.white24)),
+                        child: const ClipRRect(
+                            borderRadius: BorderRadius.all(Radius.circular(16)),
+                            child: MediumRectangleAdWidget()),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
       ),
     );
   }
+// ============================================================================
+// BÖLÜM 3 SONU
+// ============================================================================
 
-// ---------------- BÖLÜM 2 SONU ----------------
+// ============================================================================
+// BÖLÜM 4: ARKADAŞLAR PENCERESİ (SEKMELİ YAPI)
+// ============================================================================
+  Future<void> _arkadasPaneliniAc(BuildContext mainContext) async {
+    final l10n = AppLocalizations.of(mainContext)!;
 
-// ==========================================
-// BÖLÜM 3: Ana Ekran Arayüzü (Build Metodu)
-// ==========================================
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final String mevcutOyuncu = oyuncuAdi.isEmpty ? l10n.defaultPlayerName : oyuncuAdi;
-
-    // 🚀 SİHİRLİ DOKUNUŞ: Linkten kod geldiyse ve henüz işlenmediyse otomatik katıl
-    if (gelenOdaKodu != null && gelenOdaKodu!.isNotEmpty && !_otomatikGirisTetiktendi) {
-      _otomatikGirisTetiktendi = true; // Sistemin sadece bir kere çalışmasını kilitliyoruz
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        _otomatikLinktenOdayaKatil(context, mevcutOyuncu, gelenOdaKodu!);
-      });
-    }
-
-    return Scaffold(
-      backgroundColor: Colors.white,
-      // ... (Kodunuzun geri kalanı tamamen aynı kalacak)
-      body: SafeArea(
-        child: Stack(
-          children: [
-
-            // 🎯 SOL ÜSTTE CANLI DİNAMİK PUAN VE SIRALAMA BİLGİSİ
-            Positioned(
-              top: 12,
-              left: 16,
-              child: FutureBuilder<Map<String, dynamic>>(
-                future: _oyuncuBilgileriniGetir(mevcutOyuncu),
-                builder: (context, snapshot) {
-                  int puan = snapshot.data?['puan'] ?? 0;
-                  int siralama = snapshot.data?['siralama'] ?? 1000;
-                  int toplamYarismaci = snapshot.data?['toplamYarismaci'] ?? 1000;
-
-                  if (siralama > toplamYarismaci) {
-                    toplamYarismaci = siralama;
-                  }
-
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "${l10n.scoreText}: $puan",
-                        style: const TextStyle(
-                          color: Colors.purple,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        "${l10n.rankText}: $siralama/$toplamYarismaci",
-                        style: TextStyle(
-                          color: Colors.purple.shade300,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 13,
-                        ),
-                      ),
-                    ],
-                  );
-                },
-              ),
-            ),
-
-            SingleChildScrollView(
-              padding:
-              const EdgeInsets.symmetric(horizontal: 24.0, vertical: 15.0),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  const SizedBox(height: 10),
-                  Icon(
-                    isFriendMode ? Icons.groups_rounded : Icons.timer,
-                    size: 70,
-                    color: Colors.purple,
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    isFriendMode ? l10n.friendRoomTitle : l10n.tournamentRoundsTitle,
-                    style: const TextStyle(
-                      color: Colors.purple,
-                      fontSize: 22,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 0.5,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    isFriendMode
-                        ? l10n.friendRoomSubtitle(mevcutOyuncu)
-                        : l10n.tournamentRoundsSubtitle(mevcutOyuncu),
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: Colors.black,
-                      fontSize: 14,
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  if (isFriendMode) ...[
-                    ElevatedButton.icon(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.purple,
-                        foregroundColor: Colors.white,
-                        minimumSize: const Size(double.infinity, 50),
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(15)),
-                      ),
-                      icon: const Icon(Icons.add_circle_outline, size: 22),
-                      label: Text(l10n.createRoomButton,
-                          style: const TextStyle(
-                              fontSize: 15, fontWeight: FontWeight.bold)),
-                      onPressed: () => _canliOdaOlustur(context, mevcutOyuncu),
-                    ),
-                    const SizedBox(height: 10),
-                    OutlinedButton.icon(
-                      style: OutlinedButton.styleFrom(
-                        side:
-                        const BorderSide(color: Colors.purple, width: 1.5),
-                        minimumSize: const Size(double.infinity, 50),
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(15)),
-                      ),
-                      icon: const Icon(Icons.login_rounded,
-                          color: Colors.purple, size: 22),
-                      label: Text(l10n.joinWithCodeButton,
-                          style: const TextStyle(
-                              color: Colors.purple,
-                              fontSize: 15,
-                              fontWeight: FontWeight.bold)),
-                      onPressed: () =>
-                          _odaKoduGirDiyalogu(context, mevcutOyuncu),
-                    ),
-                  ] else ...[
-                    _buildTurButonu(context, 1, l10n.quickMatch),
-                    _buildTurButonu(context, 3, l10n.standardLeague),
-                    _buildTurButonu(context, 5, l10n.marathonGiants),
-                  ],
-                  const SizedBox(height: 12),
-                  OutlinedButton.icon(
-                    onPressed: () => Navigator.pop(context),
-                    style: OutlinedButton.styleFrom(
-                      side: BorderSide(color: Colors.grey.shade400, width: 1.2),
-                      minimumSize: const Size(double.infinity, 45),
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(15)),
-                    ),
-                    icon: Icon(Icons.arrow_back,
-                        color: Colors.grey.shade700, size: 18),
-                    label: Text(l10n.goBackButton,
-                        style: const TextStyle(
-                            color: Colors.black,
-                            fontSize: 14,
-                            fontWeight: FontWeight.bold)),
-                  ),
-                  const SizedBox(height: 20),
-                  Container(
-                    width: 300,
-                    height: 250,
-                    alignment: Alignment.center,
+    final davetliler = await showModalBottomSheet<List<String>>(
+      context: mainContext,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (sheetContext) {
+        return Container(
+          height: MediaQuery.of(sheetContext).size.height * 0.85,
+          decoration: BoxDecoration(
+            color: const Color(0xFFFAF9FF),
+            borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(35), topRight: Radius.circular(35)),
+            boxShadow: [
+              BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.2),
+                  blurRadius: 20,
+                  offset: const Offset(0, -5))
+            ],
+            border: Border.all(color: Colors.purple.shade100, width: 2),
+          ),
+          child: DefaultTabController(
+            length: 3,
+            initialIndex: 0,
+            child: Column(
+              children: [
+                const SizedBox(height: 12),
+                Container(
+                    width: 60,
+                    height: 6,
                     decoration: BoxDecoration(
-                      color: Colors.grey.shade50,
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: Colors.purple.shade100),
-                    ),
-                    child: const ClipRRect(
-                      borderRadius: BorderRadius.all(Radius.circular(16)),
-                      child: MediumRectangleAdWidget(),
-                    ),
+                        gradient: const LinearGradient(
+                            colors: [Color(0xFFE91E63), Color(0xFF9C27B0)]),
+                        borderRadius: BorderRadius.circular(10))),
+                const SizedBox(height: 10),
+                TabBar(
+                  indicatorColor: Colors.purple,
+                  indicatorWeight: 4,
+                  labelColor: const Color(0xFF310062),
+                  unselectedLabelColor: Colors.grey.shade400,
+                  labelStyle: const TextStyle(
+                      fontWeight: FontWeight.w900, fontSize: 13),
+                  tabs: [
+                    Tab(
+                        icon: const Icon(Icons.people_alt_rounded),
+                        text: l10n.tabMyList),
+                    Tab(
+                        icon: const Icon(Icons.person_add_alt_1_rounded),
+                        text: l10n.tabRequests),
+                    Tab(
+                        icon: const Icon(Icons.search_rounded),
+                        text: l10n.tabSearch),
+                  ],
+                ),
+                Expanded(
+                  child: TabBarView(
+                    children: [
+                      OnlineFriendInvitePicker(
+                        player: _mevcutOyuncu,
+                        accent: Colors.purple,
+                        onInvite: (recipients) => Navigator.pop(sheetContext, recipients),
+                      ),
+                      _IsteklerSekmesi(mevcutOyuncu: _mevcutOyuncu),
+                      _KullaniciAraSekmesi(mevcutOyuncu: _mevcutOyuncu),
+                    ],
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
+    if (!mainContext.mounted || davetliler == null) return;
+    await _canliOdaOlustur(mainContext, _mevcutOyuncu, davetliler: davetliler);
   }
 
-// ---------------- BÖLÜM 3 SONU ----------------
+// ============================================================================
+// BÖLÜM 4 SONU
+// ============================================================================
 
-// ==========================================
-// BÖLÜM 4: Oyuncu Bilgilerini ve Sıralamayı Çekme Motoru
-// ==========================================
-  Future<Map<String, dynamic>> _oyuncuBilgileriniGetir(String oyuncuAdi) async {
-    int dbSkor = await DatabaseHelper.instance.getOyuncuSkor();
-    Map<String, int> hizliVeri =
-    await DatabaseHelper.instance.getHizliSiralamaVeToplamOyuncu(dbSkor);
-
+// ============================================================================
+// BÖLÜM 5: OYUN LOBİSİ VE VERİTABANI İŞLEMLERİ (MANTIK)
+// ============================================================================
+  Future<OyuncuBilgiHaritasi> _oyuncuBilgileriniGetir(String oyuncuAdi) async {
+    int dbSkor = await DatabaseHelper.instance.getOyuncuSkor(oyuncuAdi: oyuncuAdi);
+    Map<String, int> hizliVeri = await DatabaseHelper.instance
+        .getHizliSiralamaVeToplamOyuncu(dbSkor);
     return {
       'puan': dbSkor,
       'siralama': hizliVeri['sira'] ?? 1000,
-      'toplamYarismaci': hizliVeri['toplam'] ?? 1000,
+      'toplamYarismaci': hizliVeri['toplam'] ?? 1000
     };
   }
 
-// ---------------- BÖLÜM 4 SONU ----------------
-  // ==========================================
-// BÖLÜM 4.5: ÇOK DİLLİ ALFABE SİSTEMİ 🌍
-// ==========================================
   List<String> _getAlfabe(String lang) {
-    if (lang == 'en') return ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"];
-    if (lang == 'de') return ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "Ä", "Ö", "Ü"];
-    if (lang == 'es') return ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "Ñ"];
+    if (lang == 'en') {
+      return ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"];
+    }
+    if (lang == 'de') {
+      return ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "Ä", "Ö", "Ü"];
+    }
+    if (lang == 'es') {
+      return ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "Ñ"];
+    }
     return ["A", "B", "C", "Ç", "D", "E", "F", "G", "H", "I", "İ", "J", "K", "L", "M", "N", "O", "Ö", "P", "R", "S", "Ş", "T", "U", "Ü", "V", "Y", "Z"];
   }
 
-// ==========================================
-// ==========================================
-// BÖLÜM 5: Arkadaş Odası Kurulumu ve Diyalogları
-// ==========================================
+// ============================================================================
+// ALT BÖLÜM 5.1: HIZLANDIRILMIŞ ODA OLUŞTURMA VE ANLIK YÜKLEME GÖSTERGESİ
+// ============================================================================
+
   Future<void> _canliOdaOlustur(
-      BuildContext context, String mevcutOyuncu) async {
-    final String kod =
-    (1000 + (DateTime.now().millisecondsSinceEpoch % 8999)).toString();
+    BuildContext mainContext,
+    String mevcutOyuncu, {
+    List<String> davetliler = const [],
+  }) async {
+    // Çift tıklama kilidi
+    if (_odaOlusturuluyor) return;
+    _odaOlusturuluyor = true;
 
-    String lang = appLocale.value.languageCode; // 🚀 ODAYI KURANIN DİLİ
+    // Basıldığı salisede açılan yükleniyor kutusu
+    showDialog(
+      context: mainContext,
+      barrierDismissible: false,
+      builder: (_) => PopScope(
+        canPop: false,
+        child: Center(
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 20),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(22),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.purple.withValues(alpha: 0.25),
+                  blurRadius: 18,
+                  offset: const Offset(0, 6),
+                ),
+              ],
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const SizedBox(
+                  width: 26,
+                  height: 26,
+                  child: CircularProgressIndicator(
+                    color: Color(0xFF8736DB),
+                    strokeWidth: 3.2,
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Text(
+                  GameUiText.of(mainContext).language.text(
+                    'Oda hazırlanıyor…', 'Preparing the room…',
+                    'Der Raum wird vorbereitet …', 'Preparando la sala…',
+                  ),
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w900,
+                    color: Color(0xFF310062),
+                    decoration: TextDecoration.none,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
 
-    await FirebaseFirestore.instance.collection('odalar').doc(kod).set({
-      'odaKodu': kod,
-      'kurucu': mevcutOyuncu,
-      'oyuncular': [mevcutOyuncu],
-      'aktifOyuncular': [mevcutOyuncu],
-      'durum': 'BEKLENIYOR',
-      'odaDili': lang, // 🚀 ODA DİLİ FİREBASE'E KAYDEDİLİYOR
-      'olusturulmaTarihi': FieldValue.serverTimestamp(),
-    });
-
-    if (context.mounted) {
-      _canliOdaLobiEkraniGoster(context, mevcutOyuncu, kod, isHost: true);
+    try {
+      final kod = await MultiplayerRooms.create(
+        host: mevcutOyuncu,
+        gameType: isimSehirGame,
+        language: appLocale.value.languageCode,
+        invitees: davetliler,
+      );
+      if (mainContext.mounted) {
+        Navigator.of(mainContext, rootNavigator: true).pop();
+        if (davetliler.isNotEmpty) {
+          ScaffoldMessenger.of(mainContext).showSnackBar(SnackBar(
+            content: Text(GameUiText.of(mainContext).language.text(
+              '${davetliler.length} arkadaşına davet gönderildi.',
+              'Invitations sent to ${davetliler.length} friends.',
+              'Einladungen an ${davetliler.length} Freunde gesendet.',
+              'Se enviaron invitaciones a ${davetliler.length} amigos.',
+            )),
+            backgroundColor: Colors.green,
+          ));
+        }
+        _canliOdaLobiEkraniGoster(mainContext, mevcutOyuncu, kod);
+      }
+    } catch (e) {
+      if (mainContext.mounted) {
+        Navigator.of(mainContext, rootNavigator: true).pop();
+        ScaffoldMessenger.of(mainContext).showSnackBar(
+          SnackBar(content: Text(e is RoomException ? e.message : GameUiText.of(mainContext).createRoomFailed)),
+        );
+      }
+    } finally {
+      _odaOlusturuluyor = false;
     }
   }
+// ============================================================================
+// ALT BÖLÜM 5.1 SONU
+// ============================================================================
+
+// ============================================================================
+// ALT BÖLÜM 5.2: WHATSAPP VE GENEL PAYLAŞIM DAVETİ
+// ============================================================================
+  String _odaDavetMetni(BuildContext context, String kod) {
+    final l10n = AppLocalizations.of(context)!;
+    return roomInviteMessage(
+      '${l10n.inviteTitle}\n\n'
+      '${l10n.inviteBody}\n'
+      '${l10n.inviteRoomCode} $kod\n\n'
+      '${l10n.inviteLink}',
+      kod,
+    );
+  }
+
+  Future<void> _genelOdaPaylasimi(BuildContext context, String kod) {
+    return shareRoomInvite(context, _odaDavetMetni(context, kod),
+        subject: AppLocalizations.of(context)!.inviteTitle);
+  }
+
+  Future<void> _whatsappIleOdaPaylas(BuildContext context, String kod) {
+    return shareRoomInviteOnWhatsApp(context, _odaDavetMetni(context, kod));
+  }
+// ============================================================================
+// ALT BÖLÜM 5.2 SONU
+// ============================================================================
 
   void _canliOdaLobiEkraniGoster(
-      BuildContext context, String mevcutOyuncu, String kod,
-      {required bool isHost}) {
-    final l10n = AppLocalizations.of(context)!;
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) {
-        return StreamBuilder<DocumentSnapshot>(
-          stream: FirebaseFirestore.instance
-              .collection('odalar')
-              .doc(kod)
-              .snapshots(),
-          builder: (context, snapshot) {
-            if (!snapshot.hasData || !snapshot.data!.exists) {
-              return AlertDialog(content: Text(l10n.roomClosedOrNotFound));
-            }
+      BuildContext mainContext, String mevcutOyuncu, String kod) {
+    final l10n = AppLocalizations.of(mainContext)!;
+    bool oyunaGecildi = false;
 
-            var odaData = snapshot.data!.data() as Map<String, dynamic>;
+    final roomRef = FirebaseFirestore.instance.collection('odalar').doc(kod);
+    final presence = RoomPresence(roomRef, mevcutOyuncu);
+    showDialog<void>(
+      context: mainContext,
+      barrierDismissible: false,
+      builder: (dialogContext) {
+        return StreamBuilder<DocumentSnapshot>(
+          stream: roomRef.snapshots(),
+          builder: (streamContext, snapshot) {
+            if (snapshot.hasError) {
+              return AlertDialog(
+                content: Text(l10n.connectionError),
+                actions: [TextButton(
+                  onPressed: () => Navigator.pop(dialogContext),
+                  child: Text(l10n.leaveButton),
+                )],
+              );
+            }
+            if (!snapshot.hasData) {
+              return const Center(
+                child: CircularProgressIndicator(color: Colors.purple),
+              );
+            }
+            if (!snapshot.data!.exists) {
+              return AlertDialog(
+                backgroundColor: const Color(0xFFFAF9FF),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(24)),
+                content: Text(l10n.roomClosedOrNotFound,
+                    style: const TextStyle(fontWeight: FontWeight.bold)),
+                actions: [TextButton(
+                  onPressed: () => Navigator.pop(dialogContext),
+                  child: Text(l10n.leaveButton),
+                )],
+              );
+            }
+            final odaData = snapshot.data!.data() as Map<String, dynamic>;
+            presence.updateParticipants(MultiplayerRooms.activePlayers(odaData));
             List<dynamic> oyuncular = odaData['oyuncular'] ?? [];
             String durum = odaData['durum'] ?? 'BEKLENIYOR';
+            final isHost = odaData['kurucu'] == mevcutOyuncu;
 
-            if (durum == 'BASLADI' && !isHost) {
+            if (durum == 'BASLADI' && oyuncular.contains(mevcutOyuncu) && !oyunaGecildi) {
+              oyunaGecildi = true;
               String gelenHarf = odaData['secilenHarf'] ?? "A";
 
               WidgetsBinding.instance.addPostFrameCallback((_) {
-                Navigator.pop(context);
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => GamePage(
-                      oyuncuAdi: mevcutOyuncu,
-                      rakipAdi:
-                      oyuncular.where((p) => p != mevcutOyuncu).join(", "),
-                      yuzIndex: yuzIndex,
-                      aksesuarIndex: aksesuarIndex,
-                      renkIndex: renkIndex,
-                      mevcutTur: 1,
-                      toplamTurSayisi: 3,
-                      oyuncuKumulatifSkor: 0,
-                      rakip1KumulatifSkor: 0,
-                      secilenHarf: gelenHarf,
-                      odaKodu: kod,
+                if (dialogContext.mounted) Navigator.pop(dialogContext);
+                if (context.mounted) {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => GamePage(
+                        oyuncuAdi: mevcutOyuncu,
+                        rakipAdi: oyuncular
+                            .map((p) => p.toString().trim())
+                            .where((p) =>
+                        p.isNotEmpty && p != mevcutOyuncu.trim())
+                            .join(", "),
+                        yuzIndex: widget.yuzIndex,
+                        aksesuarIndex: widget.aksesuarIndex,
+                        renkIndex: widget.renkIndex,
+                        mevcutTur: 1,
+                        toplamTurSayisi: (odaData['toplamTurSayisi'] as num?)?.toInt() ?? 3,
+                        oyuncuKumulatifSkor: 0,
+                        rakip1KumulatifSkor: 0,
+                        secilenHarf: gelenHarf,
+                        odaKodu: kod,
+                      ),
                     ),
-                  ),
-                );
+                  );
+                }
               });
             }
 
             return AlertDialog(
+              backgroundColor: const Color(0xFFFAF9FF),
               insetPadding:
               const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24.0),
               shape: RoundedRectangleBorder(
@@ -354,18 +599,26 @@ class LobbyPage extends StatelessWidget {
               title: Column(
                 children: [
                   Text("🎮 ${l10n.gameRoom}",
-                      style:
-                      const TextStyle(fontWeight: FontWeight.bold, fontSize: 22)),
+                      style: const TextStyle(
+                          fontWeight: FontWeight.w900,
+                          fontSize: 24,
+                          color: Color(0xFF310062))),
                   const SizedBox(height: 14),
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 16, vertical: 10),
+                        horizontal: 16, vertical: 12),
                     decoration: BoxDecoration(
-                      color: Colors.purple.shade50,
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: Colors.purple.shade200),
-                    ),
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(20),
+                        border:
+                        Border.all(color: Colors.purple.shade200, width: 2),
+                        boxShadow: [
+                          BoxShadow(
+                              color: Colors.purple.shade100,
+                              blurRadius: 10,
+                              offset: const Offset(0, 4))
+                        ]),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -374,94 +627,107 @@ class LobbyPage extends StatelessWidget {
                           children: [
                             Text(l10n.roomCode,
                                 style: const TextStyle(
-                                    fontSize: 10,
+                                    fontSize: 11,
                                     color: Colors.grey,
-                                    fontWeight: FontWeight.bold)),
+                                    fontWeight: FontWeight.bold,
+                                    letterSpacing: 1)),
                             Text(kod,
                                 style: const TextStyle(
                                     color: Colors.purple,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 26)),
+                                    fontWeight: FontWeight.w900,
+                                    fontSize: 28,
+                                    letterSpacing: 2)),
                           ],
                         ),
-                        ElevatedButton.icon(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.purple.shade100,
-                            foregroundColor: Colors.purple,
-                            elevation: 0,
-                            shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12)),
+                        Container(
+                          decoration: BoxDecoration(
+                              gradient: const LinearGradient(colors: [
+                                Color(0xFFE040FB),
+                                Color(0xFF9C27B0)
+                              ]),
+                              borderRadius: BorderRadius.circular(14),
+                              boxShadow: [
+                                BoxShadow(
+                                    color: Colors.purple.shade200,
+                                    blurRadius: 6,
+                                    offset: const Offset(0, 2))
+                              ]),
+                          child: ElevatedButton.icon(
+                            style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.transparent,
+                                shadowColor: Colors.transparent,
+                                elevation: 0,
+                                shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(14))),
+                            icon: const Icon(Icons.copy_rounded,
+                                size: 18, color: Colors.white),
+                            label: Text(l10n.copyButton,
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.w900,
+                                    color: Colors.white)),
+                            onPressed: () {
+                              Clipboard.setData(ClipboardData(text: kod));
+                              ScaffoldMessenger.of(mainContext).showSnackBar(
+                                  SnackBar(
+                                      content: Text(l10n.roomCodeCopied),
+                                      duration: const Duration(seconds: 1),
+                                      backgroundColor: Colors.purple));
+                            },
                           ),
-                          icon: const Icon(Icons.copy, size: 18),
-                          label: Text(l10n.copyButton,
-                              style: const TextStyle(fontWeight: FontWeight.bold)),
-                          onPressed: () {
-                            Clipboard.setData(ClipboardData(text: kod));
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                  content: Text(l10n.roomCodeCopied),
-                                  duration: const Duration(seconds: 1)),
-                            );
-                          },
                         ),
                       ],
                     ),
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 15),
                   InkWell(
-                    onTap: () {
-                      // l10n değişkeniniz zaten bu fonksiyonun en başında tanımlanmış,
-                      // o yüzden doğrudan kullanabiliyoruz.
-
-                      // GÜNCELLENMİŞ DAVET MESAJI
-                      String davetMesaji = "${l10n.inviteTitle}\n\n"
-                          "${l10n.inviteBody}\n"
-                          "${l10n.inviteRoomCode} $kod\n\n"
-                          "${l10n.inviteLink}\n"
-                          "https://www.isimsehiroyunu.com/join?code=$kod"; // 🚀 Domain değiştirildi
-                      Share.share(davetMesaji,
-                          subject: l10n.inviteTitle); // subject kısmı e-posta ile paylaşımlarda başlık olur
-                    },
-
-                    borderRadius: BorderRadius.circular(16),
+                    onTap: () => _whatsappIleOdaPaylas(mainContext, kod),
+                    borderRadius: BorderRadius.circular(20),
                     child: Container(
                       width: double.infinity,
-                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      padding: const EdgeInsets.symmetric(vertical: 14),
                       decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                            colors: [Colors.purple, Colors.purple.shade700]),
-                        borderRadius: BorderRadius.circular(16),
-                        boxShadow: [
-                          BoxShadow(
-                              color: Colors.purple.withOpacity(0.3),
-                              blurRadius: 8,
-                              offset: const Offset(0, 3)),
-                        ],
-                      ),
+                          gradient: const LinearGradient(
+                              colors: [Color(0xFF9C27B0), Color(0xFFE91E63)]),
+                          borderRadius: BorderRadius.circular(20),
+                          boxShadow: [
+                            BoxShadow(
+                                color: Colors.pink.withValues(alpha: 0.4),
+                                blurRadius: 10,
+                                offset: const Offset(0, 4))
+                          ]),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Icon(Icons.share_rounded,
-                              color: Colors.white, size: 20),
+                          const Icon(Icons.chat_rounded,
+                              color: Colors.white, size: 22),
                           const SizedBox(width: 8),
-                          Text("${l10n.inviteFriend} 🚀",
+                          Text(GameUiText.of(dialogContext).inviteWhatsApp,
                               style: const TextStyle(
                                   color: Colors.white,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 15)),
+                                  fontWeight: FontWeight.w900,
+                                  fontSize: 16,
+                                  letterSpacing: 0.5)),
                         ],
                       ),
                     ),
                   ),
+                  const SizedBox(height: 8),
+                  TextButton.icon(
+                    onPressed: () => _genelOdaPaylasimi(mainContext, kod),
+                    icon: const Icon(Icons.share_rounded, size: 18),
+                    label: Text(l10n.inviteFriend),
+                  ),
                 ],
               ),
               content: SizedBox(
-                width: MediaQuery.of(context).size.width,
+                width: MediaQuery.of(mainContext).size.width,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text("${l10n.joinedPlayers} (${oyuncular.length}/10):",
-                        style: const TextStyle(fontWeight: FontWeight.w600)),
+                        style: const TextStyle(
+                            fontWeight: FontWeight.w900,
+                            color: Colors.black87)),
                     const SizedBox(height: 12),
                     Flexible(
                       child: SingleChildScrollView(
@@ -470,21 +736,26 @@ class LobbyPage extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: oyuncular
                               .map((p) => Card(
+                            elevation: 2,
+                            shadowColor: Colors.purple.shade100,
                             shape: RoundedRectangleBorder(
                                 borderRadius:
-                                BorderRadius.circular(12)),
+                                BorderRadius.circular(16)),
                             child: ListTile(
                               dense: true,
-                              leading: const Icon(Icons.person,
-                                  color: Colors.purple),
+                              leading: const CircleAvatar(
+                                  backgroundColor: Color(0xFFE1BEE7),
+                                  child: Icon(Icons.person_rounded,
+                                      color: Colors.purple)),
                               title: Text(p.toString(),
                                   style: const TextStyle(
-                                      fontWeight: FontWeight.bold)),
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 15)),
                               trailing: p == mevcutOyuncu
                                   ? Text(l10n.youText,
                                   style: const TextStyle(
-                                      color: Colors.blue,
-                                      fontWeight: FontWeight.bold))
+                                      color: Colors.blueAccent,
+                                      fontWeight: FontWeight.w900))
                                   : null,
                             ),
                           ))
@@ -498,374 +769,328 @@ class LobbyPage extends StatelessWidget {
               actions: [
                 TextButton(
                   onPressed: () async {
-                    await FirebaseFirestore.instance
-                        .collection('odalar')
-                        .doc(kod)
-                        .update({
-                      'oyuncular': FieldValue.arrayRemove([mevcutOyuncu]),
-                      'aktifOyuncular': FieldValue.arrayRemove([mevcutOyuncu])
-                    });
-                    if (context.mounted) Navigator.pop(context);
-                  },
-                  child:
-                  Text(l10n.leaveButton, style: const TextStyle(color: Colors.red)),
-                ),
-                if (isHost)
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.purple,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12)),
-                    ),
-                    onPressed: oyuncular.length >= 2
-                        ? () async {
-
-                      // 🚀 SABİT TÜRKÇE ALFABE SİLİNDİ, DİNAMİK ALFABE GELDİ!
-                      String lang = appLocale.value.languageCode;
-                      List<String> harfler = _getAlfabe(lang);
-
-                      harfler.shuffle();
-                      String ortakHarf = harfler.first;
-
-                      await FirebaseFirestore.instance
-                          .collection('odalar')
-                          .doc(kod)
-                          .update({
-                        'durum': 'BASLADI',
-                        'secilenHarf': ortakHarf,
-                      });
-
-                      if (context.mounted) {
-                        Navigator.pop(context);
-                        await Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => GamePage(
-                              oyuncuAdi: mevcutOyuncu,
-                              rakipAdi: oyuncular
-                                  .where((p) => p != mevcutOyuncu)
-                                  .join(", "),
-                              yuzIndex: yuzIndex,
-                              aksesuarIndex: aksesuarIndex,
-                              renkIndex: renkIndex,
-                              mevcutTur: 1,
-                              toplamTurSayisi: 3,
-                              oyuncuKumulatifSkor: 0,
-                              rakip1KumulatifSkor: 0,
-                              secilenHarf: ortakHarf,
-                              odaKodu: kod,
-                            ),
-                          ),
+                    try {
+                      await MultiplayerRooms.leaveWaiting(kod, mevcutOyuncu);
+                      if (dialogContext.mounted) Navigator.pop(dialogContext);
+                    } catch (e) {
+                      if (mainContext.mounted) {
+                        ScaffoldMessenger.of(mainContext).showSnackBar(
+                          SnackBar(content: Text(e is RoomException ? e.message : GameUiText.of(mainContext).leaveFailed)),
                         );
                       }
                     }
-                        : null,
-                    child: Text("${l10n.startGameButton} (${oyuncular.length})",
-                        style: const TextStyle(color: Colors.white)),
+                  },
+                  child: Text(l10n.leaveButton,
+                      style: const TextStyle(
+                          color: Colors.redAccent,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16)),
+                ),
+                if (isHost)
+                  Container(
+                    decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                            colors: [Color(0xFF00E676), Color(0xFF00B0FF)]),
+                        borderRadius: BorderRadius.circular(16),
+                        boxShadow: [
+                          BoxShadow(
+                              color: Colors.blueAccent.withValues(alpha: 0.3),
+                              blurRadius: 8,
+                              offset: const Offset(0, 3))
+                        ]),
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.transparent,
+                          shadowColor: Colors.transparent,
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16)),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 20, vertical: 10)),
+                      onPressed: oyuncular.length >= 2
+                          ? () async {
+                        if (!await waitForAdBreak(dialogContext)) return;
+                        String lang = appLocale.value.languageCode;
+                        List<String> harfler = _getAlfabe(lang);
+                        harfler.shuffle();
+                        String ortakHarf = harfler.first;
+                        try {
+                          await MultiplayerRooms.start(kod, mevcutOyuncu, letter: ortakHarf);
+                        } catch (e) {
+                          if (mainContext.mounted) {
+                            ScaffoldMessenger.of(mainContext).showSnackBar(
+                              SnackBar(content: Text(e is RoomException ? e.message : GameUiText.of(mainContext).startFailed)),
+                            );
+                          }
+                        }
+                      }
+                          : null,
+                      child: Text(
+                          "${l10n.startGameButton} (${oyuncular.length})",
+                          style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w900,
+                              fontSize: 15)),
+                    ),
                   ),
               ],
             );
           },
         );
       },
-    );
+    ).whenComplete(presence.dispose);
   }
 
-  void _odaKoduGirDiyalogu(BuildContext context, String mevcutOyuncu) {
-    final l10n = AppLocalizations.of(context)!;
+  void _odaKoduGirDiyalogu(BuildContext mainContext, String mevcutOyuncu) {
+    final l10n = AppLocalizations.of(mainContext)!;
     final TextEditingController controller = TextEditingController();
+    bool katiliyor = false;
+
     showDialog(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          shape:
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          title: Text(l10n.enterRoomCode),
-          content: TextField(
-            controller: controller,
-            keyboardType: TextInputType.number,
-            maxLength: 4,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-            decoration: const InputDecoration(
-                hintText: "", border: OutlineInputBorder()),
-          ),
-          actions: [
-            TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: Text(l10n.cancelButton)),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(backgroundColor: Colors.purple),
-              onPressed: () async {
-                String kod = controller.text.trim();
-                if (kod.isNotEmpty) {
-                  var doc = await FirebaseFirestore.instance
-                      .collection('odalar')
-                      .doc(kod)
-                      .get();
-                  if (doc.exists) {
-
-                    // 🚀 DİL KİLİDİ KONTROLÜ BAŞLIYOR 🚀
-                    String odaDili = doc.data()?['odaDili'] ?? 'tr';
-                    String benimDilim = appLocale.value.languageCode;
-
-                    if (odaDili != benimDilim) {
-                      if (context.mounted) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text("Oda ($odaDili) dilinde kurulmuş. Oynamak için cihaz oyun dilinizi değiştirmelisiniz! / Room is in ($odaDili)."),
-                            backgroundColor: Colors.red,
-                            duration: const Duration(seconds: 4),
-                          ),
-                        );
-                      }
-                      return; // GİRİŞİ YASAKLA!
-                    }
-                    // ---------------------------------
-
-                    List<dynamic> odadakiOyuncular =
-                        doc.data()?['oyuncular'] ?? [];
-                    if (odadakiOyuncular.length >= 10) {
-                      if (context.mounted) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                              content: Text(l10n.roomFullError),
-                              backgroundColor: Colors.red),
-                        );
-                      }
-                      return;
-                    }
-
-                    await FirebaseFirestore.instance
-                        .collection('odalar')
-                        .doc(kod)
-                        .update({
-                      'oyuncular': FieldValue.arrayUnion([mevcutOyuncu]),
-                      'aktifOyuncular': FieldValue.arrayUnion([mevcutOyuncu])
-                    });
-
-                    if (context.mounted) {
-                      Navigator.pop(context);
-                      _canliOdaLobiEkraniGoster(context, mevcutOyuncu, kod,
-                          isHost: false);
-                    }
-                  } else {
-                    if (context.mounted) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                            content: Text(l10n.roomNotFoundError),
-                            backgroundColor: Colors.red),
-                      );
-                    }
-                  }
-                }
-              },
-              child: Text(l10n.joinButton, style: const TextStyle(color: Colors.white)),
+      context: mainContext,
+      builder: (dialogContext) {
+        return StatefulBuilder(
+          builder: (ctx, setDialogState) => AlertDialog(
+            backgroundColor: const Color(0xFFFAF9FF),
+            shape:
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+            title: Text(l10n.enterRoomCode,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                    fontWeight: FontWeight.w900,
+                    color: Color(0xFF310062),
+                    fontSize: 22)),
+            content: TextField(
+              controller: controller,
+              keyboardType: TextInputType.number,
+              maxLength: 4,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.w900,
+                  color: Colors.purple,
+                  letterSpacing: 10),
+              decoration: InputDecoration(
+                  filled: true,
+                  fillColor: Colors.white,
+                  counterText: "",
+                  hintText: GameUiText.of(dialogContext).language.text('KOD', 'CODE', 'CODE', 'CÓDIGO'),
+                  hintStyle:
+                  TextStyle(color: Colors.purple.shade100, letterSpacing: 5),
+                  contentPadding:
+                  const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
+                  enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(20),
+                      borderSide:
+                      BorderSide(color: Colors.purple.shade300, width: 2.5)),
+                  focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(20),
+                      borderSide: const BorderSide(
+                          color: Colors.purpleAccent, width: 3.5))),
             ),
-          ],
+            actionsAlignment: MainAxisAlignment.spaceEvenly,
+            actions: [
+              TextButton(
+                  onPressed:
+                  katiliyor ? null : () => Navigator.pop(dialogContext),
+                  child: Text(l10n.cancelButton,
+                      style: const TextStyle(
+                          color: Colors.black54,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16))),
+              Container(
+                decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                        colors: [Color(0xFF9C27B0), Color(0xFFE91E63)]),
+                    borderRadius: BorderRadius.circular(20),
+                    boxShadow: [
+                      BoxShadow(
+                          color: Colors.pinkAccent.withValues(alpha: 0.4),
+                          blurRadius: 8,
+                          offset: const Offset(0, 3))
+                    ]),
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.transparent,
+                      shadowColor: Colors.transparent,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(20)),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 24, vertical: 12)),
+                  onPressed: katiliyor
+                      ? null
+                      : () async {
+                    String kod = controller.text.trim();
+                    if (kod.isEmpty) return;
+                    if (!await waitForAdBreak(dialogContext) || !dialogContext.mounted) return;
+                    setDialogState(() => katiliyor = true);
+                    try {
+                      final room = await MultiplayerRooms.join(
+                        code: kod,
+                        player: mevcutOyuncu,
+                        language: appLocale.value.languageCode,
+                        expectedGame: isimSehirGame,
+                      );
+                      if (dialogContext.mounted) Navigator.pop(dialogContext);
+                      if (mainContext.mounted) {
+                        _canliOdaLobiEkraniGoster(mainContext, mevcutOyuncu, room.code);
+                      }
+                    } catch (e) {
+                      if (ctx.mounted) setDialogState(() => katiliyor = false);
+                      if (mainContext.mounted) {
+                        ScaffoldMessenger.of(mainContext).showSnackBar(
+                          SnackBar(content: Text(e is RoomException
+                              ? e.message : l10n.serverConnectionError)),
+                        );
+                      }
+                    }
+                  },
+                  child: katiliyor
+                      ? const SizedBox(
+                    width: 20,
+                    height: 20,
+                    child: CircularProgressIndicator(
+                      color: Colors.white,
+                      strokeWidth: 2.5,
+                    ),
+                  )
+                      : Text(l10n.joinButton,
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w900,
+                          fontSize: 16)),
+                ),
+              ),
+            ],
+          ),
         );
       },
     );
   }
 
-  // 🚀 YENİ: Arayüze dokunmadan arka planda odaya sokan motor
-  Future<void> _otomatikLinktenOdayaKatil(BuildContext context, String mevcutOyuncu, String kod) async {
-    // Kullanıcıya bağlandığını hissettirelim
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text("Odaya bağlanılıyor: $kod..."), backgroundColor: Colors.orange, duration: const Duration(seconds: 2)),
-    );
 
-    var doc = await FirebaseFirestore.instance.collection('odalar').doc(kod).get();
-
-    if (doc.exists) {
-      String odaDili = doc.data()?['odaDili'] ?? 'tr';
-      String benimDilim = appLocale.value.languageCode;
-
-      if (odaDili != benimDilim) {
-        if (context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text("Oda ($odaDili) dilinde. Oyun dilinizi değiştirmelisiniz!"), backgroundColor: Colors.red),
-          );
-        }
-        return; // Diller uyuşmuyorsa kes
-      }
-
-      List<dynamic> odadakiOyuncular = doc.data()?['oyuncular'] ?? [];
-      if (odadakiOyuncular.length >= 10) return; // Oda doluysa kes
-
-      // Başarılıysa Firebase'e oyuncuyu ekle
-      await FirebaseFirestore.instance.collection('odalar').doc(kod).update({
-        'oyuncular': FieldValue.arrayUnion([mevcutOyuncu]),
-        'aktifOyuncular': FieldValue.arrayUnion([mevcutOyuncu])
-      });
-
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).hideCurrentSnackBar();
-        // Sizin yazdığınız bekleme ekranı popup'ını doğrudan aç
-        _canliOdaLobiEkraniGoster(context, mevcutOyuncu, kod, isHost: false);
-      }
-    } else {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Oda bulunamadı veya süresi dolmuş!"), backgroundColor: Colors.red),
-        );
-      }
-    }
-  }
-
-// ---------------- BÖLÜM 5 SONU ----------------
-
-// ==========================================
-// BÖLÜM 6: Rastgele Eşleştirme Motoru ve Oyuna Geçiş
-// ==========================================
-  void _eslesmeVeBaslat(BuildContext context, int turSayisi) {
-    final l10n = AppLocalizations.of(context)!;
-    int kalanSaniye = 5;
-    bool rakipBulundu = false;
-    String secilenRakip = "";
-    String ortakHarf = "A";
-    Timer? timer;
-    StreamSubscription? odaDinleyici;
-    String ben = oyuncuAdi.isEmpty ? l10n.defaultPlayerName : oyuncuAdi;
-    String aktifOdaId = "";
-    bool islemBasladi = false;
-
-    showDialog(
-      context: context,
+  Future<void> _eslesmeVeBaslat(BuildContext mainContext, int turSayisi) async {
+    if (_eslesmeSuruyor) return;
+    if (!await waitForAdBreak(mainContext) || !mainContext.mounted || _eslesmeSuruyor) return;
+    _eslesmeSuruyor = true;
+    final l10n = AppLocalizations.of(mainContext)!;
+    final countdown = ValueNotifier(3);
+    BuildContext? dialogContext;
+    final popup = showDialog<void>(
+      context: mainContext,
       barrierDismissible: false,
-      builder: (dialogContext) {
+      builder: (dialog) {
+        dialogContext = dialog;
         return PopScope(
           canPop: false,
-          child: StatefulBuilder(
-            builder: (innerContext, setDialogState) {
-              if (!islemBasladi) {
-                islemBasladi = true;
-
-                _rastgeleEslesmeOdasinaGir(ben, turSayisi).then((sonuc) async {
-                  if (sonuc.containsKey('error')) {
-                    if (dialogContext.mounted) Navigator.pop(dialogContext);
-                    return;
-                  }
-
-                  aktifOdaId = sonuc['docId'];
-                  bool odayaKatildi = sonuc['joined'];
-
-                  if (odayaKatildi) {
-                    rakipBulundu = true;
-                    secilenRakip = sonuc['rakip'];
-                    ortakHarf = sonuc['harf'];
-
-                    if (dialogContext.mounted) Navigator.pop(dialogContext);
-                    if (context.mounted) {
-                      _oyunaGit(context, ben, secilenRakip, turSayisi,
-                          aktifOdaId, ortakHarf);
-                    }
-                    return;
-                  }
-
-                  odaDinleyici = FirebaseFirestore.instance
-                      .collection('odalar')
-                      .doc(aktifOdaId)
-                      .snapshots()
-                      .listen((doc) {
-                    if (doc.exists && doc.data()?['durum'] == 'BASLADI') {
-                      List<dynamic> oyuncular = doc.data()?['oyuncular'] ?? [];
-                      if (oyuncular.length >= 2) {
-                        rakipBulundu = true;
-                        secilenRakip = oyuncular
-                            .firstWhere((p) => p != ben,
-                            orElse: () => "GizemliOyuncu")
-                            .toString();
-                        ortakHarf = doc.data()?['secilenHarf'] ?? "A";
-
-                        timer?.cancel();
-                        odaDinleyici?.cancel();
-
-                        if (dialogContext.mounted) Navigator.pop(dialogContext);
-                        if (context.mounted) {
-                          _oyunaGit(context, ben, secilenRakip, turSayisi,
-                              aktifOdaId, ortakHarf);
-                        }
-                      }
-                    }
-                  });
-
-                  timer = Timer.periodic(const Duration(seconds: 1), (t) async {
-                    if (kalanSaniye <= 1) {
-                      t.cancel();
-                      odaDinleyici?.cancel();
-
-                      if (aktifOdaId.isNotEmpty) {
-                        FirebaseFirestore.instance
-                            .collection('odalar')
-                            .doc(aktifOdaId)
-                            .delete();
-                      }
-
-                      final randomBot =
-                      await DatabaseHelper.instance.getRandomBot();
-                      secilenRakip = randomBot?['bot_adi'] ?? "Ahmet_34";
-
-                      if (dialogContext.mounted) Navigator.pop(dialogContext);
-                      if (context.mounted) {
-                        _oyunaGit(
-                            context, ben, secilenRakip, turSayisi, "", null);
-                      }
-                    } else {
-                      setDialogState(() {
-                        kalanSaniye--;
-                      });
-                    }
-                  });
-                });
-              }
-
-              return AlertDialog(
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(20)),
-                title: Text("⚔️ ${l10n.searchingOpponent}",
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontWeight: FontWeight.bold)),
-                content: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (!rakipBulundu) ...[
-                      const CircularProgressIndicator(color: Colors.purple),
-                      const SizedBox(height: 15),
-                      Text(l10n.waitingForOpponent,
-                          style: const TextStyle(fontSize: 15)),
-                    ] else ...[
-                      const Icon(Icons.check_circle,
-                          color: Colors.green, size: 48),
-                      const SizedBox(height: 10),
-                      Text("${l10n.matchFound}\n$secilenRakip",
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.purple)),
-                    ],
-                    const SizedBox(height: 20),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 20, vertical: 8),
-                      decoration: BoxDecoration(
-                          color: Colors.purple.shade50,
-                          borderRadius: BorderRadius.circular(10)),
-                      child: Text("${l10n.timeText}: $kalanSaniye",
-                          style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.purple)),
+          child: AlertDialog(
+            backgroundColor: const Color(0xFFFAF9FF),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+            title: Text('⚔️ ${l10n.searchingOpponent}',
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                    fontWeight: FontWeight.w900, fontSize: 22,
+                    color: Color(0xFF310062))),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const CircularProgressIndicator(
+                    color: Colors.purpleAccent, strokeWidth: 5),
+                const SizedBox(height: 20),
+                Text(l10n.waitingForOpponent),
+                const SizedBox(height: 25),
+                ValueListenableBuilder(
+                  valueListenable: countdown,
+                  builder: (_, remaining, __) => Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                    decoration: BoxDecoration(
+                      color: Colors.purple.shade50,
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(color: Colors.purple.shade200, width: 2),
                     ),
-                  ],
+                    child: Text('${l10n.timeText}: $remaining',
+                        style: const TextStyle(
+                            fontSize: 18, fontWeight: FontWeight.w900,
+                            color: Colors.purple)),
+                  ),
                 ),
-              );
-            },
+              ],
+            ),
           ),
         );
       },
     );
+
+    Timer? ticker;
+    Map<String, dynamic>? startedRoom;
+    String? roomCode;
+    String? bot;
+    try {
+      final language = appLocale.value.languageCode;
+      final letters = _getAlfabe(language)..shuffle();
+      final result = await MultiplayerRooms.findRandom(
+        player: _mevcutOyuncu, language: language, rounds: turSayisi, letter: letters.first,
+      );
+      roomCode = result.code;
+      final room = FirebaseFirestore.instance.collection('odalar').doc(roomCode);
+      if (result.joined) {
+        startedRoom = (await room.get()).data();
+      } else {
+        ticker = Timer.periodic(const Duration(seconds: 1), (timer) {
+          if (countdown.value > 0) countdown.value--;
+        });
+        final matched = Completer<Map<String, dynamic>?>();
+        final subscription = room.snapshots().listen((snapshot) {
+          final data = snapshot.data();
+          if (!matched.isCompleted && data?['durum'] == 'BASLADI') matched.complete(data);
+        }, onError: (Object error, StackTrace stackTrace) {
+          if (!matched.isCompleted) matched.completeError(error, stackTrace);
+        });
+        try {
+          startedRoom = await matched.future.timeout(
+            const Duration(seconds: 3),
+            onTimeout: () => MultiplayerRooms.resolveRandomTimeout(
+              code: result.code, player: _mevcutOyuncu,
+            ),
+          );
+        } finally {
+          await subscription.cancel();
+        }
+      }
+
+      if (startedRoom == null) {
+        final randomBot = await DatabaseHelper.instance.getRandomBot();
+        bot = randomBot?['bot_adi']?.toString() ?? 'Ahmet_34';
+      }
+    } catch (e) {
+      if (mainContext.mounted) {
+        ScaffoldMessenger.of(mainContext).showSnackBar(
+          SnackBar(content: Text(e is RoomException ? e.message : GameUiText.of(mainContext).language.text(
+            'Rakip araması başarısız. Tekrar dene.',
+            'Could not find an opponent. Try again.',
+            'Es konnte kein Gegner gefunden werden. Versuche es erneut.',
+            'No se pudo encontrar un rival. Inténtalo de nuevo.',
+          ))),
+        );
+      }
+    } finally {
+      ticker?.cancel();
+      final dialog = dialogContext;
+      if (dialog != null && dialog.mounted) Navigator.of(dialog).pop();
+      await popup;
+      countdown.dispose();
+      _eslesmeSuruyor = false;
+    }
+
+    if (!mainContext.mounted) return;
+    if (startedRoom != null && roomCode != null) {
+      final players = List<String>.from(startedRoom['oyuncular'] ?? []);
+      final opponents = players.where((name) => name != _mevcutOyuncu);
+      if (opponents.isNotEmpty) {
+        _oyunaGit(mainContext, _mevcutOyuncu, opponents.first, turSayisi, roomCode, startedRoom['secilenHarf'] as String?);
+      }
+    } else if (bot != null) {
+      _oyunaGit(mainContext, _mevcutOyuncu, bot, turSayisi, '', null);
+    }
   }
 
   void _oyunaGit(BuildContext context, String ben, String secilenRakip,
@@ -876,9 +1101,9 @@ class LobbyPage extends StatelessWidget {
         builder: (context) => GamePage(
           oyuncuAdi: ben,
           rakipAdi: secilenRakip,
-          yuzIndex: yuzIndex,
-          aksesuarIndex: aksesuarIndex,
-          renkIndex: renkIndex,
+          yuzIndex: widget.yuzIndex,
+          aksesuarIndex: widget.aksesuarIndex,
+          renkIndex: widget.renkIndex,
           mevcutTur: 1,
           toplamTurSayisi: turSayisi,
           oyuncuKumulatifSkor: 0,
@@ -889,68 +1114,414 @@ class LobbyPage extends StatelessWidget {
       ),
     );
   }
+}
+// ============================================================================
+// BÖLÜM 5 SONU
+// ============================================================================
 
-  Future<Map<String, dynamic>> _rastgeleEslesmeOdasinaGir(
-      String ben, int turSayisi) async {
+// ============================================================================
+// BÖLÜM 6: YARDIMCI WIDGET'LAR VE ARAMA MOTORU SİSTEMİ
+// ============================================================================
+class _OzelOyunButonu extends StatefulWidget {
+  final String imagePath;
+  final String label;
+  final double width;
+  final VoidCallback onTap;
+  const _OzelOyunButonu(
+      {required this.imagePath, required this.label, required this.width, required this.onTap});
+  @override
+  State<_OzelOyunButonu> createState() => _OzelOyunButonuState();
+}
+
+class _OzelOyunButonuState extends State<_OzelOyunButonu> {
+  bool _basildiMi = false;
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTapDown: (_) => setState(() => _basildiMi = true),
+      onTapUp: (_) {
+        setState(() => _basildiMi = false);
+        widget.onTap();
+      },
+      onTapCancel: () => setState(() => _basildiMi = false),
+      child: AnimatedScale(
+          scale: _basildiMi ? 0.92 : 1.0,
+          duration: const Duration(milliseconds: 100),
+          curve: Curves.easeInOut,
+          child: Image.asset(widget.imagePath,
+              semanticLabel: widget.label,
+              width: widget.width, fit: BoxFit.contain)),
+    );
+  }
+}
+
+
+class _KullaniciAraSekmesi extends StatefulWidget {
+  final String mevcutOyuncu;
+  const _KullaniciAraSekmesi({required this.mevcutOyuncu});
+
+  @override
+  State<_KullaniciAraSekmesi> createState() => _KullaniciAraSekmesiState();
+}
+
+class _KullaniciAraSekmesiState extends State<_KullaniciAraSekmesi> {
+  final TextEditingController _aramaController = TextEditingController();
+  bool _araniyor = false;
+  bool _aramaYapildi = false;
+  String _bulunanKullanici = "";
+  bool _istekGonderildi = false;
+
+  void _kullaniciAra() async {
+    final l10n = AppLocalizations.of(context)!;
+    String aranan = _aramaController.text.trim();
+    if (aranan.isEmpty) return;
+
+    if (aranan.toLowerCase() == widget.mevcutOyuncu.toLowerCase()) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(l10n.cannotAddSelf),
+          backgroundColor: Colors.redAccent));
+      return;
+    }
+
+    setState(() {
+      _araniyor = true;
+      _aramaYapildi = false;
+      _istekGonderildi = false;
+    });
+    await Future.delayed(const Duration(milliseconds: 800));
+    setState(() {
+      _araniyor = false;
+      _aramaYapildi = true;
+      _bulunanKullanici = aranan;
+    });
+  }
+
+  Future<void> _istekGonder() async {
     try {
+      String istekId = "${widget.mevcutOyuncu}_$_bulunanKullanici";
+      await FirebaseFirestore.instance
+          .collection('arkadas_istekleri')
+          .doc(istekId)
+          .set({
+        'gonderen': widget.mevcutOyuncu,
+        'alici': _bulunanKullanici,
+        'durum': 'bekliyor',
+        'tarih': FieldValue.serverTimestamp(),
+      });
+      setState(() {
+        _istekGonderildi = true;
+      });
+    } catch (e) {
+      debugPrint("İstek Gönderme Hatası: $e");
+    }
+  }
 
-      String lang = appLocale.value.languageCode; // 🚀 YENİ DİL FİLTRESİ
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
 
-      var mevcutOda = await FirebaseFirestore.instance
-          .collection('odalar')
-          .where('durum', isEqualTo: 'BEKLIYOR')
-          .where('isRandomMatch', isEqualTo: true)
-          .where('toplamTurSayisi', isEqualTo: turSayisi)
-          .where('odaDili', isEqualTo: lang) // 🚀 SADECE KENDİ DİLİNDEKİLERLE EŞLEŞ
-          .limit(1)
-          .get();
+    return Padding(
+      padding: const EdgeInsets.all(20.0),
+      child: Column(
+        children: [
+          TextField(
+            controller: _aramaController,
+            style: const TextStyle(
+                fontWeight: FontWeight.bold, color: Colors.black87),
+            decoration: InputDecoration(
+              filled: true,
+              fillColor: Colors.white,
+              hintText: l10n.searchFriendHint,
+              hintStyle: const TextStyle(color: Colors.grey),
+              prefixIcon:
+              const Icon(Icons.search_rounded, color: Colors.purple),
+              contentPadding: const EdgeInsets.symmetric(vertical: 15),
+              enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(20),
+                  borderSide:
+                  BorderSide(color: Colors.purple.shade100, width: 2)),
+              focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(20),
+                  borderSide:
+                  const BorderSide(color: Colors.purpleAccent, width: 3)),
+            ),
+          ),
+          const SizedBox(height: 15),
+          Container(
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                  colors: [Color(0xFF9C27B0), Color(0xFFE91E63)]),
+              borderRadius: BorderRadius.circular(15),
+              boxShadow: [
+                BoxShadow(
+                    color: Colors.pinkAccent.withValues(alpha: 0.3),
+                    blurRadius: 8,
+                    offset: const Offset(0, 3))
+              ],
+            ),
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.transparent,
+                  shadowColor: Colors.transparent,
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(15)),
+                  minimumSize: const Size(double.infinity, 50)),
+              onPressed: _araniyor ? null : _kullaniciAra,
+              child: _araniyor
+                  ? const SizedBox(
+                  height: 20,
+                  width: 20,
+                  child: CircularProgressIndicator(
+                      color: Colors.white, strokeWidth: 3))
+                  : Text(l10n.searchUserButton,
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w900,
+                      fontSize: 16,
+                      letterSpacing: 1)),
+            ),
+          ),
+          const SizedBox(height: 25),
+          if (_aramaYapildi && _bulunanKullanici.isNotEmpty)
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: Colors.purple.shade50, width: 2),
+                boxShadow: [
+                  BoxShadow(
+                      color: Colors.purple.withValues(alpha: 0.08),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4))
+                ],
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    width: 50,
+                    height: 50,
+                    decoration: BoxDecoration(
+                        color: Colors.purple.shade50,
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                            color: Colors.purple.shade200, width: 1.5)),
+                    child: const Icon(Icons.person_rounded,
+                        color: Colors.purple, size: 28),
+                  ),
+                  const SizedBox(width: 15),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(_bulunanKullanici,
+                            style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w900,
+                                color: Colors.black87)),
+                        Text(l10n.newOpponent,
+                            style: const TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.grey)),
+                      ],
+                    ),
+                  ),
+                  _istekGonderildi
+                      ? Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 12, vertical: 8),
+                    decoration: BoxDecoration(
+                        color: Colors.green.shade50,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: Colors.green.shade200)),
+                    child: const Icon(Icons.check_rounded,
+                        color: Colors.green, size: 20),
+                  )
+                      : ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.purple.shade50,
+                      foregroundColor: Colors.purple,
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12)),
+                    ),
+                    onPressed: _istekGonder,
+                    child: Text(l10n.addButton,
+                        style:
+                        const TextStyle(fontWeight: FontWeight.w900)),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
 
-      if (mevcutOda.docs.isNotEmpty) {
-        String docId = mevcutOda.docs.first.id;
+class _IsteklerSekmesi extends StatelessWidget {
+  final String mevcutOyuncu;
+  const _IsteklerSekmesi({required this.mevcutOyuncu});
 
-        // 🚀 DİNAMİK ALFABE DEVREDE
-        List<String> harfler = _getAlfabe(lang);
-        harfler.shuffle();
-        String ortakHarf = harfler.first;
-        String kurucu = mevcutOda.docs.first.data()['kurucu'] ?? "Rakip";
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    return StreamBuilder<QuerySnapshot>(
+      stream: FirebaseFirestore.instance
+          .collection('arkadas_istekleri')
+          .where('alici', isEqualTo: mevcutOyuncu)
+          .where('durum', isEqualTo: 'bekliyor')
+          .snapshots(),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Center(
+              child: CircularProgressIndicator(color: Colors.purple));
+        }
+
+        if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
+          return Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.notifications_none_rounded,
+                    size: 60, color: Colors.purple.shade200),
+                const SizedBox(height: 15),
+                Text(l10n.emptyRequests,
+                    style: const TextStyle(
+                        color: Colors.black54, fontWeight: FontWeight.bold)),
+              ],
+            ),
+          );
+        }
+
+        var istekler = snapshot.data!.docs;
+
+        return ListView.builder(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+          physics: const BouncingScrollPhysics(),
+          itemCount: istekler.length,
+          itemBuilder: (context, index) {
+            var istek = istekler[index];
+            String gonderen = istek['gonderen'];
+            String docId = istek.id;
+
+            return Container(
+              margin: const EdgeInsets.only(bottom: 12),
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: Colors.purple.shade50, width: 2),
+                boxShadow: [
+                  BoxShadow(
+                      color: Colors.purple.withValues(alpha: 0.08),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4))
+                ],
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    width: 45,
+                    height: 45,
+                    decoration: BoxDecoration(
+                        color: Colors.purple.shade50,
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                            color: Colors.purple.shade200, width: 1.5)),
+                    child: const Icon(Icons.person_rounded,
+                        color: Colors.purple, size: 24),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(gonderen,
+                            style: const TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w900,
+                                color: Colors.black87),
+                            overflow: TextOverflow.ellipsis),
+                        Text(l10n.wantsToBeFriend,
+                            style: const TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.grey)),
+                      ],
+                    ),
+                  ),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      InkWell(
+                        onTap: () => _istegiCevapla(docId, gonderen, false),
+                        borderRadius: BorderRadius.circular(12),
+                        child: Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                              color: Colors.red.shade50,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: Colors.red.shade200)),
+                          child: const Icon(Icons.close_rounded,
+                              color: Colors.red, size: 20),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      InkWell(
+                        onTap: () => _istegiCevapla(docId, gonderen, true),
+                        borderRadius: BorderRadius.circular(12),
+                        child: Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                              color: Colors.green.shade50,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: Colors.green.shade200)),
+                          child: const Icon(Icons.check_rounded,
+                              color: Colors.green, size: 20),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  Future<void> _istegiCevapla(
+      String docId, String gonderen, bool kabulEdildi) async {
+    try {
+      if (kabulEdildi) {
+        await FirebaseFirestore.instance
+            .collection('arkadaslar')
+            .doc(mevcutOyuncu)
+            .set({
+          'liste': FieldValue.arrayUnion([gonderen])
+        }, SetOptions(merge: true));
 
         await FirebaseFirestore.instance
-            .collection('odalar')
-            .doc(docId)
-            .update({
-          'oyuncular': FieldValue.arrayUnion([ben]),
-          'aktifOyuncular': FieldValue.arrayUnion([ben]),
-          'durum': 'BASLADI',
-          'secilenHarf': ortakHarf
-        });
-
-        return {
-          'docId': docId,
-          'joined': true,
-          'harf': ortakHarf,
-          'rakip': kurucu
-        };
-      } else {
-        var yeniOda = FirebaseFirestore.instance.collection('odalar').doc();
-        await yeniOda.set({
-          'odaKodu': yeniOda.id,
-          'kurucu': ben,
-          'oyuncular': [ben],
-          'aktifOyuncular': [ben],
-          'durum': 'BEKLIYOR',
-          'isRandomMatch': true,
-          'toplamTurSayisi': turSayisi,
-          'odaDili': lang, // 🚀 YENİ ODA DİLİ İLE KURULUYOR
-          'mevcutTur': 1,
-          'olusturulmaTarihi': FieldValue.serverTimestamp(),
-        });
-
-        return {'docId': yeniOda.id, 'joined': false};
+            .collection('arkadaslar')
+            .doc(gonderen)
+            .set({
+          'liste': FieldValue.arrayUnion([mevcutOyuncu])
+        }, SetOptions(merge: true));
       }
+      await FirebaseFirestore.instance
+          .collection('arkadas_istekleri')
+          .doc(docId)
+          .delete();
     } catch (e) {
-      print("🚨 Matchmaking hatası: $e");
-      return {'error': true};
+      debugPrint("İstek cevaplama hatası: $e");
     }
   }
 }
-// ---------------- BÖLÜM 6 SONU ----------------
+// ============================================================================
+// BÖLÜM 6 SONU
+// ============================================================================
+// DOSYA SONU

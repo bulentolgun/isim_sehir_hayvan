@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İsim Şehir · Kelime inceleme</title>
+<style>
+  :root{font-family:system-ui,sans-serif;color:#18332c;background:#eef4ef;color-scheme:light}
+  *{box-sizing:border-box}body{margin:0}main{max-width:1020px;margin:auto;padding:30px 16px 100px}
+  h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.04em;margin:0 0 8px}
+  p{margin:0 0 18px;color:#395b50}.filters{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 14px}
+  label{display:grid;gap:5px;font-size:13px;font-weight:600}.search{flex:1;min-width:180px}input,select,button{font:inherit}
+  input[type=search],select{padding:10px;border:1px solid #93aaa0;border-radius:8px;background:white;color:#18332c}
+  .list{background:white;border:1px solid #bfd0c8;border-radius:12px;overflow:auto;max-height:64vh}
+  table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:12px 10px;border-bottom:1px solid #e1ebe5}
+  th{background:#f8fbf9;position:sticky;top:0;white-space:nowrap;font-size:13px}td{font-size:14px}
+  td:first-child{width:76px;text-align:center}tr:has(:checked){background:#e5f4eb}tr:nth-last-child(1) td{border:0}
+  input[type=checkbox]{width:18px;height:18px;accent-color:#25644f;margin:0}
+  .footer{position:fixed;bottom:0;left:0;right:0;background:#f8fbf9;border-top:1px solid #bfd0c8}
+  .actions{max-width:1020px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .actions span{flex:1;min-width:170px;font-size:14px}button{border:1px solid #25644f;border-radius:8px;padding:10px 14px;background:white;color:#143f32;cursor:pointer}
+  button[type=submit]{background:#25644f;color:white}button:disabled{opacity:.55;cursor:default}
+  #status{min-height:1.4em;font-size:14px}[hidden]{display:none!important}
+</style>
+<main>
+  <h1>İsim Şehir kelime inceleme</h1>
+  <p>Sonraki oyunlarda geçerli olmasını istediğin kelimeleri işaretle. Oyun sayımı, bir kelimenin kaç kez gönderildiğini gösterir.</p>
+  <form id="reviews">
+    <div class="filters">
+      <label>Dil <select id="language"><option value="tr">Türkçe</option><option value="en">İngilizce</option><option value="de">Almanca</option><option value="es">İspanyolca</option></select></label>
+      <label>Kategori <select id="category"><option value="">Tüm kategoriler</option></select></label>
+      <label class="search">Kelime ara <input type="search" id="search"></label>
+      <label>Durum <select id="filter"><option value="all">Tümü</option><option value="marked">İşaretliler</option><option value="pending">İşaretsizler</option></select></label>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div class="list">
+      <table aria-label="Oyuncu kelimeleri">
+        <thead><tr><th scope="col">Onayla</th><th scope="col">Kelime</th><th scope="col">Kategori</th><th scope="col">Kullanım</th><th scope="col">Kaynak</th></tr></thead>
+        <tbody id="words"></tbody>
+      </table>
+    </div>
+    <div class="footer"><div class="actions">
+      <span id="selection" aria-live="polite"></span>
+      <button type="button" id="refresh">Yenile</button>
+      <button type="submit" value="draft">Onay taslağını kaydet</button>
+      <button type="submit" value="publish" id="publish" hidden>Onayları yayınla</button>
+    </div></div>
+  </form>
+</main>
+<script>
+  const token = '__LOCAL_REVIEW_TOKEN__';
+  const $ = (id) => document.getElementById(id);
+  const categories = ['','İsim','Şehir','Hayvan','Bitki','Eşya','Ülke'];
+  categories.slice(1).forEach((name, index) => $('category').add(new Option(name, index + 1)));
+  let items = [], selected = new Set(), busy = false, loaded = false;
+  const status = (text) => $('status').textContent = text;
+  const endpoint = () => '/api/words?language=' + encodeURIComponent($('language').value);
+
+  function render() {
+    const language = $('language').value;
+    const query = $('search').value.toLocaleLowerCase(language).trim();
+    const category = Number($('category').value);
+    const filter = $('filter').value;
+    const visible = items.filter((word) => (!category || word.category === category) &&
+      word.word.toLocaleLowerCase(language).includes(query) &&
+      (filter === 'all' || selected.has(word.id) === (filter === 'marked')));
+    const rows = visible.map((word) => {
+      const row = document.createElement('tr');
+      const checkbox = document.createElement('input');
+      checkbox.type = 'checkbox';
+      checkbox.checked = selected.has(word.id);
+      checkbox.setAttribute('aria-label', word.word + ' kelimesini onayla');
+      checkbox.addEventListener('change', () => {
+        if (checkbox.checked) selected.add(word.id);
+        else selected.delete(word.id);
+        updateCount();
+        if (filter !== 'all') render();
+      });
+      row.insertCell().append(checkbox);
+      [word.word, categories[word.category], word.count || '—', word.source]
+        .forEach((value) => row.insertCell().textContent = value);
+      return row;
+    });
+    $('words').replaceChildren(...rows);
+    updateCount();
+  }
+
+  function updateCount() {
+    $('selection').textContent = `${selected.size} işaretli · ${items.length} kelime`;
+    $('reviews').querySelectorAll('button[type=submit]').forEach((button) => button.disabled = busy || !loaded);
+    $('language').disabled = busy;
+    $('refresh').disabled = busy;
+  }
+
+  async function load() {
+    busy = true;
+    loaded = false;
+    items = [];
+    selected = new Set();
+    render();
+    status('Kelime listesi yükleniyor…');
+    try {
+      const response = await fetch(endpoint(), {headers: {'X-Review-Token': token}});
+      const data = await response.json();
+      if (!response.ok) throw Error(data.error);
+      items = data.items;
+      selected = new Set(items.filter((word) => word.approved).map((word) => word.id));
+      $('publish').hidden = !data.canPublish;
+      loaded = true;
+      status(data.draft ? 'Kaydedilmiş onay taslağı açıldı.' :
+        items.length ? 'Kullanım sayısı olmayan satırlar önceki sözlük kontrollerinden geliyor.' : 'Bu dil için henüz kayıtlı kelime yok.');
+    } catch (error) {
+      status(error.message);
+    } finally {
+      busy = false;
+      render();
+    }
+  }
+
+  $('reviews').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (busy || !loaded) return;
+    busy = true;
+    updateCount();
+    try {
+      const response = await fetch(endpoint(), {method:'POST', headers:{'X-Review-Token':token,'Content-Type':'application/json'},
+        body:JSON.stringify({approved:[...selected],publish:event.submitter?.value === 'publish'})});
+      const data = await response.json();
+      if (!response.ok) throw Error(data.error);
+      if (event.submitter?.value === 'publish') await load();
+      status(data.message);
+    } catch (error) {
+      status(error.message);
+    } finally {
+      busy = false;
+      updateCount();
+    }
+  });
+
+  $('search').addEventListener('input', render);
+  ['category','filter'].forEach((id) => $(id).addEventListener('change', render));
+  $('language').addEventListener('change', load);
+  $('refresh').addEventListener('click', load);
+  load();
+</script>
