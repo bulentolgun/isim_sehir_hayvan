@@ -4,18 +4,17 @@ const {execFileSync} = require('node:child_process');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 
-const {candidate, languages, reviewCollections, scoredRoomRound} = require('../functions/isim-sehir-words');
+const {candidate, languages, reviewCollections} = require('../functions/isim-sehir-words');
 
 const root = path.resolve(__dirname, '..');
-const draftPath = path.join(root, 'build', 'isim-sehir-word-review.json');
 const port = Number(process.env.ISIM_SEHIR_REVIEW_PORT ?? 8765);
 const secret = randomBytes(24).toString('hex');
 const address = `http://127.0.0.1:${port}`;
-const publish = process.argv.includes('--publish');
-const snapshots = new Map();
+const rejectedCollection = 'reddedilen_kelimeler';
+
 let api;
 let project;
-let saving = Promise.resolve();
+let writeQueue = Promise.resolve();
 
 function cliModule(name) {
   const globalRoot = process.platform === 'win32'
@@ -36,8 +35,12 @@ async function connect() {
 }
 
 function decode(value) {
+  if (!value) return undefined;
   if (value.stringValue !== undefined) return value.stringValue;
   if (value.integerValue !== undefined) return Number(value.integerValue);
+  if (value.doubleValue !== undefined) return Number(value.doubleValue);
+  if (value.booleanValue !== undefined) return Boolean(value.booleanValue);
+  if (value.timestampValue !== undefined) return value.timestampValue;
   if (value.arrayValue) return (value.arrayValue.values ?? []).map(decode);
   if (value.mapValue) return decodeFields(value.mapValue.fields);
   return undefined;
@@ -49,13 +52,19 @@ function decodeFields(fields = {}) {
 
 function encode(value) {
   if (typeof value === 'string') return {stringValue: value};
-  if (typeof value === 'number') return {integerValue: String(value)};
+  if (typeof value === 'number') return {integerValue: String(Math.trunc(value))};
+  if (typeof value === 'boolean') return {booleanValue: value};
   if (Array.isArray(value)) return {arrayValue: {values: value.map(encode)}};
-  return {mapValue: {fields: Object.fromEntries(Object.entries(value).map(([key, item]) => [key, encode(item)]))}};
+  return {
+    mapValue: {
+      fields: Object.fromEntries(Object.entries(value).map(([key, item]) => [key, encode(item)])),
+    },
+  };
 }
 
 const documents = () => `/projects/${project}/databases/(default)/documents`;
 const catalogPath = (language) => `${documents()}/${reviewCollections.catalog}/${language}`;
+const rejectedDocPath = (docId) => `${documents()}/${rejectedCollection}/${encodeURIComponent(docId)}`;
 
 async function readCatalog(client, language) {
   try {
@@ -68,109 +77,175 @@ async function readCatalog(client, language) {
 
 async function readQuery(client, parent, query) {
   const response = await client.post(`${parent}:runQuery`, {structuredQuery: query});
-  return response.body.flatMap(({document}) => document ? [decodeFields(document.fields)] : []);
+  return response.body.flatMap(({document}) => {
+    if (!document) return [];
+    const docId = document.name.split('/').pop();
+    return [{docId, ...decodeFields(document.fields)}];
+  });
 }
 
-async function drafts() {
-  try {
-    return JSON.parse(await fs.readFile(draftPath, 'utf8'));
-  } catch (error) {
-    if (error.code === 'ENOENT') return {};
-    throw error;
-  }
-}
-
-async function list(language) {
+async function loadState(language) {
   const client = await connect();
-  const [used, rooms, history, catalog, saved] = await Promise.all([
-    readQuery(client, `${documents()}/${reviewCollections.usage}/${language}`, {
-      from: [{collectionId: 'words'}], orderBy: [{field: {fieldPath: 'count'}, direction: 'DESCENDING'}], limit: 600,
-    }),
+  const [rejectedDocs, catalogDoc] = await Promise.all([
     readQuery(client, documents(), {
-      from: [{collectionId: 'odalar'}],
-      select: {fields: ['durum', 'oyunTuru', 'odaDili', 'secilenHarf', 'mevcutTur',
-        'puanlar', 'aktifOyuncular', 'oyuncular', 'cevaplar'].map((fieldPath) => ({fieldPath}))},
-      orderBy: [{field: {fieldPath: 'turPuanlamaZamani'}, direction: 'DESCENDING'}],
-      limit: 120,
-    }),
-    readQuery(client, documents(), {
-      from: [{collectionId: 'kelime_hafizasi'}],
-      select: {fields: [{fieldPath: 'kategoriId'}, {fieldPath: 'kelime'}]},
-      where: {fieldFilter: {field: {fieldPath: 'dil'}, op: 'EQUAL', value: {stringValue: language}}},
-      limit: 400,
+      from: [{collectionId: rejectedCollection}],
+      where: {
+        fieldFilter: {
+          field: {fieldPath: 'dil'},
+          op: 'EQUAL',
+          value: {stringValue: language},
+        },
+      },
+      limit: 1000,
     }),
     readCatalog(client, language),
-    drafts(),
   ]);
-  const rows = new Map();
-  function add(category, value, count, source) {
-    const word = candidate(language, category, value);
-    if (word && !rows.has(word.id)) rows.set(word.id, {...word, count, source});
+
+  const rawApproved = decodeFields(catalogDoc?.fields).entries ?? [];
+  const approvedMap = new Map();
+  for (const entry of rawApproved) {
+    const c = candidate(language, entry.category, entry.word);
+    if (!c || approvedMap.has(c.id)) continue;
+    approvedMap.set(c.id, {
+      id: c.id,
+      category: c.category,
+      word: c.word,
+      count: Number(entry.count ?? 0),
+    });
   }
-  used.forEach((row) => add(row.category, row.word, row.count ?? 0, 'Oyun sayımı'));
-  const roomCounts = new Map();
-  for (const room of rooms) {
-    if (room.odaDili !== language) continue;
-    const scored = scoredRoomRound(null, room.durum === 'BITTI' ? {...room, durum: 'BASLADI'} : room);
-    for (const word of scored?.counts ?? []) {
-      roomCounts.set(word.id, {...word, count: word.count + (roomCounts.get(word.id)?.count ?? 0)});
+
+  const pending = [];
+  const rejected = [];
+
+  for (const row of rejectedDocs) {
+    const c = candidate(language, row.kategoriId, row.kelime);
+    if (!c) continue;
+    const item = {
+      id: c.id,
+      docId: row.docId,
+      category: c.category,
+      word: String(row.kelime ?? c.word).trim(),
+      count: Number(row.sayac ?? 1),
+      status: row.durum ?? 'bekliyor',
+      lastSeen: row.sonGorme ?? null,
+    };
+    if (approvedMap.has(c.id)) {
+      continue;
+    }
+    if (item.status === 'reddedildi') {
+      rejected.push(item);
+    } else {
+      pending.push(item);
     }
   }
-  for (const word of roomCounts.values()) {
-    add(word.category, word.word, word.count, 'Önceki oda kayıtları');
-  }
-  history.forEach((row) => add(row.kategoriId, row.kelime, 0, 'Önceki sözlük kontrolü'));
-  const approved = decodeFields(catalog?.fields).entries ?? [];
-  const pending = saved[language];
-  for (const word of [...approved, ...(pending?.entries ?? [])]) {
-    add(word.category, word.word, word.count ?? 0, 'Onay listesi');
-  }
-  const selected = new Set((pending?.entries ?? approved)
-    .map((word) => candidate(language, word.category, word.word)?.id));
-  snapshots.set(language, {rows, catalog});
-  return {items: [...rows.values()].sort((a, b) => b.count - a.count)
-    .map((word) => ({...word, approved: selected.has(word.id)})),
-    published: !!catalog, draft: !!pending, canPublish: publish};
+
+  pending.sort((a, b) => b.count - a.count || a.word.localeCompare(b.word, language));
+  rejected.sort((a, b) => b.count - a.count || a.word.localeCompare(b.word, language));
+  const approved = [...approvedMap.values()].sort(
+    (a, b) => b.count - a.count || a.word.localeCompare(b.word, language),
+  );
+
+  return {pending, approved, rejected, project};
 }
 
-async function checkRules() {
-  const {Client} = cliModule('apiv2');
-  const rules = new Client({urlPrefix: 'https://firebaserules.googleapis.com', apiVersion: 'v1'});
-  const release = await rules.get(`/projects/${project}/releases/cloud.firestore`);
-  const current = await rules.get(`/${release.body.rulesetName}`);
-  const local = await fs.readFile(path.join(root, 'firestore.rules'), 'utf8');
-  const normalize = (value) => value.replace(/\s+/g, '');
-  if (!current.body.source.files.some(({content}) => normalize(content) === normalize(local))) {
-    throw Error('Yayın için önce bu projedeki Firestore erişim kurallarını dağıt. Seçim taslak olarak kaydedildi.');
-  }
-}
-
-async function save(language, keys, publishNow) {
-  const snapshot = snapshots.get(language);
-  if (!snapshot || !Array.isArray(keys) || keys.length > 2000 ||
-      keys.some((key) => typeof key !== 'string' || !snapshot.rows.has(key))) {
-    throw Error('Önce listeyi yenile ve kelimeleri yeniden seç.');
-  }
-  const entries = [...new Set(keys)].map((key) => {
-    const {category, word, count} = snapshot.rows.get(key);
-    return {category, word, count};
+async function writeCatalogEntries(client, language, entries) {
+  await client.patch(catalogPath(language), {
+    fields: {entries: encode(entries)},
   });
-  const next = await drafts();
-  next[language] = {entries};
-  await fs.mkdir(path.dirname(draftPath), {recursive: true});
-  await fs.writeFile(`${draftPath}.tmp`, JSON.stringify(next, null, 2) + '\n');
-  await fs.rename(`${draftPath}.tmp`, draftPath);
-  if (!publishNow) return {message: `${entries.length} onay taslak olarak kaydedildi.`};
-  if (!publish) throw Error('Bu oturum taslak modunda. Seçim taslak olarak kaydedildi.');
-  await checkRules();
+}
+
+async function updateRejectedStatus(client, docId, status) {
+  if (!docId) return;
+  try {
+    await client.patch(
+      rejectedDocPath(docId),
+      {fields: {durum: encode(status)}},
+      {queryParams: {'updateMask.fieldPaths': 'durum'}},
+    );
+  } catch (error) {
+    if (error.status !== 404 && error.context?.response?.statusCode !== 404) {
+      throw error;
+    }
+  }
+}
+
+async function approveWord(language, {category, word, count = 1, docId}) {
+  const c = candidate(language, Number(category), String(word ?? ''));
+  if (!c) throw Error('Geçersiz kelime veya kategori (en az 2 harfli geçerli kelime girin).');
+
   const client = await connect();
-  const queryParams = snapshot.catalog?.updateTime
-    ? {'currentDocument.updateTime': snapshot.catalog.updateTime}
-    : {'currentDocument.exists': 'false'};
-  await client.patch(catalogPath(language), {fields: {entries: encode(entries)}}, {queryParams});
-  delete next[language];
-  await fs.writeFile(draftPath, JSON.stringify(next, null, 2) + '\n');
-  return {message: `${entries.length} onay yayınlandı. Yeni turlarda kullanılabilir.`};
+  const catalogDoc = await readCatalog(client, language);
+  const existing = decodeFields(catalogDoc?.fields).entries ?? [];
+
+  const entries = [];
+  let alreadyExists = false;
+  for (const item of existing) {
+    const parsed = candidate(language, item.category, item.word);
+    if (!parsed) continue;
+    if (parsed.id === c.id) {
+      alreadyExists = true;
+      entries.push({
+        category: c.category,
+        word: c.word,
+        count: Math.max(Number(item.count ?? 0), Number(count ?? 1)),
+      });
+    } else {
+      entries.push({
+        category: parsed.category,
+        word: parsed.word,
+        count: Number(item.count ?? 0),
+      });
+    }
+  }
+
+  if (!alreadyExists) {
+    entries.push({
+      category: c.category,
+      word: c.word,
+      count: Math.max(1, Number(count ?? 1)),
+    });
+  }
+
+  await writeCatalogEntries(client, language, entries);
+  await updateRejectedStatus(client, docId, 'onaylandi');
+
+  return {
+    message: `"${c.word}" kabul edildi ve canlı kataloğa yayınlandı! (Tüm oyuncularda 30 sn içinde aktif olur.)`,
+  };
+}
+
+async function rejectWord(language, {docId, word}) {
+  if (!docId || typeof docId !== 'string') throw Error('Kayıt kimliği eksik.');
+  const client = await connect();
+  await updateRejectedStatus(client, docId, 'reddedildi');
+  return {message: `"${word ?? ''}" reddedildi ve bekleyen listeden kaldırıldı.`};
+}
+
+async function restorePending(language, {docId, word}) {
+  if (!docId || typeof docId !== 'string') throw Error('Kayıt kimliği eksik.');
+  const client = await connect();
+  await updateRejectedStatus(client, docId, 'bekliyor');
+  return {message: `"${word ?? ''}" tekrar bekleyenler listesine alındı.`};
+}
+
+async function removeApproved(language, {category, word}) {
+  const c = candidate(language, Number(category), String(word ?? ''));
+  if (!c) throw Error('Geçersiz kelime veya kategori.');
+  const client = await connect();
+  const catalogDoc = await readCatalog(client, language);
+  const existing = decodeFields(catalogDoc?.fields).entries ?? [];
+  const next = [];
+  for (const item of existing) {
+    const parsed = candidate(language, item.category, item.word);
+    if (!parsed || parsed.id === c.id) continue;
+    next.push({
+      category: parsed.category,
+      word: parsed.word,
+      count: Number(item.count ?? 0),
+    });
+  }
+  await writeCatalogEntries(client, language, next);
+  return {message: `"${c.word}" onaylı katalogdan kaldırıldı.`};
 }
 
 async function body(request) {
@@ -185,35 +260,73 @@ async function body(request) {
 }
 
 function send(response, value, status = 200) {
-  response.writeHead(status, {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store'});
+  response.writeHead(status, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+  });
   response.end(JSON.stringify(value));
 }
 
-const ui = fs.readFile(path.join(__dirname, 'isim_sehir_word_review.html'), 'utf8');
+function enqueue(fn) {
+  const op = writeQueue.then(fn);
+  writeQueue = op.catch(() => {});
+  return op;
+}
+
+const uiPromise = fs.readFile(path.join(__dirname, 'isim_sehir_word_review.html'), 'utf8');
 
 createServer(async (request, response) => {
   try {
-    if (request.headers.host !== `127.0.0.1:${port}` ||
-        (request.headers.origin && request.headers.origin !== address)) {
+    if (
+      request.headers.host !== `127.0.0.1:${port}` ||
+      (request.headers.origin && request.headers.origin !== address)
+    ) {
       return send(response, {error: 'Yerel erişim gerekli.'}, 403);
     }
     const url = new URL(request.url, address);
     if (request.method === 'GET' && url.pathname === '/') {
-      response.writeHead(200, {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Frame-Options': 'DENY'});
-      return response.end((await ui).replace('__LOCAL_REVIEW_TOKEN__', secret));
+      response.writeHead(200, {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'X-Frame-Options': 'DENY',
+      });
+      return response.end((await uiPromise).replace('__LOCAL_REVIEW_TOKEN__', secret));
     }
-    if (request.headers['x-review-token'] !== secret) return send(response, {error: 'Sayfayı yenile.'}, 403);
+    if (request.headers['x-review-token'] !== secret) {
+      return send(response, {error: 'Oturum yenilendi, sayfayı yenileyin.'}, 403);
+    }
+
     const language = url.searchParams.get('language');
-    if (!languages.has(language)) return send(response, {error: 'Dil geçersiz.'}, 400);
-    if (request.method === 'GET' && url.pathname === '/api/words') return send(response, await list(language));
-    if (request.method === 'POST' && url.pathname === '/api/words') {
-      const data = await body(request);
-      const operation = saving.then(() => save(language, data.approved, data.publish === true));
-      saving = operation.catch(() => {});
-      return send(response, await operation);
+    if (!languages.has(language)) {
+      return send(response, {error: 'Geçersiz dil.'}, 400);
     }
+
+    if (request.method === 'GET' && url.pathname === '/api/words') {
+      return send(response, await loadState(language));
+    }
+    if (request.method === 'POST' && url.pathname === '/api/approve') {
+      const payload = await body(request);
+      return send(response, await enqueue(() => approveWord(language, payload)));
+    }
+    if (request.method === 'POST' && url.pathname === '/api/reject') {
+      const payload = await body(request);
+      return send(response, await enqueue(() => rejectWord(language, payload)));
+    }
+    if (request.method === 'POST' && url.pathname === '/api/restore') {
+      const payload = await body(request);
+      return send(response, await enqueue(() => restorePending(language, payload)));
+    }
+    if (request.method === 'POST' && url.pathname === '/api/remove-approved') {
+      const payload = await body(request);
+      return send(response, await enqueue(() => removeApproved(language, payload)));
+    }
+
     return send(response, {error: 'Adres bulunamadı.'}, 404);
   } catch (error) {
-    send(response, {error: error.message}, 400);
+    send(response, {error: error.message || String(error)}, 400);
   }
-}).listen(port, '127.0.0.1', () => console.log(`Kelime inceleme: ${address}`));
+}).listen(port, '127.0.0.1', () => {
+  console.log(`\n✅ İsim Şehir Kelime İnceleme Paneli hazır: ${address}`);
+  console.log('   Tarayıcınızda bu adresi açıp yanlış sayılan kelimeleri tek tıkla onaylayabilirsiniz.');
+  console.log('   Kapatmak için Ctrl+C basın.\n');
+});

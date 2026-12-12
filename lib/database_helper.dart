@@ -1,6 +1,7 @@
 // ==========================================
 // BÖLÜM 1: Kütüphaneler ve Sınıf Tanımlaması (Singleton Yapısı)
 // ==========================================
+import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
 import 'package:flutter/services.dart' show rootBundle;
@@ -363,6 +364,25 @@ class DatabaseHelper {
           sonuclar[aday.index] = 1;
         }
       }
+    }
+
+    // Doğru harfle başlayıp sözlüklerde bulunamadığı için 0 alan kelimeleri
+    // inceleme paneli için arka planda `reddedilen_kelimeler` koleksiyonuna yaz.
+    final reddedilenler = <({int categoryId, String word})>[];
+    for (int i = 0; i < sorgular.length; i++) {
+      if (sonuclar[i] != 0) continue;
+      final catId = sorgular[i]["id"];
+      final kelime = sorgular[i]["cvp"].toString().trim();
+      if (catId is! int || kelime.isEmpty || kelime == "-") continue;
+      if (smartToLowerCase(kelime[0]) != arananHarf) continue;
+      reddedilenler.add((categoryId: catId, word: kelime));
+    }
+    if (reddedilenler.isNotEmpty) {
+      unawaited(IsimSehirWords.recordRejectedWords(
+        language: language,
+        letter: secilenHarf,
+        rejected: reddedilenler,
+      ));
     }
 
     return sonuclar;

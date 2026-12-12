@@ -1,144 +1,326 @@
 <!doctype html>
 <html lang="tr">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>İsim Şehir · Kelime inceleme</title>
-<style>
-  :root{font-family:system-ui,sans-serif;color:#18332c;background:#eef4ef;color-scheme:light}
-  *{box-sizing:border-box}body{margin:0}main{max-width:1020px;margin:auto;padding:30px 16px 100px}
-  h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.04em;margin:0 0 8px}
-  p{margin:0 0 18px;color:#395b50}.filters{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 14px}
-  label{display:grid;gap:5px;font-size:13px;font-weight:600}.search{flex:1;min-width:180px}input,select,button{font:inherit}
-  input[type=search],select{padding:10px;border:1px solid #93aaa0;border-radius:8px;background:white;color:#18332c}
-  .list{background:white;border:1px solid #bfd0c8;border-radius:12px;overflow:auto;max-height:64vh}
-  table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:12px 10px;border-bottom:1px solid #e1ebe5}
-  th{background:#f8fbf9;position:sticky;top:0;white-space:nowrap;font-size:13px}td{font-size:14px}
-  td:first-child{width:76px;text-align:center}tr:has(:checked){background:#e5f4eb}tr:nth-last-child(1) td{border:0}
-  input[type=checkbox]{width:18px;height:18px;accent-color:#25644f;margin:0}
-  .footer{position:fixed;bottom:0;left:0;right:0;background:#f8fbf9;border-top:1px solid #bfd0c8}
-  .actions{max-width:1020px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .actions span{flex:1;min-width:170px;font-size:14px}button{border:1px solid #25644f;border-radius:8px;padding:10px 14px;background:white;color:#143f32;cursor:pointer}
-  button[type=submit]{background:#25644f;color:white}button:disabled{opacity:.55;cursor:default}
-  #status{min-height:1.4em;font-size:14px}[hidden]{display:none!important}
-</style>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İsim Şehir · Reddedilen Kelime İnceleme Paneli</title>
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
+      color: #0f172a;
+      background: #f1f5f9;
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1040px; margin: auto; padding: 24px 16px 60px; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    h1 { font-size: clamp(22px, 3.2vw, 30px); margin: 0; letter-spacing: -.03em; color: #1e1b4b; }
+    .subtitle { margin: 4px 0 0; color: #475569; font-size: 14px; }
+    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 16px; padding: 16px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04); }
+    .manual-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+    .manual-bar label, .filters label { display: grid; gap: 5px; font-size: 12.5px; font-weight: 700; color: #334155; }
+    .grow { flex: 1; min-width: 180px; }
+    input, select, button { font: inherit; }
+    input[type=text], input[type=search], select {
+      padding: 9px 12px; border: 1px solid #94a3b8; border-radius: 10px; background: #fff; color: #0f172a;
+    }
+    button {
+      border: 1px solid transparent; border-radius: 10px; padding: 9px 14px; font-weight: 700;
+      cursor: pointer; transition: opacity .15s, transform .05s;
+    }
+    button:active { transform: scale(.98); }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .btn-primary { background: #4f46e5; color: #fff; }
+    .btn-approve { background: #16a34a; color: #fff; padding: 7px 12px; font-size: 13px; }
+    .btn-reject { background: #fff; color: #dc2626; border-color: #fca5a5; padding: 7px 12px; font-size: 13px; }
+    .btn-neutral { background: #fff; color: #334155; border-color: #cbd5e1; padding: 7px 12px; font-size: 13px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab {
+      background: #e2e8f0; color: #334155; border-radius: 999px; padding: 8px 16px; font-size: 13.5px;
+    }
+    .tab.active { background: #1e1b4b; color: #fff; }
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 12px; }
+    #status {
+      min-height: 22px; margin: 0 0 12px; font-size: 13.5px; font-weight: 600; color: #0f766e;
+    }
+    #status.error { color: #dc2626; }
+    .table-wrap { border: 1px solid #e2e8f0; border-radius: 12px; overflow: auto; max-height: 60vh; }
+    table { border-collapse: collapse; width: 100%; text-align: left; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f8fafc; position: sticky; top: 0; font-size: 12.5px; color: #475569; text-transform: uppercase; letter-spacing: .03em; }
+    tr:last-child td { border-bottom: 0; }
+    .word-cell { font-weight: 800; font-size: 15px; color: #0f172a; }
+    .cat-badge {
+      display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: #e0e7ff; color: #3730a3;
+    }
+    .count-badge {
+      display: inline-block; min-width: 30px; text-align: center; padding: 3px 8px;
+      border-radius: 8px; font-size: 12.5px; font-weight: 800; background: #fef3c7; color: #92400e;
+    }
+    .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .empty { padding: 36px 16px; text-align: center; color: #64748b; font-size: 14px; }
+  </style>
+</head>
+<body>
 <main>
-  <h1>İsim Şehir kelime inceleme</h1>
-  <p>Sonraki oyunlarda geçerli olmasını istediğin kelimeleri işaretle. Oyun sayımı, bir kelimenin kaç kez gönderildiğini gösterir.</p>
-  <form id="reviews">
-    <div class="filters">
-      <label>Dil <select id="language"><option value="tr">Türkçe</option><option value="en">İngilizce</option><option value="de">Almanca</option><option value="es">İspanyolca</option></select></label>
-      <label>Kategori <select id="category"><option value="">Tüm kategoriler</option></select></label>
-      <label class="search">Kelime ara <input type="search" id="search"></label>
-      <label>Durum <select id="filter"><option value="all">Tümü</option><option value="marked">İşaretliler</option><option value="pending">İşaretsizler</option></select></label>
+  <header>
+    <div>
+      <h1>İsim Şehir · Kelime Onay Paneli</h1>
+      <p class="subtitle">Oyuncuların yazıp yanlış sayılan kelimelerini inceleyin. <strong>Kabul Et</strong> dediğiniz kelimeler 30 saniye içinde tüm oyuncularda geçerli olur.</p>
     </div>
+    <button type="button" id="refresh" class="btn-neutral">↻ Listeyi Yenile</button>
+  </header>
+
+  <section class="card">
+    <form id="manualForm" class="manual-bar">
+      <label>Dil
+        <select id="language">
+          <option value="tr">Türkçe (TR)</option>
+          <option value="en">İngilizce (EN)</option>
+          <option value="de">Almanca (DE)</option>
+          <option value="es">İspanyolca (ES)</option>
+        </select>
+      </label>
+      <label>Kategori
+        <select id="manualCategory"></select>
+      </label>
+      <label class="grow">Manuel Kelime Ekle (Doğrudan Onayla)
+        <input type="text" id="manualWord" placeholder="Örn: Karpuz, Alparslan..." autocomplete="off">
+      </label>
+      <button type="submit" class="btn-primary">➕ Kataloğa Ekle</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="tabs">
+      <button type="button" class="tab active" data-tab="pending" id="tab-pending">⏳ Bekleyenler (0)</button>
+      <button type="button" class="tab" data-tab="approved" id="tab-approved">✅ Onaylananlar (0)</button>
+      <button type="button" class="tab" data-tab="rejected" id="tab-rejected">❌ Reddedilenler (0)</button>
+    </div>
+
+    <div class="filters">
+      <label>Kategori Filtresi
+        <select id="categoryFilter"><option value="">Tüm Kategoriler</option></select>
+      </label>
+      <label class="grow">Kelime Ara
+        <input type="search" id="search" placeholder="Kelime içinde ara...">
+      </label>
+    </div>
+
     <p id="status" role="status" aria-live="polite"></p>
-    <div class="list">
-      <table aria-label="Oyuncu kelimeleri">
-        <thead><tr><th scope="col">Onayla</th><th scope="col">Kelime</th><th scope="col">Kategori</th><th scope="col">Kullanım</th><th scope="col">Kaynak</th></tr></thead>
-        <tbody id="words"></tbody>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Kelime</th>
+            <th>Kategori</th>
+            <th>Kaç Kez Yazıldı</th>
+            <th>İşlem</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
       </table>
     </div>
-    <div class="footer"><div class="actions">
-      <span id="selection" aria-live="polite"></span>
-      <button type="button" id="refresh">Yenile</button>
-      <button type="submit" value="draft">Onay taslağını kaydet</button>
-      <button type="submit" value="publish" id="publish" hidden>Onayları yayınla</button>
-    </div></div>
-  </form>
+  </section>
 </main>
+
 <script>
   const token = '__LOCAL_REVIEW_TOKEN__';
   const $ = (id) => document.getElementById(id);
-  const categories = ['','İsim','Şehir','Hayvan','Bitki','Eşya','Ülke'];
-  categories.slice(1).forEach((name, index) => $('category').add(new Option(name, index + 1)));
-  let items = [], selected = new Set(), busy = false, loaded = false;
-  const status = (text) => $('status').textContent = text;
-  const endpoint = () => '/api/words?language=' + encodeURIComponent($('language').value);
+  const categories = ['', 'İsim', 'Şehir', 'Hayvan', 'Bitki', 'Eşya', 'Ülke'];
+
+  categories.slice(1).forEach((name, idx) => {
+    $('manualCategory').add(new Option(name, idx + 1));
+    $('categoryFilter').add(new Option(name, idx + 1));
+  });
+
+  let state = {pending: [], approved: [], rejected: []};
+  let activeTab = 'pending';
+  let busy = false;
+
+  function setStatus(text, isError = false) {
+    $('status').textContent = text;
+    $('status').className = isError ? 'error' : '';
+  }
+
+  async function apiCall(path, method = 'GET', payload = null) {
+    const lang = $('language').value;
+    const opts = {
+      method,
+      headers: {'X-Review-Token': token},
+    };
+    if (payload) {
+      opts.headers['Content-Type'] = 'application/json';
+      opts.body = JSON.stringify(payload);
+    }
+    const res = await fetch(`${path}?language=${encodeURIComponent(lang)}`, opts);
+    const data = await res.json();
+    if (!res.ok) throw Error(data.error || 'İşlem başarısız.');
+    return data;
+  }
+
+  function updateTabLabels() {
+    $('tab-pending').textContent = `⏳ Bekleyenler (${state.pending.length})`;
+    $('tab-approved').textContent = `✅ Onaylananlar (${state.approved.length})`;
+    $('tab-rejected').textContent = `❌ Reddedilenler (${state.rejected.length})`;
+    document.querySelectorAll('.tab').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.tab === activeTab);
+    });
+  }
 
   function render() {
-    const language = $('language').value;
-    const query = $('search').value.toLocaleLowerCase(language).trim();
-    const category = Number($('category').value);
-    const filter = $('filter').value;
-    const visible = items.filter((word) => (!category || word.category === category) &&
-      word.word.toLocaleLowerCase(language).includes(query) &&
-      (filter === 'all' || selected.has(word.id) === (filter === 'marked')));
-    const rows = visible.map((word) => {
-      const row = document.createElement('tr');
-      const checkbox = document.createElement('input');
-      checkbox.type = 'checkbox';
-      checkbox.checked = selected.has(word.id);
-      checkbox.setAttribute('aria-label', word.word + ' kelimesini onayla');
-      checkbox.addEventListener('change', () => {
-        if (checkbox.checked) selected.add(word.id);
-        else selected.delete(word.id);
-        updateCount();
-        if (filter !== 'all') render();
-      });
-      row.insertCell().append(checkbox);
-      [word.word, categories[word.category], word.count || '—', word.source]
-        .forEach((value) => row.insertCell().textContent = value);
-      return row;
+    updateTabLabels();
+    const lang = $('language').value;
+    const cat = Number($('categoryFilter').value);
+    const q = $('search').value.toLocaleLowerCase(lang).trim();
+    const list = (state[activeTab] || []).filter((item) => {
+      if (cat && item.category !== cat) return false;
+      if (q && !item.word.toLocaleLowerCase(lang).includes(q)) return false;
+      return true;
     });
-    $('words').replaceChildren(...rows);
-    updateCount();
+
+    if (!list.length) {
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 4;
+      td.className = 'empty';
+      td.textContent = activeTab === 'pending'
+        ? 'Bu dilde bekleyen yanlış sayılmış kelime yok.'
+        : 'Gösterilecek kayıt bulunamadı.';
+      tr.append(td);
+      $('rows').replaceChildren(tr);
+      return;
+    }
+
+    const fragment = document.createDocumentFragment();
+    for (const item of list) {
+      const tr = document.createElement('tr');
+
+      const tdWord = document.createElement('td');
+      tdWord.className = 'word-cell';
+      tdWord.textContent = item.word;
+
+      const tdCat = document.createElement('td');
+      const badge = document.createElement('span');
+      badge.className = 'cat-badge';
+      badge.textContent = categories[item.category] || item.category;
+      tdCat.append(badge);
+
+      const tdCount = document.createElement('td');
+      const cBadge = document.createElement('span');
+      cBadge.className = 'count-badge';
+      cBadge.textContent = item.count || 1;
+      tdCount.append(cBadge);
+
+      const tdActions = document.createElement('td');
+      const wrap = document.createElement('div');
+      wrap.className = 'row-actions';
+
+      if (activeTab === 'pending') {
+        const approveBtn = document.createElement('button');
+        approveBtn.type = 'button';
+        approveBtn.className = 'btn-approve';
+        approveBtn.textContent = '✅ Kabul Et';
+        approveBtn.disabled = busy;
+        approveBtn.onclick = () => runAction('/api/approve', item);
+
+        const rejectBtn = document.createElement('button');
+        rejectBtn.type = 'button';
+        rejectBtn.className = 'btn-reject';
+        rejectBtn.textContent = '❌ Reddet';
+        rejectBtn.disabled = busy;
+        rejectBtn.onclick = () => runAction('/api/reject', item);
+
+        wrap.append(approveBtn, rejectBtn);
+      } else if (activeTab === 'approved') {
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'btn-reject';
+        removeBtn.textContent = 'Katalogdan Kaldır';
+        removeBtn.disabled = busy;
+        removeBtn.onclick = () => runAction('/api/remove-approved', item);
+        wrap.append(removeBtn);
+      } else {
+        const approveBtn = document.createElement('button');
+        approveBtn.type = 'button';
+        approveBtn.className = 'btn-approve';
+        approveBtn.textContent = '✅ Kabul Et';
+        approveBtn.disabled = busy;
+        approveBtn.onclick = () => runAction('/api/approve', item);
+
+        const restoreBtn = document.createElement('button');
+        restoreBtn.type = 'button';
+        restoreBtn.className = 'btn-neutral';
+        restoreBtn.textContent = '↩ Bekleyene Al';
+        restoreBtn.disabled = busy;
+        restoreBtn.onclick = () => runAction('/api/restore', item);
+        wrap.append(approveBtn, restoreBtn);
+      }
+
+      tdActions.append(wrap);
+      tr.append(tdWord, tdCat, tdCount, tdActions);
+      fragment.append(tr);
+    }
+    $('rows').replaceChildren(fragment);
   }
 
-  function updateCount() {
-    $('selection').textContent = `${selected.size} işaretli · ${items.length} kelime`;
-    $('reviews').querySelectorAll('button[type=submit]').forEach((button) => button.disabled = busy || !loaded);
-    $('language').disabled = busy;
-    $('refresh').disabled = busy;
-  }
-
-  async function load() {
+  async function load(keepStatus = false) {
     busy = true;
-    loaded = false;
-    items = [];
-    selected = new Set();
     render();
-    status('Kelime listesi yükleniyor…');
+    if (!keepStatus) setStatus('Firestore kayıtları yükleniyor...');
     try {
-      const response = await fetch(endpoint(), {headers: {'X-Review-Token': token}});
-      const data = await response.json();
-      if (!response.ok) throw Error(data.error);
-      items = data.items;
-      selected = new Set(items.filter((word) => word.approved).map((word) => word.id));
-      $('publish').hidden = !data.canPublish;
-      loaded = true;
-      status(data.draft ? 'Kaydedilmiş onay taslağı açıldı.' :
-        items.length ? 'Kullanım sayısı olmayan satırlar önceki sözlük kontrollerinden geliyor.' : 'Bu dil için henüz kayıtlı kelime yok.');
-    } catch (error) {
-      status(error.message);
+      state = await apiCall('/api/words');
+      if (!keepStatus) {
+        setStatus(`Yüklendi: ${state.pending.length} bekleyen, ${state.approved.length} canlı onaylı kelime.`);
+      }
+    } catch (err) {
+      setStatus(err.message, true);
     } finally {
       busy = false;
       render();
     }
   }
 
-  $('reviews').addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (busy || !loaded) return;
+  async function runAction(path, payload) {
+    if (busy) return;
     busy = true;
-    updateCount();
+    render();
     try {
-      const response = await fetch(endpoint(), {method:'POST', headers:{'X-Review-Token':token,'Content-Type':'application/json'},
-        body:JSON.stringify({approved:[...selected],publish:event.submitter?.value === 'publish'})});
-      const data = await response.json();
-      if (!response.ok) throw Error(data.error);
-      if (event.submitter?.value === 'publish') await load();
-      status(data.message);
-    } catch (error) {
-      status(error.message);
-    } finally {
+      const res = await apiCall(path, 'POST', payload);
+      setStatus(res.message);
+      await load(true);
+    } catch (err) {
+      setStatus(err.message, true);
       busy = false;
-      updateCount();
+      render();
     }
+  }
+
+  $('manualForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const word = $('manualWord').value.trim();
+    const category = Number($('manualCategory').value);
+    if (!word) return;
+    await runAction('/api/approve', {category, word, count: 1});
+    $('manualWord').value = '';
   });
 
+  document.querySelectorAll('.tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeTab = btn.dataset.tab;
+      render();
+    });
+  });
+
+  $('language').addEventListener('change', () => load());
+  $('refresh').addEventListener('click', () => load());
+  $('categoryFilter').addEventListener('change', render);
   $('search').addEventListener('input', render);
-  ['category','filter'].forEach((id) => $(id).addEventListener('change', render));
-  $('language').addEventListener('change', load);
-  $('refresh').addEventListener('click', load);
+
   load();
 </script>
+</body>
+</html>
