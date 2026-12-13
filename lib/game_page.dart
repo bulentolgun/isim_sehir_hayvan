@@ -184,6 +184,7 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
     if (rakipler.isEmpty) rakipler = ["Rakip"];
 
     masadakiHerkes = [ben, ...rakipler];
+    final stilRng = Random();
 
     for (var p in masadakiHerkes) {
       tumCevaplar[p] = {};
@@ -191,6 +192,9 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
       tumTurPuanlari[p] = 0;
       macSkorlari[p] = 0;
       genelKumulatifSkorlar[p] = (p == ben) ? widget.oyuncuKumulatifSkor : widget.rakip1KumulatifSkor;
+      if (p != ben) {
+        _botYazimStilleri[p] = stilRng.nextInt(3);
+      }
     }
 
     _gercekSkorlariYukle();
@@ -733,19 +737,49 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
   }
 
   // --- 7.4. Alt Başlık: Bot Yapay Zeka Cevapları ---
+  final Map<String, int> _botYazimStilleri = {};
+
+  String _botBasHarfBuyuk(String kelime) {
+    final trimmed = kelime.trim();
+    if (trimmed.isEmpty) return trimmed;
+    final lower = trToLowerCase(trimmed);
+    final ilk = lower[0];
+    final buyukIlk = switch (ilk) {
+      'i' => 'İ',
+      'ı' => 'I',
+      'ğ' => 'Ğ',
+      'ü' => 'Ü',
+      'ş' => 'Ş',
+      'ö' => 'Ö',
+      'ç' => 'Ç',
+      _ => ilk.toUpperCase(),
+    };
+    return '$buyukIlk${lower.substring(1)}';
+  }
+
+  String _botStiliUygula(String kelime, int stil) {
+    if (kelime == '-' || kelime.trim().isEmpty) return kelime;
+    return switch (stil) {
+      0 => trToLowerCase(kelime), // hepsi küçük harf yazan oyuncu
+      1 => _botBasHarfBuyuk(kelime), // baş harfi büyük yazan oyuncu
+      _ => kelime, // doğal liste biçimi
+    };
+  }
+
   Future<void> _botCevaplariniHazirla() async {
     final random = Random();
     int basariYuzdesi = 90;
 
     for (var botName in masadakiHerkes) {
       if (botName == ben) continue;
+      final stil = _botYazimStilleri[botName] ?? 2;
       Map<int, String> geciciCevaplar = {};
 
       for (var kat in kategoriler) {
         int catId = kat["id"];
         if (random.nextInt(100) < basariYuzdesi) {
           String? botKelime = await DatabaseHelper.instance.getBotKelime(catId, secilenHarf);
-          geciciCevaplar[catId] = botKelime ?? "-";
+          geciciCevaplar[catId] = botKelime == null ? "-" : _botStiliUygula(botKelime, stil);
         } else {
           geciciCevaplar[catId] = "-";
         }
@@ -1019,11 +1053,24 @@ class _GamePageState extends State<GamePage> with WidgetsBindingObserver {
 
       for (var botName in masadakiHerkes) {
         if (botName != ben) {
+          // Her bot için ayrı ±1 insanî hız farkı ve doğal kategori kırpma sırası
+          final botFark = random.nextInt(3) - 1; // -1, 0 veya +1
+          final botHedef = (izinVerilenKelimeSayisi + botFark)
+              .clamp(1, kategoriler.length);
           int botDoluKelime = 0;
           tumCevaplar[botName]?.forEach((key, value) { if (value != "-") botDoluKelime++; });
-          if (botDoluKelime > izinVerilenKelimeSayisi) {
-            int silinmesiGereken = botDoluKelime - izinVerilenKelimeSayisi;
-            for (var kat in kategoriler.reversed) {
+          if (botDoluKelime > botHedef) {
+            int silinmesiGereken = botDoluKelime - botHedef;
+            // Zor kategoriler (Bitki, Eşya, Ülke, Hayvan) biraz daha sık,
+            // ama her bot farklı kategorileri boş bırakacak şekilde karıştırılır.
+            final zorAdaylar = List<Map<String, dynamic>>.from(
+              kategoriler.where((k) => k["id"] != 1 && k["id"] != 2),
+            )..shuffle(random);
+            final kolayAdaylar = List<Map<String, dynamic>>.from(
+              kategoriler.where((k) => k["id"] == 1 || k["id"] == 2),
+            )..shuffle(random);
+            final kirpmaSirasi = [...zorAdaylar, ...kolayAdaylar];
+            for (var kat in kirpmaSirasi) {
               if (silinmesiGereken <= 0) break;
               int catId = kat["id"];
               if (tumCevaplar[botName] != null && tumCevaplar[botName]?[catId] != "-") {

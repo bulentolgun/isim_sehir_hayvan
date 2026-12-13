@@ -21,10 +21,15 @@
     .manual-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
     .manual-bar label, .filters label { display: grid; gap: 5px; font-size: 12.5px; font-weight: 700; color: #334155; }
     .grow { flex: 1; min-width: 180px; }
-    input, select, button { font: inherit; }
-    input[type=text], input[type=search], select {
+    input, select, textarea, button { font: inherit; }
+    input[type=text], input[type=search], select, textarea {
       padding: 9px 12px; border: 1px solid #94a3b8; border-radius: 10px; background: #fff; color: #0f172a;
     }
+    textarea { width: 100%; resize: vertical; line-height: 1.45; }
+    .manual-stack { display: grid; gap: 10px; }
+    .manual-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+    .manual-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .hint { font-size: 12.5px; color: #64748b; }
     button {
       border: 1px solid transparent; border-radius: 10px; padding: 9px 14px; font-weight: 700;
       cursor: pointer; transition: opacity .15s, transform .05s;
@@ -35,6 +40,11 @@
     .btn-approve { background: #16a34a; color: #fff; padding: 7px 12px; font-size: 13px; }
     .btn-reject { background: #fff; color: #dc2626; border-color: #fca5a5; padding: 7px 12px; font-size: 13px; }
     .btn-neutral { background: #fff; color: #334155; border-color: #cbd5e1; padding: 7px 12px; font-size: 13px; }
+    .btn-prune { background: #fffbeb; color: #b45309; border-color: #fcd34d; padding: 8px 13px; font-size: 13px; }
+    .dup-badge {
+      display: inline-block; margin-left: 6px; padding: 2px 7px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; background: #fef3c7; color: #92400e;
+    }
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .tab {
       background: #e2e8f0; color: #334155; border-radius: 999px; padding: 8px 16px; font-size: 13.5px;
@@ -70,26 +80,34 @@
       <h1>İsim Şehir · Kelime Onay Paneli</h1>
       <p class="subtitle">Oyuncuların yazıp yanlış sayılan kelimelerini inceleyin. <strong>Kabul Et</strong> dediğiniz kelimeler 30 saniye içinde tüm oyuncularda geçerli olur.</p>
     </div>
-    <button type="button" id="refresh" class="btn-neutral">↻ Listeyi Yenile</button>
+    <div class="row-actions">
+      <button type="button" id="pruneBtn" class="btn-prune">🧹 Projede Olanları Temizle</button>
+      <button type="button" id="refresh" class="btn-neutral">↻ Listeyi Yenile</button>
+    </div>
   </header>
 
   <section class="card">
-    <form id="manualForm" class="manual-bar">
-      <label>Dil
-        <select id="language">
-          <option value="tr">Türkçe (TR)</option>
-          <option value="en">İngilizce (EN)</option>
-          <option value="de">Almanca (DE)</option>
-          <option value="es">İspanyolca (ES)</option>
-        </select>
+    <form id="manualForm" class="manual-stack">
+      <div class="manual-top">
+        <label>Dil
+          <select id="language">
+            <option value="tr">Türkçe (TR)</option>
+            <option value="en">İngilizce (EN)</option>
+            <option value="de">Almanca (DE)</option>
+            <option value="es">İspanyolca (ES)</option>
+          </select>
+        </label>
+        <label>Kategori
+          <select id="manualCategory"></select>
+        </label>
+      </div>
+      <label>Toplu veya Tekli Kelime Ekle (Virgülle ya da alt alta ayırabilirsiniz)
+        <textarea id="manualWord" rows="3" placeholder="Örn: Karpuz, Kavun, Kızılcık, Acı ot, Ada çayı otu..."></textarea>
       </label>
-      <label>Kategori
-        <select id="manualCategory"></select>
-      </label>
-      <label class="grow">Manuel Kelime Ekle (Doğrudan Onayla)
-        <input type="text" id="manualWord" placeholder="Örn: Karpuz, Alparslan..." autocomplete="off">
-      </label>
-      <button type="submit" class="btn-primary">➕ Kataloğa Ekle</button>
+      <div class="manual-actions">
+        <span class="hint" id="bulkCount">Virgül (,), noktalı virgül (;) veya yeni satırla birden fazla kelime yapıştırabilirsiniz.</span>
+        <button type="submit" id="bulkSubmit" class="btn-primary">➕ Kataloğa Ekle</button>
+      </div>
     </form>
   </section>
 
@@ -166,6 +184,11 @@
     $('tab-pending').textContent = `⏳ Bekleyenler (${state.pending.length})`;
     $('tab-approved').textContent = `✅ Onaylananlar (${state.approved.length})`;
     $('tab-rejected').textContent = `❌ Reddedilenler (${state.rejected.length})`;
+    const dupCount = Number(state.duplicateInProjectCount || 0);
+    $('pruneBtn').textContent = dupCount > 0
+      ? `🧹 Projede Olanları Temizle (${dupCount})`
+      : '🧹 Projede Olanları Temizle';
+    $('pruneBtn').disabled = busy;
     document.querySelectorAll('.tab').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.tab === activeTab);
     });
@@ -202,6 +225,12 @@
       const tdWord = document.createElement('td');
       tdWord.className = 'word-cell';
       tdWord.textContent = item.word;
+      if (item.inProject) {
+        const dup = document.createElement('span');
+        dup.className = 'dup-badge';
+        dup.textContent = 'Projede var';
+        tdWord.append(dup);
+      }
 
       const tdCat = document.createElement('td');
       const badge = document.createElement('span');
@@ -299,13 +328,32 @@
     }
   }
 
+  function updateBulkPreview() {
+    const parts = $('manualWord').value.split(/[,;\r\n]+/).map((s) => s.trim()).filter(Boolean);
+    $('bulkSubmit').textContent = parts.length > 1
+      ? `➕ ${parts.length} Kelimeyi Toplu Ekle`
+      : '➕ Kataloğa Ekle';
+    $('bulkCount').textContent = parts.length > 0
+      ? `${parts.length} kelime algılandı (tek tıkla onaylanır · Ctrl+Enter).`
+      : 'Virgül (,), noktalı virgül (;) veya yeni satırla birden fazla kelime yapıştırabilirsiniz.';
+  }
+
+  $('manualWord').addEventListener('input', updateBulkPreview);
+  $('manualWord').addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      $('manualForm').requestSubmit();
+    }
+  });
+
   $('manualForm').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const word = $('manualWord').value.trim();
+    const text = $('manualWord').value.trim();
     const category = Number($('manualCategory').value);
-    if (!word) return;
-    await runAction('/api/approve', {category, word, count: 1});
+    if (!text) return;
+    await runAction('/api/approve-bulk', {category, text});
     $('manualWord').value = '';
+    updateBulkPreview();
   });
 
   document.querySelectorAll('.tab').forEach((btn) => {
@@ -317,6 +365,7 @@
 
   $('language').addEventListener('change', () => load());
   $('refresh').addEventListener('click', () => load());
+  $('pruneBtn').addEventListener('click', () => runAction('/api/prune-duplicates', {}));
   $('categoryFilter').addEventListener('change', render);
   $('search').addEventListener('input', render);
 

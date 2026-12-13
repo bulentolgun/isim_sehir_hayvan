@@ -19,7 +19,7 @@ class IsimSehirWordCatalog {
       final key = _key(word);
       if (key.length < 2 || !_accepted.add((category, key))) continue;
       final count = entry['count'];
-      if (count is int && count > 0) {
+      if (count is int && count >= _botMinCatalogCount) {
         (popular[(category, key[0])] ??= []).add((word: word, count: count));
       }
     }
@@ -33,7 +33,9 @@ class IsimSehirWordCatalog {
   final _accepted = <(int, String)>{};
   final _ranked = <(int, String), List<String>>{};
   static final _spaces = RegExp(r'\s+');
-  static const _botShortlistSize = 5;
+  static const _botShortlistSize = 12;
+  static const _botMinCatalogCount = 5;
+  static const _botMaxNaturalLength = 15;
 
   String _key(String word) => WordleSpelling.key(word, language)
       .replaceAll('’', "'")
@@ -42,16 +44,38 @@ class IsimSehirWordCatalog {
   bool accepts(int category, String word) =>
       _accepted.contains((category, _key(word)));
 
+  static bool _isNaturalBotWord(String word) {
+    final trimmed = word.trim();
+    if (trimmed.isEmpty || trimmed.length > _botMaxNaturalLength) return false;
+    return trimmed.split(_spaces).length <= 2;
+  }
+
   String? botWord(
       int category, String letter, List<String> fallback, Random random) {
     final seen = <String>{};
-    final shortlist = [
-      ...?_ranked[(category, _key(letter))],
+    final combined = [
       ...fallback,
-    ].where((word) => seen.add(_key(word))).take(_botShortlistSize).toList();
-    return shortlist.isEmpty
-        ? null
-        : shortlist[random.nextInt(shortlist.length)];
+      ...?_ranked[(category, _key(letter))],
+    ].where((word) => word.trim().isNotEmpty && seen.add(_key(word))).toList();
+    if (combined.isEmpty) return null;
+
+    final natural = combined.where(_isNaturalBotWord).toList();
+    final pool = natural.isNotEmpty ? natural : combined;
+    final shortlist = pool.take(_botShortlistSize).toList();
+    if (shortlist.length == 1) return shortlist.first;
+
+    // Gentle front-weighted choice: everyday top answers appear more often,
+    // while deeper entries still rotate in so bots never look repetitive.
+    var totalWeight = 0;
+    for (var i = 0; i < shortlist.length; i++) {
+      totalWeight += shortlist.length + 2 - i;
+    }
+    var roll = random.nextInt(totalWeight);
+    for (var i = 0; i < shortlist.length; i++) {
+      roll -= shortlist.length + 2 - i;
+      if (roll < 0) return shortlist[i];
+    }
+    return shortlist.first;
   }
 }
 

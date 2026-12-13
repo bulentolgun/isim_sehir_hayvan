@@ -51,25 +51,23 @@ void main() {
         [20, 11, 14, 17, 19, 9]);
   });
 
-  test('botlar kategoriye ve dile uygun tanıdık cevaplar seçer', () async {
+  test('botlar kategoriye ve dile uygun tanıdık ve çeşitli cevaplar seçer',
+      () async {
     appLocale.value = const Locale('tr');
     final turkce = await aHarfiKategorileri('tr');
-    for (var deneme = 0; deneme < 20; deneme++) {
+    for (var deneme = 0; deneme < 30; deneme++) {
       for (var kategori = 0; kategori < turkce.length; kategori++) {
-        expect(
-            await botKelime(kategori + 1, 'A'), isIn(turkce[kategori].take(5)));
+        final chosen = await botKelime(kategori + 1, 'A');
+        expect(chosen, isIn(turkce[kategori].take(12)));
       }
     }
 
     appLocale.value = const Locale('en');
-    expect(await botKelime(3, 'A'),
-        isIn(['Ant', 'Alligator', 'Ape', 'Anaconda', 'Albatross']));
+    expect(await botKelime(3, 'A'), isIn((await aHarfiKategorileri('en'))[2]));
     appLocale.value = const Locale('de');
-    expect(await botKelime(3, 'A'),
-        isIn(['Affe', 'Aal', 'Ameise', 'Adler', 'Alligator']));
+    expect(await botKelime(3, 'A'), isIn((await aHarfiKategorileri('de'))[2]));
     appLocale.value = const Locale('es');
-    expect(
-        await botKelime(3, 'A'), isIn(['Araña', 'Abeja', 'Ardilla', 'Alce']));
+    expect(await botKelime(3, 'A'), isIn((await aHarfiKategorileri('es'))[2]));
   });
 
   test('Türkçe I ve İ ayrılır, tanıdık cevap yoksa kategori boş kalır',
@@ -81,27 +79,39 @@ void main() {
     expect(await botKelime(3, 'N'), isNull);
   });
 
-  test('Onaylar kategoriye özeldir ve botlar en sık kullanılan beşini seçer',
+  test('manuel eklenen (count:0) kelimeler oyuncular için geçerlidir ama botlar seçmez',
       () {
     final catalog = IsimSehirWordCatalog(DatabaseLanguage.tr, [
-      for (var index = 0; index < 6; index++)
-        {'category': 2, 'word': 'İzmir${'a' * index}', 'count': index + 1},
-      {'category': 2, 'word': 'Iğdır', 'count': 2},
+      {'category': 4, 'word': 'Acı ot', 'count': 0},
+      {'category': 4, 'word': 'Ağı otu', 'count': 0},
+      {'category': 4, 'word': 'Aslanpençesi otu', 'count': 2},
+      {'category': 4, 'word': 'Ahududu', 'count': 12},
       {'category': 2, 'word': 'İstanbul', 'count': 0},
+      {'category': 2, 'word': 'İzmir', 'count': 8},
     ]);
-    expect(catalog.accepts(2, '  İZMİR '), isTrue);
+
+    // Oyuncular yazdığında count:0 olanlar da dahil hepsi kabul edilir
+    expect(catalog.accepts(4, 'acı ot'), isTrue);
+    expect(catalog.accepts(4, 'AĞI OTU'), isTrue);
+    expect(catalog.accepts(2, 'İSTANBUL'), isTrue);
     expect(catalog.accepts(2, 'IZMİR'), isFalse);
     expect(catalog.accepts(3, 'İzmir'), isFalse);
-    expect(catalog.accepts(2, 'İSTANBUL'), isTrue);
 
+    // Botlar count < 5 olan nadir kelimeleri ve çok uzun ifadeleri seçmez
     final random = Random(12);
-    final choices = {
-      for (var attempt = 0; attempt < 40; attempt++)
-        catalog.botWord(2, 'İ', ['İstanbul'], random),
+    final plantChoices = {
+      for (var attempt = 0; attempt < 60; attempt++)
+        catalog.botWord(
+          4,
+          'A',
+          ['armut', 'ayva', 'ananas', 'çok uzun ansiklopedik bitki'],
+          random,
+        ),
     };
-    expect(choices,
-        {for (var index = 1; index < 6; index++) 'İzmir${'a' * index}'});
-    expect(catalog.botWord(2, 'I', ['Iğdır', 'Isparta'], random),
-        isIn(['Iğdır', 'Isparta']));
+    expect(plantChoices, containsAll(['armut', 'ayva', 'ananas', 'Ahududu']));
+    expect(plantChoices, isNot(contains('Acı ot')));
+    expect(plantChoices, isNot(contains('Ağı otu')));
+    expect(plantChoices, isNot(contains('Aslanpençesi otu')));
+    expect(plantChoices, isNot(contains('çok uzun ansiklopedik bitki')));
   });
 }

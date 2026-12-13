@@ -15,6 +15,32 @@ const rejectedCollection = 'reddedilen_kelimeler';
 let api;
 let project;
 let writeQueue = Promise.resolve();
+const localDictCache = new Map();
+
+function getLocalDictionary(language) {
+  if (localDictCache.has(language)) return localDictCache.get(language);
+  const raw = execFileSync(
+    'python',
+    [path.join(__dirname, 'load_local_dictionary.py'), language],
+    {encoding: 'utf8', maxBuffer: 64 * 1024 * 1024},
+  );
+  const parsed = JSON.parse(raw);
+  const sets = {
+    exact: new Set(parsed.exact ?? []),
+    compact: new Set(parsed.compact ?? []),
+  };
+  localDictCache.set(language, sets);
+  return sets;
+}
+
+function isInLocalDictionary(language, category, word) {
+  const c = candidate(language, Number(category), String(word ?? ''));
+  if (!c) return false;
+  const dict = getLocalDictionary(language);
+  const exactKey = `${c.category}:${c.word}`;
+  const compactKey = `${c.category}:${c.word.replace(/\s+/gu, '')}`;
+  return dict.exact.has(exactKey) || dict.compact.has(compactKey);
+}
 
 function cliModule(name) {
   const globalRoot = process.platform === 'win32'
@@ -103,14 +129,18 @@ async function loadState(language) {
 
   const rawApproved = decodeFields(catalogDoc?.fields).entries ?? [];
   const approvedMap = new Map();
+  let duplicateInProjectCount = 0;
   for (const entry of rawApproved) {
     const c = candidate(language, entry.category, entry.word);
     if (!c || approvedMap.has(c.id)) continue;
+    const inProject = isInLocalDictionary(language, c.category, c.word);
+    if (inProject) duplicateInProjectCount++;
     approvedMap.set(c.id, {
       id: c.id,
       category: c.category,
       word: c.word,
       count: Number(entry.count ?? 0),
+      inProject,
     });
   }
 
@@ -145,7 +175,7 @@ async function loadState(language) {
     (a, b) => b.count - a.count || a.word.localeCompare(b.word, language),
   );
 
-  return {pending, approved, rejected, project};
+  return {pending, approved, rejected, duplicateInProjectCount, project};
 }
 
 async function writeCatalogEntries(client, language, entries) {
@@ -169,9 +199,13 @@ async function updateRejectedStatus(client, docId, status) {
   }
 }
 
-async function approveWord(language, {category, word, count = 1, docId}) {
+async function approveWord(language, {category, word, count = 0, docId}) {
   const c = candidate(language, Number(category), String(word ?? ''));
   if (!c) throw Error('Geçersiz kelime veya kategori (en az 2 harfli geçerli kelime girin).');
+
+  // Manuel eklenen (docId olmayan) kelimeler count: 0 olarak kaydedilir:
+  // oyuncular yazınca kabul edilir, ancak botlar bilinmeyen kelimeleri seçmez.
+  const effectiveCount = docId ? Math.max(0, Number(count ?? 0)) : 0;
 
   const client = await connect();
   const catalogDoc = await readCatalog(client, language);
@@ -187,7 +221,7 @@ async function approveWord(language, {category, word, count = 1, docId}) {
       entries.push({
         category: c.category,
         word: c.word,
-        count: Math.max(Number(item.count ?? 0), Number(count ?? 1)),
+        count: Math.max(Number(item.count ?? 0), effectiveCount),
       });
     } else {
       entries.push({
@@ -202,7 +236,7 @@ async function approveWord(language, {category, word, count = 1, docId}) {
     entries.push({
       category: c.category,
       word: c.word,
-      count: Math.max(1, Number(count ?? 1)),
+      count: effectiveCount,
     });
   }
 
@@ -211,6 +245,118 @@ async function approveWord(language, {category, word, count = 1, docId}) {
 
   return {
     message: `"${c.word}" kabul edildi ve canlı kataloğa yayınlandı! (Tüm oyuncularda 30 sn içinde aktif olur.)`,
+  };
+}
+
+async function approveBulkWords(language, {category, text}) {
+  const catNum = Number(category);
+  if (!Number.isInteger(catNum) || catNum < 1 || catNum > 6) {
+    throw Error('Geçersiz kategori.');
+  }
+  const rawParts = String(text ?? '')
+    .split(/[,;\r\n]+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (!rawParts.length) {
+    throw Error('En az bir kelime yazın (birden fazla kelimeyi virgülle ayırabilirsiniz).');
+  }
+
+  const client = await connect();
+  const catalogDoc = await readCatalog(client, language);
+  const existing = decodeFields(catalogDoc?.fields).entries ?? [];
+
+  const map = new Map();
+  for (const item of existing) {
+    const parsed = candidate(language, item.category, item.word);
+    if (!parsed || map.has(parsed.id)) continue;
+    map.set(parsed.id, {
+      category: parsed.category,
+      word: parsed.word,
+      count: Number(item.count ?? 1),
+    });
+  }
+
+  let added = 0;
+  let alreadyInCatalog = 0;
+  let alreadyInProject = 0;
+  const invalid = [];
+
+  for (const raw of rawParts) {
+    const c = candidate(language, catNum, raw);
+    if (!c) {
+      invalid.push(raw);
+      continue;
+    }
+    if (isInLocalDictionary(language, c.category, c.word)) {
+      alreadyInProject++;
+      continue;
+    }
+    if (map.has(c.id)) {
+      alreadyInCatalog++;
+      continue;
+    }
+    map.set(c.id, {category: c.category, word: c.word, count: 0});
+    added++;
+  }
+
+  if (added > 0) {
+    await writeCatalogEntries(client, language, [...map.values()]);
+  }
+
+  const details = [];
+  if (alreadyInProject > 0) details.push(`${alreadyInProject} projede zaten vardı`);
+  if (alreadyInCatalog > 0) details.push(`${alreadyInCatalog} katalogda zaten vardı`);
+  if (invalid.length > 0) details.push(`${invalid.length} geçersiz atlandı`);
+  const suffix = details.length ? ` (${details.join(', ')})` : '';
+
+  return {
+    added,
+    alreadyInProject,
+    alreadyInCatalog,
+    invalid,
+    message: added > 0
+      ? `✅ ${added} yeni kelime canlı kataloğa eklendi${suffix}! (30 sn içinde tüm oyuncularda aktif olur.)`
+      : `Yeni eklenecek kelime bulunamadı${suffix}.`,
+  };
+}
+
+async function pruneProjectDuplicates(language) {
+  const client = await connect();
+  const catalogDoc = await readCatalog(client, language);
+  const existing = decodeFields(catalogDoc?.fields).entries ?? [];
+
+  const kept = [];
+  const removed = [];
+  const seen = new Set();
+
+  for (const item of existing) {
+    const c = candidate(language, item.category, item.word);
+    if (!c || seen.has(c.id)) continue;
+    seen.add(c.id);
+    if (isInLocalDictionary(language, c.category, c.word)) {
+      removed.push(c.word);
+    } else {
+      kept.push({
+        category: c.category,
+        word: c.word,
+        count: Number(item.count ?? 1),
+      });
+    }
+  }
+
+  if (removed.length > 0) {
+    await writeCatalogEntries(client, language, kept);
+  }
+
+  const preview = removed.slice(0, 8).join(', ');
+  const more = removed.length > 8 ? ` (+${removed.length - 8} diğer)` : '';
+  return {
+    removedCount: removed.length,
+    keptCount: kept.length,
+    removed,
+    message: removed.length > 0
+      ? `🧹 ${removed.length} kelime projede zaten olduğu için katalogdan temizlendi (${preview}${more}). Kalan benzersiz kelime: ${kept.length}.`
+      : `✨ Katalog zaten tertemiz! Projede tekrar eden kelime yok (${kept.length} benzersiz kelime).`,
   };
 }
 
@@ -307,6 +453,13 @@ createServer(async (request, response) => {
     if (request.method === 'POST' && url.pathname === '/api/approve') {
       const payload = await body(request);
       return send(response, await enqueue(() => approveWord(language, payload)));
+    }
+    if (request.method === 'POST' && url.pathname === '/api/approve-bulk') {
+      const payload = await body(request);
+      return send(response, await enqueue(() => approveBulkWords(language, payload)));
+    }
+    if (request.method === 'POST' && url.pathname === '/api/prune-duplicates') {
+      return send(response, await enqueue(() => pruneProjectDuplicates(language)));
     }
     if (request.method === 'POST' && url.pathname === '/api/reject') {
       const payload = await body(request);
